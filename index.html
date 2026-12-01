@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr See More’s Signs</title>
+<meta name="author" content="Dr Ayaz Mehmood">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: clinical teal on soft grey-green paper, amber for the clock, mono for the code letters.
+   Layout: one narrow column, phone first; views swap in place (intro, map, ward, exit, facilitator). */
+:root{
+  --deep:#10333d; --bg:#f6f3ec; --surface:#ffffff; --ink:#13232b; --muted:#566870; --line:#d3dcd7;
+  --accent:#0b7a75; --accent-ink:#ffffff; --tint:#e2f0ed;
+  --good:#1c7a45; --bad:#b3261e; --warn:#a85f0a; --gtint:#e1f1e6; --wtint:#fbeed6; --ntint:#eceeee;
+  --display:'DM Sans',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --deep:#0a1a20; --bg:#0e1a20; --surface:#16262e; --ink:#e8f0ee; --muted:#9bb0b5; --line:#274048;
+    --accent:#3fc5bb; --accent-ink:#06201e; --tint:#173a3a;
+    --good:#5fd08a; --bad:#ff8a80; --warn:#f2b45a; --gtint:#173a2a; --wtint:#3a2e14; --ntint:#1f2f35; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --deep:#0a1a20; --bg:#0e1a20; --surface:#16262e; --ink:#e8f0ee; --muted:#9bb0b5; --line:#274048;
+  --accent:#3fc5bb; --accent-ink:#06201e; --tint:#173a3a;
+  --good:#5fd08a; --bad:#ff8a80; --warn:#f2b45a; --gtint:#173a2a; --wtint:#3a2e14; --ntint:#1f2f35; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+
+header.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:0}
+header.bar::after{content:'';display:block;height:6px;background:repeating-linear-gradient(-45deg,#f2b93b 0 10px,#1b2a30 10px 20px)}
+.bar-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.01em;text-transform:uppercase}
+.xlogo{display:inline-flex;box-shadow:0 0 0 2px rgba(255,255,255,.35);border-radius:6px}
+.clock{font-family:var(--mono);font-weight:600;font-size:18px;color:#f2b93b;font-variant-numeric:tabular-nums}
+.clock.over{color:#ffd6d2}
+.clock small{display:block;font-family:var(--body);font-size:11px;font-weight:500;color:#fff;opacity:.8;text-align:right;letter-spacing:.04em;text-transform:uppercase}
+
+.hero{padding:24px 0 8px}
+.hero h1{font-size:40px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.sign{margin-top:16px;background:var(--surface);border:3px solid var(--accent);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+.sign .arrow{flex:none;width:52px;height:52px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.hero p{margin-top:12px;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:16px;margin-top:16px}
+.card h2{font-size:20px;margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.notice{border-left:6px solid var(--warn);background:var(--surface);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:16px;border:1px solid var(--line);border-left:6px solid var(--warn)}
+.notice b{font-family:var(--display)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;width:100%;margin-top:16px}
+.btn.alt{background:transparent;color:var(--accent)}
+.btn.small{width:auto;min-height:40px;margin-top:0;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0;font-size:14px}
+
+.code{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:12px}
+.slot{min-width:0;height:62px;border:2px solid var(--line);border-radius:8px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0;font-family:var(--mono);font-weight:600}
+.slot i{font-style:normal;font-size:10px;color:var(--muted)}
+.slot b{font-size:22px;line-height:1;color:var(--accent)}
+.slot.on{border-color:var(--accent);background:var(--tint)}
+
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.row:hover{border-color:var(--accent)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-family:var(--mono);font-weight:600}
+.row .name{flex:1;font-weight:700}
+.row .name small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.tag{flex:none;font-family:var(--mono);font-weight:600;min-width:38px;height:38px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px}
+.tag.done{border:2px solid var(--good);color:var(--good);font-size:22px;background:var(--surface)}
+
+.circ{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.circbtn{min-height:64px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-family:var(--mono);font-weight:600;font-size:28px;color:var(--ink)}
+.circbtn.on{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.tmap{width:100%;height:auto;display:block;margin-top:16px}
+.wicon{display:inline-block;vertical-align:middle}
+.whead{display:flex;align-items:center;gap:12px;margin-top:8px}
+.whead{background:var(--wc,var(--deep));color:#fff;border-radius:14px;padding:12px 14px}
+.whead .badge{flex:none;width:52px;height:52px;border-radius:12px;background:#ffffff;color:var(--wc,var(--deep));display:grid;place-items:center}
+.whead h2{margin:0;font-size:18px;min-width:0;text-transform:uppercase;letter-spacing:.01em}
+.ref{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ref img{max-width:100%;border-radius:8px;display:block}
+.ref audio{width:100%}
+.ref small{display:block;color:var(--muted);margin-top:6px}
+details.others{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px 14px}
+details.others summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.others ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+.sig .link{font-size:13px;padding:0 0 0 8px}
+.ref a{color:var(--accent);font-weight:600}
+.sig{margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.sig.seen{border-color:var(--good);background:var(--gtint)}
+.sig.looked{border-color:var(--warn);background:var(--wtint)}
+.sig.none{border-color:var(--muted);background:var(--ntint)}
+.sbtn-seen{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
+.sbtn-looked{color:var(--warn)!important;border-color:var(--warn)!important}
+.sbtn-none{color:var(--muted)!important;border-color:var(--muted)!important}
+.sig h3{font-size:19px}
+.sig p{margin-top:6px;font-size:15px}
+.sigbtns{display:flex;gap:10px;margin-top:10px}
+.ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--gtint);border:2px solid var(--good)}
+.ans.q{background:var(--tint);border-color:var(--accent)}
+.alabel{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
+.ans.q .alabel{color:var(--accent)}
+.alabel2{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px!important}
+.say{font-size:18px!important;font-weight:700;line-height:1.35}
+.stepno{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.card.step{border-left-width:10px}
+.circ .circbtn{font-size:34px!important;min-height:76px}
+.bigstart{min-height:60px;font-size:19px}
+ol.how{margin:8px 0 0;padding-left:22px}
+ol.how li{margin:8px 0}
+.phone{margin-top:12px;padding:12px 14px 14px;border-radius:34px;background:linear-gradient(180deg,#12323c,#0a1a20);color:#fff;border:4px solid #26363c;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pstat{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;opacity:.85;padding:0 6px}
+.pic{display:flex;gap:8px;align-items:center}
+.pwidget{margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.pwl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4fd6c9}
+.pwn{font-family:var(--mono);font-size:34px;font-weight:600;color:#3dff8a;line-height:1.1}
+.pwn small{font-size:13px;color:#cfeeea;margin-left:6px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-top:16px;padding:0 2px}
+.papp{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.ptile{position:relative;width:66px;height:66px;border-radius:18px;background:var(--wc);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ptile.done{background:#14532d;box-shadow:0 0 0 2px #3dff8a}
+.pl{font-family:var(--mono);font-size:36px;color:#3dff8a}
+.pbadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#e5322d;color:#fff;font:700 13px/22px var(--mono);font-style:normal;text-align:center;border:2px solid #0e2229}
+.pbadge.ok{background:#3dff8a;color:#06201a}
+.pname{font-size:13px;font-weight:600;color:#e8f0ee}
+.pdock{margin:18px auto 0;width:max-content;max-width:100%;padding:8px 18px;border-radius:22px;background:rgba(255,255,255,.1);font-size:13px;color:#cfeeea;text-align:center}
+.papp:focus-visible{outline:3px solid #3dff8a;outline-offset:4px;border-radius:14px}
+@media(max-width:560px){.phone{border-width:3px;border-radius:30px;padding:10px 12px 14px}}
+.pstat{position:relative}.pnotch{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#050d10}
+.pwidget{display:block}.pwn{display:block}
+.pbar{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:8px}
+.pseg{height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.pseg.on{background:#3dff8a}
+.ptile.done{background:#0f3d24;box-shadow:0 0 0 2px #3dff8a}.papp.isdone .pname{color:#8fe9b0}
+.pnote{margin:18px 2px 0;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.14);display:flex;flex-direction:column;gap:2px;font-size:13px;color:#e8f0ee}
+.pnote b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4fd6c9}
+.chat{margin-top:16px;display:flex;gap:10px;align-items:flex-end}
+.chat .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 13px var(--mono)}
+.chat .bub{background:#e3f1ee;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:16px}
+.chat .bub small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.card.jobs{border-left-color:var(--wc,var(--accent))}
+.sig.job{border-width:1px;border-left:6px solid var(--wc,var(--accent));padding:12px 12px 12px 12px}
+.sig.job.seen{border-left-color:var(--good)}.sig.job.looked{border-left-color:var(--warn)}.sig.job.none{border-left-color:var(--muted)}
+.jhead{display:flex;gap:12px;align-items:center}
+.jdot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font:700 18px var(--mono);color:#fff}
+.sig.seen .jdot{background:var(--good);border-color:var(--good)}
+.sig.looked .jdot{background:var(--warn);border-color:var(--warn)}
+.sig.none .jdot{background:var(--muted);border-color:var(--muted)}
+.jtag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rq{margin-top:14px}.rq p{font-size:15px;font-weight:600}
+.rrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.rbtn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 18px var(--mono)}
+.rbtn.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.rends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.flab{display:block;margin-top:14px;font-weight:600;font-size:15px}
+.fbox{width:100%;margin-top:6px;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.delta{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.delta b{flex:none;font-family:var(--mono)}.delta b.up{color:var(--good)}.delta b.dn{color:var(--warn)}
+.rcode{font:700 20px var(--mono);letter-spacing:.06em;padding:10px;border-radius:10px;background:var(--bg);border:2px dashed var(--muted);text-align:center;word-break:break-all}
+.card.scen{border-left-color:var(--warn);background:var(--wtint)}.card.scen p{margin-top:6px;font-size:16px}
+.sigbtns3{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prog{margin-top:12px;font-size:15px}
+details.others .sig{margin:10px 0}
+.sigmeta{margin-top:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--accent);font-weight:700;font-size:14px;border:1px solid var(--accent)}
+.mark{font-weight:700}
+.mark.ok{color:var(--good)}
+.tmap g[data-act]{cursor:pointer}
+.tmap g[data-act]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.crumb{margin-top:16px}
+.ward h2{font-size:26px}
+.ward .whead h2{font-size:19px}
+.ward .tiny{color:var(--muted);font-size:14px;margin-top:6px}
+.label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.8}
+.opt.yes{border-color:var(--good);background:var(--tint)}
+.opt:disabled{cursor:not-allowed}
+.msg{margin-top:12px;min-height:24px;font-weight:500}
+.msg.bad{color:var(--bad)}
+.hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:16px}
+.hintbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.reveal{text-align:center;padding:8px 0 4px}
+.reveal .big{font-family:var(--mono);font-weight:600;font-size:80px;line-height:1;color:var(--good);display:inline-block;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.reveal .big{animation:none}}
+.teach{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--tint)}
+.teach b{font-family:var(--display)}
+
+input[type=text],input[type=password]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;font-family:var(--mono);font-size:20px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+input[type=password]{letter-spacing:.3em}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--mono);font-size:22px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted)}
+footer{margin-top:28px;text-align:center}
+/* plainer, less decorated */
+header.bar::after{display:none}
+.brand{text-transform:none;letter-spacing:0;font-weight:700;font-size:17px}
+.clock{font-weight:700}
+.clock small{text-transform:none;letter-spacing:0;font-size:12px}
+.hero h1{font-size:34px;font-weight:700;letter-spacing:-.01em;text-transform:none}
+.card{border-left:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card.step,.card.jobs,.card.scen{border-left:1px solid var(--line)}
+.card.scen{background:#fff7e6;border-color:#ecd9a8}
+.notice{border:1px solid #ecd9a8;border-radius:12px;background:#fff7e6}
+.label,.stepno,.alabel,.alabel2,.jtag,.sigmeta,.pwl,.pnote b{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
+.alabel,.alabel2,.jtag,.sigmeta{font-size:13px}
+.pwl,.pnote b{font-size:13px}
+.whead h2,.ward .whead h2{text-transform:none;letter-spacing:0;font-size:20px}
+.sig.job{border-width:1px;border-left-width:1px}
+.rcode{font-size:18px;letter-spacing:.02em;border-style:solid;border-width:1px}
+.pwn{font-weight:700}
+.ptile{box-shadow:none}
+.phone{box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.sig.job{border:1px solid var(--line);border-radius:12px}
+.sig.job.seen{border-color:var(--good)}.sig.job.looked{border-color:var(--warn)}.sig.job.none{border-color:var(--muted)}
+details.dd{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px}
+details.dd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}
+details.dd[open] summary{border-bottom:1px solid var(--line)}
+details.dd .ans{margin:10px 0 12px}
+details.dd summary,details.others summary{list-style:none;justify-content:space-between;gap:10px}
+details.dd summary::-webkit-details-marker,details.others summary::-webkit-details-marker{display:none}
+details.dd summary::after,details.others summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:4px}
+details.dd[open] summary::after,details.others[open] summary::after{transform:rotate(-135deg)}
+/* iPhone look */
+.phone{margin-top:12px;padding:10px 12px 14px;border-radius:46px;border:6px solid #0b0b0d;background:linear-gradient(165deg,#24456b 0%,#14263f 55%,#2b2150 100%);box-shadow:0 0 0 2px #3a3a3e,0 8px 20px rgba(0,0,0,.3)}
+.pstat{padding:2px 14px 0;font-size:14px;font-weight:700;opacity:1;font-family:var(--body)}
+.pnotch{width:84px;height:24px;top:-1px;border-radius:14px;background:#000}
+.pwidget{margin-top:14px;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.16);border:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pwl{color:#fff;opacity:.85;font-size:13px}
+.pwn{color:#fff;font-size:34px;font-weight:700}.pwn small{color:#fff;opacity:.8;font-size:14px;font-weight:500;margin-left:6px}
+.pseg{background:rgba(255,255,255,.28)}.pseg.on{background:#30d158}
+.pgrid{gap:18px 6px;margin-top:20px}
+.ptile{width:62px;height:62px;border-radius:15px;background:linear-gradient(180deg,color-mix(in srgb,var(--wc) 72%,#fff) 0%,var(--wc) 70%);box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35)}
+.ptile.done{background:linear-gradient(180deg,#5fe08a,#1fa84f);box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4)}
+.ptile.done svg{stroke:#fff}
+.pbadge{top:-7px;right:-7px;background:#ff3b30;border:0;min-width:22px;height:22px;font-family:var(--body)}
+.pname{font-size:12px;font-weight:500;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.papp.isdone .pname{color:#fff}
+.pnote{margin:22px 0 0;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,.88);color:#111;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pnote .mi{flex:none;width:32px;height:32px;border-radius:8px;background:linear-gradient(180deg,#5fe08a,#1fa84f);display:grid;place-items:center}
+.pnb{min-width:0;flex:1}
+.pnh{display:flex;justify-content:space-between;font-size:12px;color:#6b6b70}
+.pnh b,.pnh em{font-size:12px;font-weight:500;font-style:normal;color:#6b6b70;text-transform:none;letter-spacing:0}
+.pnt{display:flex;flex-direction:column;font-size:14px;line-height:1.3}
+.pnt b{font-size:14px;color:#111;letter-spacing:0;text-transform:none}
+.pnt span{color:#333}
+.pgrid+.pnote{margin-top:22px}
+/* message bubbles */
+.thread{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.m{max-width:85%;padding:9px 14px;border-radius:20px;font-size:16px;line-height:1.35}
+.m.in{align-self:flex-start;background:#e5e5ea;color:#111;border-bottom-left-radius:6px}
+.m.out{align-self:flex-end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px}
+.thread.big{margin-top:16px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.thread .who{align-self:center;font-size:12px;color:var(--muted);margin-bottom:4px}
+.thread .dlv{align-self:flex-end;font-size:11px;color:var(--muted);margin-top:-2px}
+details.dd .ans{background:none;border:0;padding:0}
+details.dd .ans.q{margin:10px 0 12px}
+details.dd .ans .thread{margin-top:8px}
+.card.scen,.notice{color:#13232b}
+.card.scen h2,.card.scen .label,.notice b{color:#13232b}
+.card.scen .label{color:#7a4a00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.scen,:root:not([data-theme="light"]) .notice{background:#3a2e14;border-color:#5b4a22;color:#f5ead0}:root:not([data-theme="light"]) .card.scen .label,:root:not([data-theme="light"]) .card.scen h2,:root:not([data-theme="light"]) .notice b{color:#f5ead0}}
+details.rev{margin-top:10px}
+details.rev summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #0a84ff;color:#0a84ff;font-weight:700;font-size:15px}
+details.rev summary::-webkit-details-marker{display:none}
+details.rev[open] summary{display:none}
+details.dd details.rev summary::after{display:none}
+details.dd details.rev summary{border-bottom:0!important}
+.m.struct b{display:block;margin-bottom:2px;font-size:14px}
+.m.struct ol.pts{margin:4px 0 0;padding-left:20px}
+.m.struct ol.pts>li{margin:4px 0}
+.m.struct ul{margin:2px 0 0;padding-left:18px}
+.m.struct li li{margin:1px 0}
+.jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.jmain{min-width:0}
+.jchip{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;color:#fff}
+.jchip.c1{background:var(--good)}.jchip.c2{background:var(--warn)}.jchip.c3{background:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sg{min-height:50px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 2px}
+.sg:last-child{border-right:0}
+.sgi{font-size:17px;line-height:1.1}
+.sg.n1{color:var(--good)}.sg.n2{color:var(--warn)}.sg.n3{color:var(--muted)}
+.sg.on{color:#fff}.sg.n1.on{background:var(--good)}.sg.n2.on{background:var(--warn)}.sg.n3.on{background:var(--muted)}
+.sig.job{padding:14px}
+.sig.job h3{font-size:19px;margin-top:2px}
+.revbtn{margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #0a84ff;background:transparent;color:#0a84ff;font-weight:700;font-size:15px}
+.thread{padding-bottom:2px}
+details.dd[open]{padding-bottom:12px}
+.wrap{padding-bottom:120px}
+.m.struct ol.pts>li.lst{list-style:none;margin-left:-20px}
+.m.struct ol.pts>li.lst>ul{padding-left:20px}
+.m.struct ol.pts{list-style:none;padding-left:0}
+.m.struct ol.pts>li.lst{margin-left:0}
+.m.struct ol.pts>li:not(.lst){margin:6px 0}
+.notice.legal ul{margin:8px 0 0;padding-left:18px}.notice.legal li{margin:8px 0;font-size:15px}.notice.legal>b{font-size:17px}
+/* fewer nested borders */
+.card.jobs{background:transparent;border:0;box-shadow:none;padding:0}
+.card.jobs>.label{margin-bottom:2px}
+details.dd{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:0;margin-top:0}
+details.dd[open]{padding-bottom:8px}
+details.dd summary{padding:0 2px}
+details.dd[open] summary{border-bottom:0}
+details.dd .ans,details.dd .ans.q{border:0;background:transparent;padding:0 2px;margin:4px 0 6px}
+.sig.job .ref{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 2px 0;margin-top:6px}
+.sig.job .seg{margin-top:8px;margin-bottom:6px}
+.sig.job details.dd:first-of-type{border-top:0}
+.credit{margin-top:24px;padding:14px 4px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:2px}.credit b{color:var(--ink);font-size:15px}
+/* opening chat */
+.introchat{margin-top:14px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.introchat .who{text-align:center;font-size:12px;color:var(--muted);margin-bottom:6px}
+.m.pop{opacity:0;animation:msgin .45s ease-out forwards}
+@keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.introchat.noanim .m.pop{animation:none;opacity:1}
+@media (prefers-reduced-motion: reduce){.m.pop{animation:none;opacity:1}}
+.m.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.m.typing i{width:8px;height:8px;border-radius:50%;background:#8e8e93;animation:blink 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.2s}.m.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.ireply{display:flex;gap:8px;margin-top:12px}
+.ireply input{flex:1;min-width:0;min-height:46px;border-radius:23px;border:1.5px solid var(--line);padding:0 16px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.ireply .btn{border-radius:23px;min-height:46px;padding:0 18px;background:#0a84ff;border-color:#0a84ff}
+.ireply input[type=text]{flex:1 1 0;width:auto;min-width:0;border-radius:23px;padding:0 16px;font-family:var(--body);letter-spacing:0;text-transform:none}
+.ireply .btn{flex:none;width:auto}
+/* phone intro */
+.phone.ip{padding:10px 10px 14px;margin-top:18px}
+.phone.opening{animation:phoneopen .8s ease-out both}
+@keyframes phoneopen{from{opacity:0;transform:translateY(70px) scale(.93)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.phone.opening{animation:none}}
+.ip .mh{display:flex;gap:10px;align-items:center;margin-top:12px;padding:0 6px;color:#fff}
+.ip .mh .av{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#9aa6bd,#5b6577);display:grid;place-items:center;font:700 13px var(--body);color:#fff}
+.ip .mh b{font-size:16px;display:block;line-height:1.2}
+.ip .mh small{display:block;font-size:12px;opacity:.8}
+.ip .msgs{margin-top:10px;background:var(--surface);border-radius:26px;padding:14px 12px 12px;min-height:460px;color:var(--ink)}
+.ip .msgs .thread{margin-top:0}
+.ip .msgs .tiny{margin-top:6px;color:var(--muted)}
+.ip .msgs{min-height:max(590px,calc(100svh - 290px))}
+.ip .msgs{display:flex;flex-direction:column}
+.ip .msgs .thread{flex:1}
+.ip .msgs .ireply{margin-top:12px}
+
+.p2 .hero{padding-bottom:4px}
+.p2 .notif{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:20px;background:linear-gradient(160deg,#1f3a5a,#16263f);color:#fff;box-shadow:0 6px 18px rgba(10,26,40,.25)}
+.p2 .nav{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 14px var(--display)}
+.p2 .nh{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.p2 .nh span{font-size:13px;opacity:.7}
+.p2 .notif p{margin:2px 0 0;font-size:16px;line-height:1.4;color:#fff}
+.p2 .card{background:var(--surface);border:0;border-radius:20px;padding:18px 16px;margin-top:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.p2 .card h2{font-size:20px;margin:0 0 4px}
+.p2 .card.step p{color:var(--muted);font-size:15px;margin:0 0 6px}
+.p2 .stepno{display:inline-block;font:600 12px var(--body);letter-spacing:.04em;text-transform:none;color:#0a84ff;background:rgba(10,132,255,.12);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.p2 .rq{margin-top:16px}.p2 .rq>p{font-weight:600;font-size:16px;margin:0 0 8px;color:var(--ink)}
+.p2 .rrow,.p2 .circ{gap:0;padding:3px;border-radius:13px;background:rgba(120,120,128,.16);margin-top:0}
+.p2 .rbtn,.p2 .circbtn{border:0;background:transparent;border-radius:10px;min-height:44px;color:var(--ink);font:600 18px var(--body)}
+.p2 .circ .circbtn{font-size:22px!important;min-height:48px}
+.p2 .rbtn.on,.p2 .circbtn.on{background:#0a84ff;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.p2 .rends{font-size:12.5px;color:var(--muted);margin-top:5px}
+.p2 .btn.bigstart{margin-top:18px;min-height:54px;border-radius:16px;border:0;background:#0a84ff;color:#fff;font-size:18px}
+.p2 .btn.bigstart:disabled{background:rgba(120,120,128,.35);color:rgba(255,255,255,.8)}
+.p2 ol.how{list-style:none;counter-reset:h;padding:0;margin:10px 0 0}
+.p2 ol.how li{counter-increment:h;position:relative;padding-left:42px;margin:0 0 14px;font-size:16px;line-height:1.4}
+.p2 ol.how li:last-child{margin-bottom:0}
+.p2 ol.how li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;font:700 14px var(--body)}
+.p2 .notice.legal{margin-top:14px;padding:16px;border:0;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.p2 .notice.legal>b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+.p2 .notice.legal ul{list-style:none;padding:0;margin:6px 0 0}
+.p2 .notice.legal li{margin:0;padding:10px 0;font-size:14.5px;line-height:1.45;color:var(--muted);border-top:1px solid rgba(120,120,128,.2)}
+.p2 .notice.legal li b{color:var(--ink)}
+.p2 .credit{border-top:0;margin-top:20px}
+
+.phone.hs{display:flex;flex-direction:column;min-height:max(640px,calc(100svh - 150px));border-radius:52px;border:7px solid #0b0b0d;padding:12px 14px 10px;background:radial-gradient(120% 55% at 15% 0%,#3f7fb8 0%,transparent 60%),radial-gradient(90% 50% at 100% 45%,#6a4fb0 0%,transparent 65%),linear-gradient(170deg,#1f4a78 0%,#17294a 50%,#2a1f55 100%)}
+.phone.hs .pgrid{row-gap:6px;margin-top:18px}
+.phone.hs .ptile{border-radius:22.5%;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.18)}
+.phone.hs .pnote{margin-top:auto}
+.phone.hs .pdots{display:flex;gap:7px;justify-content:center;margin:14px 0 10px}
+.phone.hs .pdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.phone.hs .pdots i.on{background:#fff}
+.phone.hs .pdock{display:flex;justify-content:space-around;align-items:center;padding:12px 10px;border-radius:30px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.phone.hs .dk{width:58px;height:58px;border-radius:22.5%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 5px rgba(0,0,0,.25)}
+.phone.hs .phome{width:36%;height:5px;border-radius:3px;background:rgba(255,255,255,.85);margin:12px auto 2px}
+.phone.hs .pdock{gap:12px;justify-content:center}.phone.hs .dk{flex:none;width:56px;height:56px}.phone.hs .pnote{margin-top:auto;position:relative}.phone.hs .pgrid{margin-bottom:18px}
+.hero h1{text-wrap:balance}
+
+/* iMessage polish */
+.ip .mh{margin-top:6px;padding:0 4px;align-items:flex-start;justify-content:space-between}
+.ip .mh .mback,.ip .mh .mvid{flex:none;width:44px;height:44px;display:grid;place-items:center;color:#4da3ff}
+.ip .mh .mc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;margin-top:-2px}
+.ip .mh .av{width:46px;height:46px;font-size:15px;margin-bottom:2px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ip .mh b{font-size:13px;display:block;font-weight:600}
+.ip .mh small{font-size:11px;opacity:.7}
+.ip .stamp{text-align:center;font-size:11.5px;color:var(--muted);margin:2px 0 10px}.ip .stamp b{font-weight:600}
+.ip .deliv{align-self:flex-end;font-size:11px;color:var(--muted);margin:-4px 4px 4px;font-weight:500}
+.ip .m{position:relative}
+.ip .m.tail::after{content:"";position:absolute;bottom:0;width:14px;height:16px}
+.ip .m.in.tail::after{left:-6px;background:#e5e5ea;clip-path:polygon(0 100%,100% 100%,100% 0)}
+.ip .m.out.tail::after{right:-6px;background:#0a84ff;clip-path:polygon(0 0,0 100%,100% 100%)}
+.ip .ireply{align-items:center;gap:8px}
+.ip .ireply .iplus{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(120,120,128,.18);display:grid;place-items:center;color:var(--muted)}
+.ip .ireply input[type=text]{min-height:40px;border-width:1px;background:transparent}
+.ip .ireply .btn{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;margin:0;display:grid;place-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:rgba(120,120,128,.14);padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.papp{transition:transform .12s ease}.papp:active{transform:scale(.9)}
+.pbadge{animation:badgepop .4s ease-out}
+@keyframes badgepop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ptile.done{box-shadow:0 0 0 2px rgba(61,255,138,.45),0 3px 10px rgba(61,255,138,.35)}
+
+@media (max-width:500px){
+.phone.ip,.phone.hs{border:0;border-radius:0;margin-left:-16px;margin-right:-16px;box-shadow:none;padding-top:6px}
+.phone .pstat{display:none}
+.ip .msgs{border-radius:22px 22px 0 0}
+.phone.hs{min-height:calc(100svh - 150px)}
+.phone.hs .phome{display:none}
+}
+.sg{min-height:38px;flex-direction:row;gap:6px;padding:2px 4px;font-size:14px}
+.sg svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="xlogo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#ffffff"/><path d="M13 6v14M6 13h14" stroke="#d62f2f" stroke-width="5" stroke-linecap="round"/></svg></span>Dr See More’s Signs</div>
+  <div class="clock" id="clock" hidden><small id="clocklabel">Reg arrives in</small><span id="clocktime">75:00</span></div>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+(function(){
+var KEY='etw-v2', TOTAL=75*60, WORD='DISCHARGE', PIN='4821';
+
+var WARDS=[
+{n:1,ward:"Cardiology",letter:"D"},{n:2,ward:"Respiratory",letter:"I"},{n:3,ward:"Gastroenterology",letter:"S"},
+{n:4,ward:"Acute Medicine",letter:"C"},{n:5,ward:"Stroke",letter:"H"},{n:6,ward:"Geriatrics",letter:"A"},
+{n:7,ward:"Haematology / Oncology",letter:"R"},{n:8,ward:"Endocrinology",letter:"G"},{n:9,ward:"General Medicine",letter:"E"}];
+var ICONS={
+1:'<path fill="currentColor" stroke="none" d="M12 21.500s-8.500-5-10.300-10.600C.6 7.300 2.800 4 6.400 4c2.300 0 3.800 1.300 5.600 3.500C13.800 5.300 15.300 4 17.600 4c3.600 0 5.800 3.300 4.700 6.900C20.500 16.500 12 21.500 12 21.500z"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M3 12h4.500l1.800-3.300 2.800 6.600 2-3.300H21"/>',
+2:'<path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 2.500v8"/><path fill="currentColor" stroke="none" d="M10.500 8.500C7.800 7.400 5 9.800 4 14.500c-.7 3.300-.3 5.800 2 5.800 2.300 0 4.500-1.200 4.500-4z"/><path fill="currentColor" stroke="none" d="M13.500 8.500c2.700-1.100 5.500 1.300 6.500 6 .7 3.300.3 5.800-2 5.800-2.300 0-4.500-1.200-4.500-4z"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 10.500L8.200 14.500M12 10.500l3.800 4M8.800 17.200l-1.200.9M15.200 17.200l1.200.9"/>',
+3:'<path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M8.500 2.500V6.500M5.500 17.500H2.800"/><path fill="currentColor" stroke="none" d="M8.500 6c3-1.600 8-1.400 10.600 2.600 2.200 3.500.8 8.300-3.600 10.300-3.500 1.600-7.800.6-9.600-2.200-1-1.600-.6-3.400 1-4 1.400-.6 2.600-.4 3.300-1.400.8-1.100.3-2.700-.4-3.600-.6-.8-.6-1.200-.3-1.700z"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M11.500 11.800c2 1.200 4.200 1.200 6.200-.2M10.800 15c2.300 1 4.500.9 6.300-.4"/>',
+4:'<rect fill="currentColor" stroke="none" x="2.500" y="3.500" width="19" height="13.500" rx="3"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M5 10.500h3.300l1.700-4 2.600 7.500 1.700-3.500H19"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M12 17v3.500M8 20.500h8"/>',
+5:'<path fill="currentColor" stroke="none" d="M9.600 4A3.800 3.800 0 0 0 5.800 7.600 3.800 3.800 0 0 0 3.800 11.200 3.800 3.800 0 0 0 5.600 14.600 3.800 3.800 0 0 0 9.500 20H11.600V4z"/><path fill="currentColor" stroke="none" d="M14.400 4a3.800 3.800 0 0 1 3.800 3.600 3.800 3.800 0 0 1 2 3.600 3.800 3.800 0 0 1-1.800 3.400A3.800 3.800 0 0 1 14.500 20h-2.100V4z"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6.500 9c1.200-.9 2.300.2 3.500-.3M6 13.800c1.500-.9 2.800.4 4-.2M17.500 9c-1.200-.9-2.300.2-3.500-.3M18 13.800c-1.500-.9-2.800.4-4-.2"/>',
+6:'<circle fill="currentColor" stroke="none" cx="13.200" cy="4.600" r="2.200"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.200" d="M12 8C9.300 8.600 8.300 11.300 9.500 14.300"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.200" d="M12 9.300Q14 11 15.600 11.200"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" d="M17.800 21.500V12.500a2.200 2.200 0 0 0-4.400 0"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.400" d="M9.800 14.300L11.800 17.600 10.500 21.500M9.800 14.300L8.300 18 6.800 21.500"/>',
+7:'<path fill="currentColor" stroke="none" d="M12 2.500c3.800 5 6.800 8 6.800 12a6.800 6.800 0 0 1-13.600 0c0-4 3-7 6.800-12z"/><path stroke="var(--wc,#334)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" d="M12 11.500v6M9 14.500h6"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.5" stroke-opacity=".7" d="M8 14a4 4 0 0 1 1-3"/>',
+8:'<path stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none" d="M12 3v17.500"/><path stroke="var(--wc,#334)" stroke-width="1.3" stroke-linecap="round" fill="none" d="M10.600 5h2.800M10.600 7.500h2.800M10.600 10h2.800M10.600 12.500h2.800"/><path fill="currentColor" stroke="none" d="M10.600 17.500C11 13 9.300 7.500 6.800 5.200 4.700 7 3.600 11.500 4.400 15.200c.7 3.300 3 5 5.300 4.500.8-.2.900-1.200.9-2.200z"/><path fill="currentColor" stroke="none" d="M13.400 17.500C13 13 14.700 7.500 17.200 5.200c2.100 1.800 3.200 6.300 2.400 10-.7 3.300-3 5-5.300 4.500-.8-.2-.9-1.200-.9-2.200z"/><path fill="currentColor" stroke="none" d="M10 14.500h4v3.200h-4z"/>',
+9:'<path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.200" d="M6 3.500V9a4.500 4.500 0 0 0 9 0V3.500"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.200" d="M10.500 13.500v2a5 5 0 0 0 10 0v-1.500"/><circle fill="currentColor" stroke="none" cx="20.500" cy="11.500" r="2.800"/><circle fill="var(--wc,#334)" stroke="none" cx="20.500" cy="11.500" r="1.100"/><circle fill="currentColor" stroke="none" cx="6" cy="3.300" r="1.300"/><circle fill="currentColor" stroke="none" cx="15" cy="3.300" r="1.300"/>'};
+function icon(n,size,extra){return '<svg class="wicon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" '+(extra||'')+'>'+ICONS[n]+'</svg>';}
+function others(v){
+  var l='';v.opts.forEach(function(o,i){if(i!==v.c){l+='<li>'+o+'</li>';}});
+  return '<details class="others"><summary>Other options (incorrect)</summary><ul>'+l+'</ul></details>';
+}
+function G(n,d,s,t,q,a){return {n:n,d:d,s:s,t:t,q:q,a:a};}
+var BANK=[
+[
+G("Raised JVP","Sit them at 45 degrees, turn the head slightly to the left and look between the two heads of sternocleidomastoid.","A double pulsation that falls when they sit up and rises with gentle pressure on the abdomen.","“The JVP is raised, X cm above the sternal angle.”","What causes a raised JVP?","Right heart failure or fluid overload, tricuspid regurgitation, tamponade and constrictive pericarditis. A fixed, non-pulsatile rise suggests SVC obstruction."),
+G("Pitting oedema","Press a thumb over the shin or behind the medial malleolus for five seconds, then release.","A dent that stays. Note how high the swelling goes.","“Bilateral pitting oedema up to the knees.”","What are the causes of bilateral pitting oedema?","Heart failure, low albumin (liver disease, nephrotic syndrome), renal disease, venous insufficiency and drugs such as amlodipine."),
+G("Chest or leg scar","Inspect the chest wall, below the left collarbone and the legs before you touch.","A midline sternotomy scar, a pacemaker pocket, or a scar along the leg where a vein was taken.","“There is a midline sternotomy scar.” Always say where.","What does a sternotomy scar suggest?","Cardiac surgery such as CABG or valve replacement. Look at the legs for a vein harvest scar."),
+G("Ejection systolic murmur","Listen at the right upper sternal edge with the diaphragm, then at the carotids while they hold their breath.","A diamond-shaped murmur in systole that travels to the neck.","“There is an ejection systolic murmur, loudest at the aortic area, radiating to the carotids.”","What are the common causes of aortic stenosis?","Calcific degeneration (commonest in older people), a bicuspid valve and rheumatic disease."),
+G("Displaced apex beat","Palpate with your fingertips in the fifth intercostal space at the mid-clavicular line.","The beat sits further out, or feels heaving or thrusting.","“The apex beat is displaced to the sixth space, anterior axillary line.”","What does a displaced apex beat suggest?","Left ventricular dilatation or cardiomegaly, such as heart failure or a dilated cardiomyopathy. Chest wall deformity or mediastinal shift can also displace it."),
+G("Xanthelasma","Look at the eyelids, then the Achilles tendons.","Yellow plaques around the eyes, or lumps in the tendons.","“Xanthelasma are present around both eyes.”","What does xanthelasma suggest?","Hypercholesterolaemia, which raises cardiovascular risk. Ask about family history and statins.")
+],
+[
+G("Clubbing","Look at the nails from the side, then place the nails of two fingers back to back (Schamroth’s window).","The nail angle is lost and the nail bed feels boggy.","“There is finger clubbing.”","What causes clubbing?","Lung cancer, bronchiectasis, pulmonary fibrosis, empyema, cystic fibrosis. Also cyanotic heart disease, endocarditis, cirrhosis and inflammatory bowel disease."),
+G("Hyperinflation and pursed lips","Watch their breathing from the end of the bed. Note the chest shape, the rate and the muscles they use.","A barrel chest, pursed lips on the way out and neck muscles working.","“The patient is breathless at rest, using accessory muscles, with a hyperinflated chest.”","What does this picture suggest?","COPD: air trapping causes the barrel chest. Ask about smoking and spirometry."),
+G("Wheeze","Ask them to breathe out forcefully through an open mouth while you listen over the upper and lower zones.","A musical sound on the way out.","“There is a polyphonic expiratory wheeze bilaterally.”","What are the causes of wheeze?","Asthma and COPD, and heart failure (‘cardiac asthma’)."),
+G("Bibasal crackles","Listen at both bases at the end of a deep breath. Ask them to cough, then listen again.","Fine crackles at the end of inspiration.","“There are fine end-inspiratory crackles at both bases.”","What are the causes of bibasal crackles?","Pulmonary fibrosis (fine, late, persist after a cough), heart failure, pneumonia and bronchiectasis (coarser, may clear after a cough)."),
+G("Stony dull percussion","Percuss down the back, comparing both sides. Tap on the middle finger of your other hand.","Dullness with quiet breath sounds.","“There is stony dull percussion at the right base with reduced breath sounds.”","What does stony dullness suggest?","A pleural effusion. Get a chest X-ray and consider aspiration to find the cause."),
+G("Reduced chest expansion","Place your hands on the lower chest wall with the thumbs just touching, then ask for a deep breath.","One side moves less, so one thumb stays closer to the midline.","“There is reduced expansion on the left.”","What causes reduced expansion on one side?","Pleural effusion, consolidation, collapse or pneumothorax on that side, or fibrosis.")
+,
+],
+[
+G("Jaundice","Look at the whites of the eyes in natural light.","Yellow sclerae.","“The sclerae are icteric.”","What are the causes of jaundice?","Pre-hepatic (haemolysis), hepatic (hepatitis, cirrhosis) and post-hepatic (gallstones, pancreatic cancer)."),
+G("Spider naevi","Look at the upper chest, face and arms. Press the centre of one.","A central red spot with fine vessels that fade when you press.","“There are spider naevi on the upper chest.”","What causes spider naevi?","Excess oestrogen that the liver has not cleared: chronic liver disease or pregnancy."),
+G("Palmar erythema","Look at both palms.","Redness of the thenar and hypothenar eminences.","“There is palmar erythema.”","What are the causes of palmar erythema?","Chronic liver disease, pregnancy, thyrotoxicosis and rheumatoid arthritis."),
+G("Ascites","Lie them flat. Percuss from the middle out to the flank, mark where the note turns dull, then roll them toward you and wait.","A distended abdomen with dull flanks, and dullness that shifts.","“The abdomen is distended with shifting dullness, consistent with ascites.”","What causes ascites?","Cirrhosis, malignancy, heart failure, nephrotic syndrome and TB peritonitis."),
+G("Asterixis","Ask them to hold their arms out with the hands cocked back and the eyes closed for 15 seconds.","An irregular, flapping tremor.","“There is a flapping tremor, asterixis.”","What are the causes of asterixis?","Hepatic encephalopathy, CO2 retention and uraemia."),
+G("Hepatomegaly","Start in the right iliac fossa and palpate upward in time with their breathing.","A firm edge below the right costal margin that moves down on inspiration.","“The liver edge is palpable X cm below the costal margin.”","What causes hepatomegaly?","Early cirrhosis, heart failure, malignancy or metastases, hepatitis and fatty liver.")
+],
+[
+G("Irregular pulse","Feel the radial pulse for a full 30 seconds.","Beats with no pattern at all.","“The pulse is irregularly irregular at about X beats per minute.”","What would you do next?","A 12-lead ECG, looking for absent P waves. Then assess the rate, the cause and stroke risk."),
+G("Tachypnoea","Count their respiratory rate for a full minute without telling them.","A rate above 20 breaths per minute.","“The respiratory rate is 26.”","Why does the respiratory rate matter?","It is often the earliest sign of deterioration, and the one most often guessed. Causes include infection, PE, heart failure and metabolic acidosis."),
+G("Capillary refill","Press a fingertip for five seconds, release it and count how long the colour takes to return.","Colour that returns slowly, with cold hands.","“Capillary refill is 4 seconds.”","What does slow capillary refill suggest?","Poor peripheral perfusion: sepsis, hypovolaemia or shock. Over 2 seconds is slow."),
+G("Central cyanosis","Look at the tongue and lips in good light.","A blue tinge of the tongue.","“There is central cyanosis.”","What causes central cyanosis?","Hypoxaemia from lung disease or a right-to-left shunt. Check saturations and an arterial blood gas."),
+G("GCS","Ask them to open their eyes, say their name and the date, and squeeze your hand.","A score out of 15: eyes 4, verbal 5, motor 6.","“GCS 14: E4 V4 M6.” Always give the components.","What does a low GCS mean for the airway?","A GCS of 8 or below means you should consider protecting the airway."),
+G("ECG","Read the ECG on the chart: rate, rhythm, axis, P waves, PR, QRS, ST segments, T waves.","Whether the rhythm is regular and whether P waves are present.","“This is a 12-lead ECG showing atrial fibrillation at about 120 per minute.”","What is your approach to an ECG?","Rate, rhythm, axis, P waves, PR interval, QRS, ST and T. Compare with an old ECG.")
+],
+[
+G("Facial droop","Ask them to show their teeth, raise their eyebrows and close their eyes tightly.","One side of the mouth droops. Check whether the forehead is spared.","“There is a right facial droop with forehead sparing.”","How do you tell an upper from a lower motor neuron facial palsy?","Upper (stroke): the forehead is spared because it has bilateral supply. Lower (Bell’s palsy): the whole side is weak."),
+G("Pronator drift","Ask them to hold both arms out, palms up, eyes closed, for ten seconds.","One arm sinks and turns inward.","“There is pronator drift on the left.”","What does pronator drift mean?","Mild upper motor neuron weakness on the opposite side to the lesion."),
+G("Dysarthria","Ask them to say ‘British constitution’ and ‘baby hippopotamus’.","Slurred, but the words are right.","“The speech is dysarthric but the language is intact.”","What causes dysarthria?","Cerebellar disease, bulbar palsy, facial weakness and Parkinsonism."),
+G("Dysphasia","Ask them to name a pen and a watch, repeat a sentence and follow a three-step command.","Wrong words, missing words, or poor understanding.","“There is expressive dysphasia.”","How do you tell expressive from receptive dysphasia?","Expressive (Broca’s, inferior frontal): non-fluent, understanding is intact. Receptive (Wernicke’s, superior temporal): fluent but meaningless, and understanding is poor."),
+G("Visual field defect","Sit opposite at arm’s length. Cover your eye and theirs, and bring a finger in from the edge, comparing with your own field.","One side of vision is lost in both eyes.","“There is a right homonymous hemianopia.”","What does a homonymous hemianopia mean?","A lesion behind the optic chiasm, such as an occipital stroke or the optic radiation."),
+G("Tone and power","Move the wrist and elbow passively, then ask for a simple movement against your resistance.","Stiffness that catches, and weaker movement on one side.","“The tone is increased on the right, power is 3 out of 5.”","What are the signs of an upper motor neuron lesion?","Increased tone (clasp-knife), reduced power, brisk reflexes and an upgoing plantar.")
+],
+[
+G("The 4AT","Ask for the months of the year backwards, starting from December, and ask about alertness and any recent change.","Whether they lose their place, drift off or have changed recently.","“The 4AT score is 4, suggesting delirium.”","What is the 4AT?","A screen for delirium covering alertness, orientation, attention and acute change. A score of 4 or more suggests delirium."),
+G("Gait and walking aids","Ask them to stand, walk three metres, turn and sit. Stay close.","Shuffling, wide-based or slow steps, and the aids they use.","“The gait is slow and shuffling with reduced arm swing.”","What are the causes of an abnormal gait?","Parkinsonism, stroke, frailty, normal-pressure hydrocephalus and a painful hip. Consider a falls assessment."),
+G("Postural blood pressure","Lie them flat for five minutes and take the blood pressure. Stand them and repeat at one and three minutes.","A fall of 20 mmHg or more in the systolic.","“There is a postural drop of 25 mmHg systolic.”","What are the causes of postural hypotension?","Drugs, dehydration and autonomic failure. Review antihypertensives and fluids."),
+G("Rest tremor","Look at the hands resting on the lap.","A pill-rolling tremor that fades on movement.","“There is a resting pill-rolling tremor.”","What does a rest tremor suggest?","Parkinson’s disease: a pill-rolling tremor at about 4 to 6 Hz."),
+G("Cogwheel rigidity","Move the wrist passively while the other arm moves in a circle.","A ratchet-like give as you move it.","“There is cogwheel rigidity at the wrist.”","What causes cogwheel rigidity?","Parkinsonism. Drug-induced causes include antipsychotics."),
+G("Pressure area","Ask the nurse to show you the heels. Press on any red area.","Red skin that does not fade, or a break in the skin.","“There is a grade 1 pressure ulcer on the right heel.”","How are pressure ulcers graded?","By depth, from non-blanching erythema (grade 1) to full-thickness loss. Reposition, offload and review nutrition.")
+],
+[
+G("Conjunctival pallor","Pull down the lower eyelid gently and look at the inner surface. Check the palmar creases.","A pale inner eyelid.","“There is conjunctival pallor.”","What are the causes of anaemia?","Iron deficiency (commonest), B12 or folate deficiency, chronic disease, haemolysis and marrow failure."),
+G("Petechiae and bruising","Look at the shins, forearms and inside of the mouth. Press any red dots with a glass.","Tiny red dots that do not fade when pressed.","“There are non-blanching petechiae on the shins.”","What causes petechiae?","Thrombocytopenia (such as ITP, leukaemia or drugs) and vasculitis."),
+G("Cervical lymph nodes","Stand behind them. Feel the neck in a set order, then above the collarbone.","Firm or hard nodes, and whether they move and hurt.","“There is a 2 cm hard, non-tender node in the left cervical chain.”","What causes lymphadenopathy?","Infection, lymphoma, leukaemia and metastases. Hard, fixed and painless is more worrying."),
+G("Splenomegaly","Start low in the right iliac fossa and palpate up toward the left ribs with their breathing.","A mass that cannot be got above, with a notch, moving down on inspiration.","“The spleen is palpable X cm below the costal margin.”","What causes splenomegaly?","Portal hypertension, lymphoproliferative and myeloproliferative disease, infection and haemolysis."),
+G("Central line site","Look at the chest wall or arm where a line enters. Do not touch it.","Redness, swelling or discharge around the exit site.","“A tunnelled line is in situ with no erythema at the site.”","What are the complications of a central line?","Infection and thrombosis. Check the site and any fever."),
+G("Koilonychia","Look at the fingernails.","Spoon-shaped nails.","“There is koilonychia.”","What does koilonychia suggest?","Iron deficiency anaemia.")
+],
+[
+G("Diabetic foot and monofilament","Show the 10 g monofilament on their forearm, then touch it to several points on the sole and ask them to say when they feel it.","Spots where they feel nothing.","“There is loss of protective sensation on the plantar surface.”","What does this test screen for?","Peripheral neuropathy, which puts the foot at risk of ulcers. Also check the pulses, skin and shape of the foot."),
+G("Injection site lipohypertrophy","Ask where they inject insulin. Look at and gently feel the skin.","Soft lumps under the skin.","“There is lipohypertrophy at the injection sites on the abdomen.”","Why does it matter?","It makes insulin absorption erratic. Rotate sites and avoid injecting into lumps."),
+G("Goitre","Stand behind them. Ask for a sip of water and watch the front of the neck as they swallow.","A lump in the neck that moves up on swallowing.","“There is a goitre that moves on swallowing.”","What are the causes of a goitre?","Graves’ disease, multinodular goitre, Hashimoto’s and iodine deficiency."),
+G("Thyroid eye disease","Look at the eyes from the side and from above. Draw a large H in the air for them to follow.","Bulging eyes, lid retraction or restricted movement.","“There is proptosis with lid retraction.”","What is the eye disease of Graves’?","Orbitopathy from autoimmune orbital inflammation: proptosis, lid retraction and diplopia. Urgent review if vision is threatened."),
+G("Cushingoid features","Look at the face, the back of the neck and the abdomen.","A round face, a fat pad at the neck, bruising or purple stretch marks.","“The patient has a plethoric moon face with a dorsal fat pad.”","What is the commonest cause?","Steroid treatment. Endogenous causes include a pituitary or adrenal tumour. Check BP, glucose and bones."),
+G("Acanthosis nigricans","Look at the back of the neck and the armpits.","Dark, velvety skin.","“There is acanthosis nigricans at the neck.”","What is it associated with?","Insulin resistance (type 2 diabetes, obesity) and PCOS. Rarely, malignancy.")
+],
+[
+G("Swollen calf (DVT)","Compare the two calves. Measure each ten centimetres below the bump under the knee, then feel along the back of the leg.","One calf larger, warm and tender.","“The left calf is 3 cm larger than the right, with tenderness.”","How would you assess a possible DVT?","Wells score, then a D-dimer or leg ultrasound. Treat with an anticoagulant if confirmed."),
+G("Fluid status","Look at the tongue and lips, the skin turgor, the neck veins and the fingertip colour return.","Dry or moist mucosa, flat or raised JVP, fast pulse.","“The patient looks dry: dry mucosa, flat JVP, fast pulse.”","How do you assess fluid status?","Combine mucous membranes, pulse, BP, JVP, oedema, chest findings and urine output."),
+G("Cellulitis","Look at a red, warm area on a limb and feel for warmth and tenderness.","A spreading red, warm, tender area.","“There is unilateral erythema with warmth and swelling, with no skin break.”","What would you do?","Mark the edge, start antibiotics and elevate the limb. Consider a DVT, or necrotising infection if the pain is severe."),
+G("Abdominal tenderness","Watch their face as you gently palpate, starting furthest from the pain.","Wincing, guarding or a rigid abdomen.","“There is tenderness in the right iliac fossa with guarding.”","What does guarding mean?","Peritonism. It suggests perforation or peritonitis and needs urgent senior review."),
+G("NEWS2","Take a full set of observations and score each one.","A total score, and which observations drive it.","“The NEWS2 score is 5, so this needs an urgent review.”","What do the scores trigger?","5 to 6 needs an urgent review. 7 or more needs an emergency response.")
+]
+];
+
+function sigOn(g){return g.off!==true;}
+function sigTotal(){var t=0;BANK.forEach(function(w){w.forEach(function(g){if(sigOn(g)){t++;}});});return t;}
+function sigSeen(){var c=0,k;st.sig=st.sig||{};for(k in st.sig){if(st.sig[k]===1){c++;}}return c;}
+var W="https://en.wikipedia.org/wiki/";
+var LINKS={
+"Raised JVP":[{t:"Video",l:"Measuring the JVP, with clips of the neck (UCT clinical skills)",u:"https://vula.uct.ac.za/access/content/group/9c29ba04-b1ee-49b9-8c85-9a468b556ce2/ClinicalSkills/cvs_05.html"}],
+"Pitting oedema":[{t:"Photos and video",l:"Pitting and non-pitting oedema (MJA)",u:"https://www.mja.com.au/journal/2016/205/4/pitting-and-non-pitting-oedema"}],
+"Chest or leg scar":[{t:"Image",l:"Median sternotomy skin incision (Wikipedia)",u:W+"Sternotomy"}],
+"Displaced apex beat":[{t:"Video",l:"Precordial movements and the PMI (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/precordial.html"}],
+"Xanthelasma":[{t:"Photo",l:"Xanthelasma of the upper lid (EyeRounds, University of Iowa)",u:"https://eyerounds.org/atlas/pages/xanthelasma-left-upper-lid-closeup-of-previous-Atlas-photo.html"},{t:"Photos",l:"Xanthoma and xanthelasma images (DermNet)",u:"https://dermnetnz.org/topics/xanthoma"}],
+"Ejection systolic murmur":[{t:"Audio",l:"Aortic stenosis murmur recording (MSD Manual)",u:"https://www.msdmanuals.com/professional/multimedia/audio/aortic_stenosis_crescendo_decrescendo_murmur"},{t:"Audio",l:"Diamond-shaped systolic murmur (EasyAuscultation)",u:"https://www.easyauscultation.com/cases/307"}],
+"Clubbing":[{t:"Photos",l:"Nail clubbing: severe clubbing, front and side views (Wikipedia)",u:W+"Nail_clubbing"}],
+"Hyperinflation and pursed lips":[{t:"X-ray",l:"Emphysema: barrel chest and flat diaphragm on a lateral chest X-ray (Wikipedia)",u:W+"Chronic_obstructive_pulmonary_disease"}],
+"Wheeze":[{t:"Audio",l:"Wheeze recordings (Ivy Tech library)",u:"https://library.ivytech.edu/RESP/breathsounds"},{t:"Audio",l:"Lung sounds guide (EasyAuscultation)",u:"https://easyauscultation.com/lung-sounds"}],
+"Bibasal crackles":[{t:"Audio",l:"Crackle recordings (Ivy Tech library)",u:"https://library.ivytech.edu/RESP/breathsounds"},{t:"Audio",l:"Lung sounds guide (EasyAuscultation)",u:"https://easyauscultation.com/lung-sounds"}],
+"Reduced chest expansion":[{t:"Videos",l:"Pulmonary exam: inspection and percussion (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/pulmonary.html"}],
+"Stony dull percussion":[{t:"X-ray",l:"Pleural effusion with meniscus sign (Radiopaedia)",u:"https://radiopaedia.org/cases/pleural-effusion-25?lang=gb"}],
+"Jaundice":[{t:"Photos",l:"Conjunctival icterus in four gaze positions (EyeRounds, University of Iowa)",u:"https://eyerounds.org/atlas/pages/icterus-jaundice.html"}],
+"Palmar erythema":[{t:"Photo",l:"Palmar erythema in cirrhosis (MSD Manual)",u:"https://www.msdmanuals.com/home/multimedia/image/palmar-erythema-in-cirrhosis"},{t:"Photos",l:"Palmar erythema of liver disease (DermNet)",u:"https://dermnetnz.org/topics/palmar-erythema"}],
+"Spider naevi":[{t:"Photos",l:"Spider telangiectasia, including in cirrhosis (DermNet)",u:"https://dermnetnz.org/topics/spider-telangiectasis"}],
+"Asterixis":[{t:"Video",l:"Asterixis of both hands, case report (PubMed Central)",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13048649"}],
+"Ascites":[{t:"Photo",l:"Massive ascites with prominent veins (Wikipedia)",u:W+"Ascites"},{t:"Video",l:"Dilated abdominal wall veins in a patient (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/avp.html"}],
+"Hepatomegaly":[{t:"Video",l:"Liver exam with a hepatologist (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/liver.html"}],
+"Irregular pulse":[{t:"ECG",l:"AF compared with sinus rhythm (Wikipedia)",u:W+"Atrial_fibrillation"}],
+"GCS":[{t:"Video and aid",l:"Official GCS demonstration and assessment aid",u:"https://www.glasgowcomascale.org/"}],
+"NEWS2":[{t:"Chart",l:"NEWS2 charts (Royal College of Physicians). A chart, not a photo.",u:"https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"}],
+"The 4AT":[{t:"Video",l:"The 4AT explained in under 3 minutes (the4at.com)",u:"https://www.the4at.com/"}],
+"Facial droop":[{t:"Video",l:"Upper versus lower motor neuron facial weakness (University of Utah)",u:"https://collections.lib.utah.edu/ark:/87278/s6gx7dq6"},{t:"Animation",l:"Upper or lower motor neuron lesion? (RCEM Learning)",u:"https://www.rcemlearning.co.uk/modules/acute-facial-palsy/lessons/clinical-assessment-12/topic/examination-questions/"}],
+"Dysarthria":[{t:"Audio and video",l:"Spastic, flaccid and dystonic dysarthria clips (University of Utah)",u:"https://neurologicexam.med.utah.edu/adult/html/mentalstatus_resources.html"}],
+"Dysphasia":[{t:"Video",l:"Broca and Wernicke aphasia clips (AphasiaBank)",u:"https://talkbank.org/aphasia/GR/"}],
+"Visual field defect":[{t:"Video",l:"Right homonymous hemianopia on confrontation testing (Michigan State)",u:"https://learn.chm.msu.edu/neuroexam/content/cranial_nerves/cranial_nerves_abnormal.html"},{t:"Video",l:"Visual field assessment technique (HKU)",u:"https://hkuelcn.hku.hk/visual-field-assessment/"}],
+"Tone and power":[{t:"Videos",l:"Abnormal tone and strength testing, upper limb (University of Utah)",u:"https://neurologicexam.med.utah.edu/adult/html/motor_abnormal.html"}],
+"Pronator drift":[{t:"Video",l:"Testing for pronator drift in a patient with a UMN lesion (University of Utah)",u:"https://neurologicexam.med.utah.edu/adult/html/motor_abnormal.html"}],
+"Gait and walking aids":[{t:"Videos",l:"Hemiplegic, Parkinsonian and other abnormal gaits (University of Utah)",u:"https://neurologicexam.med.utah.edu/adult/html/gait_abnormal.html"}],
+"Rest tremor":[{t:"Videos",l:"Parkinson's rest tremor, three patients (HKU)",u:"https://hkuelcn.hku.hk/resting-tremor/"}],
+"Cogwheel rigidity":[{t:"Photos and video",l:"Rigidity testing: wrist, elbow, ankle and knee (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/parkinsondisease.html"}],
+"Pressure area":[{t:"Photo",l:"Stage IV pressure ulcer over the ischium (Wikipedia)",u:W+"Pressure_ulcer"}],
+"Petechiae and bruising":[{t:"Photo",l:"Petechiae on the thigh (Wikipedia)",u:W+"Petechia"}],
+"Cervical lymph nodes":[{t:"Image",l:"Inflammatory lymphadenopathy at the mandibular angle (Wikipedia)",u:W+"Lymphadenopathy"}],
+"Conjunctival pallor":[{t:"Photos",l:"Conjunctival and palmar pallor (PubMed Central)",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8606490"}],
+"Splenomegaly":[{t:"Videos",l:"Spleen palpation and percussion (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/spleen.html"}],
+"Swollen calf (DVT)":[{t:"Photo",l:"DVT in the right leg with swelling and redness (Wikipedia)",u:W+"Deep_vein_thrombosis"}],
+"Koilonychia":[{t:"Photo",l:"Spoon-shaped nail in iron-deficiency anaemia (MSD Manual)",u:"https://www.msdmanuals.com/home/multimedia/image/koilonychia"}],
+"Goitre":[{t:"Photo",l:"Endemic goitre (MSD Manual)",u:"https://www.msdmanuals.com/professional/multimedia/image/goiter"},{t:"Videos",l:"Thyroid exam (Stanford Medicine 25)",u:"https://stanfordmedicine25.stanford.edu/the25/thyroid.html"}],
+"Thyroid eye disease":[{t:"Photos",l:"Eyelid retraction and exophthalmos (EyeRounds, University of Iowa)",u:"https://webeye.ophth.uiowa.edu/eyeforum/tutorials/thyroid-eye-disease/2-clinical-presentation.htm"}],
+"Cushingoid features":[{t:"Photos",l:"Moon face, buffalo hump and striae (MSD Manual)",u:"https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/adrenal-disorders/cushing-syndrome"}],
+"Acanthosis nigricans":[{t:"Photos",l:"Acanthosis nigricans of the axilla, neck, knuckles and elbow (DermNet)",u:"https://www.dermnetnz.org/images/acanthosis-nigricans-images"}],
+"Cellulitis":[{t:"Photos",l:"Cellulitis of the arm, shin and leg (Wikipedia)",u:W+"Cellulitis"}]
+};
+/* Target signs per circuit and ward: indexes into BANK[ward]. Change these on the day. */
+var TARGETS={
+A:[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]],
+B:[[2,3],[2,3],[2,3],[2,3],[2,3],[2,3],[2,3],[2,3],[2]],
+C:[[4,5],[4,5],[4,5],[4,5],[4,5],[4,5],[4,5],[4,5],[3,4]]
+};
+var extraOpen={};
+function linksHtml(name){
+  var r=LINKS[name]; if(!r){return '';}
+  var h='<div class="ref"><div class="label">See it for real</div><ul style="margin:6px 0 0;padding-left:0;list-style:none">';
+  r.forEach(function(x){h+='<li style="margin:6px 0"><b>'+x.t+':</b> <a href="'+x.u+'" target="_blank" rel="noopener noreferrer">'+x.l+'</a></li>';});
+  return h+'</ul></div>';
+}
+var STAT=['','Found it','Checked, not there','No patient available'];
+function lc(n){return (n.length>1&&n.charAt(1)===n.charAt(1).toLowerCase())?n.charAt(0).toLowerCase()+n.slice(1):n;}
+function tellSplit(g){var m=g.t.match(/^(“[^”]*”)\s*(.*)$/),say=m?m[1]:g.t,adv=m?m[2]:'';if(!adv&&/\bX\b/.test(say)){adv='Always give the actual number.';}return {say:say,adv:adv};}
+function tellLine(v,g){return v===1?tellSplit(g).say:(v===2?'I checked for '+lc(g.n)+' and it wasn’t there.':'I didn’t have a patient to check for '+lc(g.n)+'. I’ll try to find one.');}
+var PRAISE=['Good, thanks. 👍','Clear, thank you. ✅','Great, that’s helpful. 👏','Nice and clear, thanks. 🙌'];
+var TIPS=['Always say what you did, what you found and what it means.','Give me the finding first, then your interpretation.','Mention anything that would worry you.','Say whether it is new or something you would expect.','Keep it short and clear, like that.'];
+function regReply(v,g){var h=0,i;for(i=0;i<g.n.length;i++){h+=g.n.charCodeAt(i);}
+  if(v===1){var t=tellSplit(g);return PRAISE[h%PRAISE.length]+' '+(t.adv?t.adv:TIPS[(h*7)%TIPS.length]);}
+  if(v===2){return 'Good, thanks, that’s useful to know. Always say you checked properly, so I know you looked.';}
+  return 'OK, thanks for being honest. Try to find a patient if you can.';}
+function splitTop(t){var out=[],d=0,cur='',i,c;t=t.replace(/\.$/,'');
+  for(i=0;i<t.length;i++){c=t.charAt(i);if(c==='(')d++;if(c===')')d--;
+    if(d===0&&c===','){out.push(cur);cur='';continue;}
+    cur+=c;}
+  out.push(cur);var r=[];
+  out.forEach(function(x){x=x.trim();var m=x.match(/^(.*?) and (.+)$/);if(m&&out.length>=2&&x===out[out.length-1].trim()){r.push(m[1]);r.push(m[2]);}else if(x){r.push(x);}});
+  return r.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);});}
+function structAns(a){
+  var sents=a.split(/(?<=\.)\s+(?=[A-Z])/), h='<ol class="pts">';
+  sents.forEach(function(x){
+    var parts=splitTop(x);
+    if(parts.length>=3&&!/^(Then|Look|Check|Assess|Ask|Take|Start|Arrange|Do|Give|Offer|Document|Examine|Palpate|Measure|Request|Repeat|Treat|Refer|Consider|Perform|Send|Confirm|Note|Always|Also|Check)\b/.test(x)){h+='<li class="lst"><ul>'+parts.map(function(y){return '<li>'+y+'</li>';}).join('')+'</ul></li>';}
+    else{h+='<li>'+x+'</li>';}
+  });
+  return h+'</ol>';}
+var dropOpen={};
+function dd(key,title,inner){return '<details class="dd" data-dd="'+key+'"'+(dropOpen[key]?' open':'')+'><summary>'+title+'</summary>'+inner+'</details>';}
+function sigCard(s,i,g,jn){
+  var k=s.n+'-'+i, v=(st.sig||{})[k], opts=[[1,'✓','Found'],[2,'✕','Not there'],[3,'–','No patient']];
+  var h='<div class="sig job'+(v===1?' seen':(v===2?' looked':(v===3?' none':'')))+'"><div class="jhead"><div class="jmain"><div class="jtag">'+(jn?'Job '+jn:'Extra job')+' · Check for</div><h3>'+g.n+'</h3></div>'+(v?'<span class="jchip c'+v+'">'+['','Found','Not there','No patient'][v]+'</span>':'')+'</div>'+
+    dd(k+'h','How to check','<p class="do" style="margin:8px 0 10px">'+g.d+'</p>');
+  h+='<div class="seg" role="group" aria-label="What did you find: '+g.n+'">';
+  opts.forEach(function(o){
+    h+='<button class="sg n'+o[0]+(v===o[0]?' on':'')+'" data-act="sig" data-k="'+k+'" data-v="'+(v===o[0]?0:o[0])+'" aria-pressed="'+(v===o[0])+'"><span class="sgi">'+o[1]+'</span>'+o[2]+'</button>';
+  });
+  h+='</div>';
+  if(v){
+    h+=dd(k+'a','What you’d see if it’s there','<div class="ans"><p>'+g.s+'</p></div>')+
+       dd(k+'c','Your chat with the reg','<div class="ans"><div class="thread"><div class="m out">'+tellLine(v,g)+'</div><div class="m in">'+regReply(v,g)+'</div><div class="m in">'+g.q+'</div></div>'+(dropOpen[k+'r']?'<div class="thread"><div class="m out struct"><b>Your answer:</b>'+structAns(g.a)+'</div></div>':'<button class="revbtn" data-act="rev" data-k="'+k+'r">Tap to answer</button>')+'</div>')+
+       linksHtml(g.n);
+  }
+  return h+'</div>';
+}
+function spot(s){
+  st.sig=st.sig||{};
+  var bank=BANK[s.n-1], tg=s.targets, done=0, h='<div class="card jobs"><div class="label">Jobs list</div>'+dd('nurse'+s.n,'Getting a patient','<p style="font-size:15px;color:var(--muted);margin-top:8px">Ask the nurse in charge which patient has agreed to be seen. Just do the quick bit that shows the sign, then log what you found.</p>');
+  tg.forEach(function(i){h+=sigCard(s,i,bank[i],tg.indexOf(i)+1);if(st.sig[s.n+'-'+i]){done++;}});
+  h+='<p class="prog"><b>'+done+' of '+tg.length+'</b> jobs done'+(done===tg.length?'. Ward cleared.':'.')+'</p></div>';
+  var ex='',n=0;
+  bank.forEach(function(g,i){if(!sigOn(g)||tg.indexOf(i)>-1){return;}ex+=sigCard(s,i,g);n++;});
+  if(n){h+='<details class="others" data-ex="'+s.n+'"'+(extraOpen[s.n]?' open':'')+'><summary>Extra jobs if you have time ('+n+')</summary>'+ex+'</details>';}
+  return h;
+}
+function wardDone(s){st.sig=st.sig||{};return s.targets.every(function(i){return !!st.sig[s.n+'-'+i];});}
+function recalc(){st.solved={};S.forEach(function(w){if(wardDone(w)){st.solved[w.n]=true;}});}
+var S=[];
+function setCircuit(c){S=WARDS.map(function(w,i){return {n:w.n,ward:w.ward,letter:w.letter,targets:TARGETS[c][i]};});recalc();}
+
+var app=document.getElementById('app');
+var clockEl=document.getElementById('clock'), clockTime=document.getElementById('clocktime'), clockLabel=document.getElementById('clocklabel');
+var st=load(), view='home', cur=null, cool=0, coolTimer=null, wrongOpts={}, hintShown={}, msg='', facOK=false;
+
+function load(){
+  try{var r=localStorage.getItem(KEY); if(r){return JSON.parse(r);}}catch(e){}
+  return {circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};
+}
+var pick=null, confirmReset=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function solvedCount(){return Object.keys(st.solved).length;}
+function fmt(sec){var s=Math.abs(Math.round(sec)),m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+
+function tick(){
+  if(!st.start){clockEl.hidden=true;return;}
+  clockEl.hidden=false;
+  var end=st.end||Date.now();
+  var el=(end-st.start)/1000, left=TOTAL-el;
+  if(st.end){clockLabel.textContent='Handed over in';clockTime.textContent=fmt(el);clockEl.classList.remove('over');}
+  else if(left>=0){clockLabel.textContent='Reg arrives in';clockTime.textContent=fmt(left);clockEl.classList.remove('over');}
+  else{clockLabel.textContent='Reg has arrived';clockTime.textContent='+'+fmt(-left);clockEl.classList.add('over');}
+}
+setInterval(tick,1000);
+
+function codeGrid(){
+  var h='<div class="code" role="group" aria-label="Exit code">';
+  S.forEach(function(s){
+    var on=st.solved[s.n];
+    h+='<div class="slot'+(on?' on':'')+'"><i>'+s.n+'</i><b>'+(on?s.letter:'')+'</b><i>&nbsp;</i></div>';
+  });
+  return h+'</div>';
+}
+
+function chooser(){
+  var h='<div class="card"><h2>Which circuit are you on?</h2><p>Your facilitator will tell you. You cannot change it once you start.</p><div class="circ" role="group" aria-label="Circuit">';
+  ['A','B','C'].forEach(function(c){
+    h+='<button class="circbtn'+(pick===c?' on':'')+'" data-act="circuit" data-c="'+c+'" aria-pressed="'+(pick===c)+'">'+c+'</button>';
+  });
+  return h+'</div></div>';
+}
+var SCRIPT=[
+  {t:'in',x:'Hi, it’s Dr Seymour, the on-call med reg. I’m running late: my train’s been held up outside the station and I’ve got one bar of signal 🚂😅'},
+  {t:'ask',ph:'Hi Dr Seymour, no worries. I’m already on the wards.'},
+  {t:'in',x:'Great, thanks for getting in on time 🙏 The day reg rang me on my way in and flagged some patients for review.'},
+  {t:'in',x:'There’s one on each of the nine wards. I know it’s a bit of an ask, but I’d really appreciate it if you could check their signs for me. Then I’ll know who to see first when I get in.'},
+  {t:'ask',ph:'Of course. I’ll message you as I go 👍'},
+  {t:'in',x:'Brilliant, thank you. Tell me what you found and we can even turn it into a bit of learning for you.'}];
+var homeStep=1;
+var IC={msgs:[],pos:0,typing:false,wait:false,tok:0,running:false,done:false,opened:false};
+function icReset(){IC.tok++;IC.msgs=[];IC.pos=0;IC.typing=false;IC.wait=false;IC.running=false;IC.done=false;IC.opened=false;homeStep=1;}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function icRender(){if(view==='home'){render();}}
+function icAdvance(tok){
+  if(tok!==IC.tok){return;}
+  var it=SCRIPT[IC.pos];
+  if(!it){IC.typing=false;IC.wait=false;IC.done=true;icRender();return;}
+  if(it.t==='ask'){IC.typing=false;IC.wait=true;icRender();setTimeout(function(){var e=document.getElementById('ireply');if(e&&tok===IC.tok){try{e.focus({preventScroll:true});}catch(x){}}},50);return;}
+  IC.typing=true;icRender();
+  setTimeout(function(){
+    if(tok!==IC.tok){return;}
+    IC.msgs.push({t:'in',x:it.x});IC.pos++;IC.typing=false;icRender();
+    setTimeout(function(){icAdvance(tok);},IC.pos>=SCRIPT.length?900:550);
+  },1100);
+}
+function icStart(){if(IC.running||IC.done||st.start){return;}IC.running=true;icAdvance(IC.tok);}
+function icReplay(){icReset();IC.done=false;IC.running=true;view='home';render();window.scrollTo(0,0);icAdvance(IC.tok);}
+function icSend(){
+  var it=SCRIPT[IC.pos];if(!it||it.t!=='ask'){return;}
+  var el=document.getElementById('ireply'),v=(el&&el.value||'').trim().slice(0,100)||it.ph;
+  IC.msgs.push({t:'out',x:v});IC.pos++;IC.wait=false;icAdvance(IC.tok);
+}
+function icSkip(){IC.tok++;IC.typing=false;IC.wait=false;IC.done=true;homeStep=2;render();window.scrollTo(0,0);}
+function pstatHtml(){var d=new Date(),tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  return '<div class="pstat"><span>'+tm+'</span><span class="pnotch" aria-hidden="true"></span><span class="pic" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.500" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.500" width="3" height="9.500" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.500" y="2.500" width="15" height="7" rx="1.500" fill="currentColor" stroke="none"/><rect x="23.500" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div>';}
+function recapCard(){return '<div class="notif"><div class="nav">DS</div><div class="ntx"><div class="nh"><b>Dr Seymour</b><span>now</span></div><p>Stuck on a delayed train and running late. The day reg flagged one patient on each of nine wards. Could you check their signs so I know who to see first?</p></div></div>';}
+function introChat(){
+  var last=IC.msgs.length-1;
+  var h='<div class="phone ip'+(IC.opened?'':' opening')+'" role="group" aria-label="Phone: messages with Dr Seymour, the on-call medical reg">'+pstatHtml()+
+    '<div class="mh"><span class="mback" aria-hidden="true"><svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 11 11 20"/></svg></span><div class="mc"><span class="av" aria-hidden="true">DS</span><b>Dr Seymour</b><small>on-call medical reg</small></div><span class="mvid" aria-hidden="true"><svg width="26" height="18" viewBox="0 0 26 18" fill="currentColor"><rect x="0" y="1" width="17" height="16" rx="4"/><path d="M19 7l6-4v12l-6-4z"/></svg></span></div>'+
+    '<div class="msgs" role="log" aria-live="polite"><div class="thread">';
+  var d0=new Date(),tm0=('0'+d0.getHours()).slice(-2)+':'+('0'+d0.getMinutes()).slice(-2),lo=-1;IC.msgs.forEach(function(m,i){if(m.t==='out'){lo=i;}});
+  h+='<div class="stamp"><b>Today</b> '+tm0+'</div>';
+  IC.msgs.forEach(function(m,i){var nx=IC.msgs[i+1],tail=(!nx||nx.t!==m.t)&&!(i===last&&IC.typing&&m.t==='in');h+='<div class="m '+m.t+(tail?' tail':'')+(i===last&&!IC.done?' pop':'')+'" style="animation-delay:0s">'+esc(m.x)+'</div>';if(i===lo){h+='<div class="deliv">'+(i<last?'Read':'Delivered')+'</div>';}});
+  if(IC.typing){h+='<div class="m in typing" aria-label="Dr Seymour is typing"><i></i><i></i><i></i></div>';}
+  h+='</div>';
+  if(IC.wait){
+    var ph=SCRIPT[IC.pos].ph;
+    h+='<div class="ireply"><span class="iplus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span><input type="text" id="ireply" maxlength="100" placeholder="'+esc(ph)+'" autocomplete="off" enterkeyhint="send" aria-label="Your reply to Dr Seymour"><button class="btn" data-act="isend" aria-label="Send"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5V2M2.5 7.5L8 2l5.5 5.5"/></svg></button></div><p class="tiny">Type your own reply, or just tap Send.</p>';
+  }
+  h+='</div></div>';
+  IC.opened=true;
+  return h;
+}
+function page1(){
+  return '<section class="hero"><span class="eyebrow">On call tonight</span><h1>Dr See More’s Signs</h1><p style="font-size:19px;color:var(--ink)">Tonight you’re the on-call ward FY1.</p></section>'+
+    introChat()+
+    (IC.done?'<button class="btn bigstart" data-act="icont">Continue</button>':'')+
+    '<footer>'+(IC.done?'':'<button class="link" data-act="iskip">Skip intro</button> ')+'<button class="link" data-act="fac">Facilitator</button></footer>';
+}
+function home(){
+  var resume=!!st.start;
+  if(!resume&&homeStep===1){return page1();}
+  return '<div class="p2">'+'<section class="hero"><h1>'+(resume?'Instructions':'Get ready')+'</h1>'+(resume?'':'<p style="font-size:19px;color:var(--ink)">Two quick taps, then you’re on the wards.</p>')+'</section>'+
+  (resume?'':recapCard())+
+  (resume?'<div class="card"><h2>You are on Circuit '+st.circuit+'</h2></div>':
+    ratingCard('pre','Step 1 of 3','Before you start, how are you feeling about this? Be honest, it only takes a few seconds.')+
+    '<div class="card step"><div class="stepno">Step 2 of 3</div><h2>Which circuit are you on?</h2><p>Your facilitator will tell you. You can\u2019t change it later.</p><div class="circ" role="group" aria-label="Circuit">'+
+    ['A','B','C'].map(function(c){return '<button class="circbtn'+(pick===c?' on':'')+'" data-act="circuit" data-c="'+c+'" aria-pressed="'+(pick===c)+'">'+c+'</button>';}).join('')+'</div></div>')+
+    '<button class="btn bigstart" data-act="start"'+((!resume&&(!pick||!rated('pre')))?' disabled':'')+'>'+(resume?'Resume':'Step 3: start the clock')+'</button>'+
+  '<div class="card"><h2>How it works</h2><ol class="how">'+
+  '<li><b>Work in pairs</b>, one phone between you. One of you examines, the other reads the card.</li>'+
+  '<li><b>Ask the nurse in charge</b> for a patient who\u2019s agreed to be seen. Introduce yourself and get consent first.</li>'+
+  '<li><b>On each ward</b>, do the quick bit for each job, then tap what you found: Found it, Checked but not there, or No patient. Then tell the reg what you found.</li>'+
+  '<li><b>Clear all nine wards</b>, then message the reg to hand over. Any order you like.</li></ol></div>'+
+  '<div class="notice legal"><b>Please read: educational use only</b><ul>'+
+  '<li><b>Fictional scenario.</b> The phone, the messages and the reg are part of a teaching game. Nothing here is clinical advice or a substitute for supervised clinical practice.</li>'+
+  '<li><b>Real communication.</b> Real handovers and clinical messages must go through your organisation\u2019s approved, secure channels, in line with its information governance policy and GMC confidentiality guidance. Never use personal phones or messaging apps.</li>'+
+  '<li><b>Confidentiality comes first.</b> This app holds no patient information. Never enter, photograph, record or share anything that could identify a patient, including names, dates of birth, NHS or hospital numbers and bed numbers.</li>'+
+  '<li><b>Patients and consent.</b> Only examine a patient who has agreed, with the knowledge of the nurse in charge or your supervisor. Introduce yourself, wash your hands, and stop if they are unwell or change their mind. If you are worried about a patient, tell the nurse in charge or their responsible clinician straight away. Do not rely on this app.</li>'+
+  '<li><b>Teaching content.</b> The signs and answers are simplified teaching summaries. They may not match local guidelines or the patient in front of you, so check with your supervising clinician.</li>'+
+  '<li><b>Your data.</b> Your ratings and feedback are stored only on this device. The response code you may share contains no personal details.</li></ul></div>'+
+
+  '<div class="credit"><b>Created by Dr Ayaz Mehmood</b><span>Clinical Teaching Fellow</span><span>Luton &amp; Dunstable University Hospital, Bedfordshire Hospitals NHS Foundation Trust</span><span>A teaching resource for medical students. Not an official Trust system.</span></div>'+
+  '</div><footer><button class="link" data-act="ireplay">Replay intro</button> <button class="link" data-act="fac">Facilitator</button></footer>';
+}
+
+var FORM_URL='';
+var RQ=['I can spot clinical signs on a real patient.','I can describe what I see the way a senior expects.','I can explain what a sign means and what I would do next.'];
+function rateRow(g,q){
+  var cur=(st[g]||[])[q], h='<div class="rq"><p>'+RQ[q]+'</p><div class="rrow" role="group" aria-label="'+RQ[q]+'">';
+  for(var v=1;v<=5;v++){h+='<button class="rbtn'+(cur===v?' on':'')+'" data-act="rate" data-g="'+g+'" data-q="'+q+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+v+'</button>';}
+  return h+'</div><div class="rends"><span>Not at all</span><span>Very confident</span></div></div>';
+}
+function rated(g){var a=st[g]||[];return a[0]>0&&a[1]>0&&a[2]>0;}
+function ratingCard(g,title,sub){
+  var h='<div class="card step"><div class="stepno">'+title+'</div><h2>How confident do you feel?</h2><p>'+sub+'</p>';
+  for(var q=0;q<3;q++){h+=rateRow(g,q);}
+  return h+'</div>';
+}
+function code(){
+  var a=st.pre||[],b=st.post||[];
+  return 'ETW-'+st.circuit+'-'+a.join('')+'-'+b.join('')+'-'+(st.rate||'');
+}
+function postCard(){
+  var h=ratingCard('post','After the session','Same three as before. Be honest, it helps us make the session better.');
+  h+='<div class="card"><h2>How useful was this session?</h2><div class="rrow" role="group" aria-label="Usefulness">';
+  for(var v=1;v<=5;v++){h+='<button class="rbtn'+(st.rate===v?' on':'')+'" data-act="rate" data-g="rate" data-q="0" data-v="'+v+'" aria-pressed="'+(st.rate===v)+'">'+v+'</button>';}
+  h+='</div><div class="rends"><span>Not useful</span><span>Very useful</span></div>'+
+    '<label class="flab" for="fb1">One thing you learned (optional)</label><textarea id="fb1" class="fbox" rows="2" data-fb="learn">'+(st.learn||'')+'</textarea>'+
+    '<label class="flab" for="fb2">One thing to improve (optional)</label><textarea id="fb2" class="fbox" rows="2" data-fb="improve">'+(st.improve||'')+'</textarea>'+
+    '<p class="tiny">Never include patient details or names.</p></div>';
+  if(rated('post')&&st.rate){
+    var a=st.pre||[],b=st.post||[];
+    h+='<div class="card"><h2>Your confidence, before and after</h2>';
+    for(var q=0;q<3;q++){var d=b[q]-a[q];h+='<div class="delta"><span>'+RQ[q]+'</span><b class="'+(d>0?'up':(d<0?'dn':''))+'">'+a[q]+' → '+b[q]+(d>0?' (+'+d+')':(d<0?' ('+d+')':' (same)'))+'</b></div>';}
+    h+='<p class="tiny" style="margin-top:12px">Your response code:</p><div class="rcode">'+code()+'</div><p class="tiny">Show or read this code to your facilitator.</p>'+
+      (FORM_URL?'<a class="btn" style="margin-top:10px;text-align:center;text-decoration:none" href="'+FORM_URL+'" target="_blank" rel="noopener">Open the feedback form</a>':'')+'</div>';
+  }
+  return h;
+}
+var SHORT=['Cardio','Resp','Gastro','Acute','Stroke','Geris','Haem/Onc','Endo','Gen Med'];
+function ecgBeat(x,y){return 'M'+x+','+y+' h6 q3,-6 6,0 h4 l2,4 l3,-24 l3,28 l2,-8 h4 q4,-8 8,0 h4';}
+function regCheer(n){return ['Update me on each ward when you are ready.','First ward done, great start 👏 Keep them coming.','Two down, brilliant. This is really helping 🙌','Three wards in. Lovely work, keep that pace up.','Four done! You’re making my life so much easier 😅','Halfway there and I’m already getting a clearer picture. Great work 👏','Six down. You’d make a great reg 😉','Seven! Nearly there, you’re smashing it 🚀','One ward to go. Honestly, I couldn’t have asked for a better FY1 🙏','That is everything? Message me and I will pick it up from here.'][Math.max(0,Math.min(9,n))];}
+function treasure(){
+  var n=solvedCount(), i, d=new Date(), tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var seg='';
+  for(i=0;i<9;i++){seg+='<i class="pseg'+(i<n?' on':'')+'"></i>';}
+  var h='<div class="phone hs" role="group" aria-label="Ward phone home screen">'+
+    '<div class="pstat"><span>'+tm+'</span><span class="pnotch" aria-hidden="true"></span><span class="pic" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.500" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.500" width="3" height="9.500" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.500" y="2.500" width="15" height="7" rx="1.500" fill="currentColor" stroke="none"/><rect x="23.500" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div>'+
+    '<div class="pwidget"><div class="pwl">Jobs list</div><div class="pwn">'+n+'<small>/9 wards done</small></div><div class="pbar" aria-hidden="true">'+seg+'</div></div>'+
+    '<div class="pgrid">';
+  S.forEach(function(w){
+    var on=st.solved[w.n], left=0;
+    w.targets.forEach(function(j){if(!(st.sig||{})[w.n+'-'+j]){left++;}});
+    h+='<button class="papp'+(on?' isdone':'')+'" data-act="open" data-n="'+w.n+'" aria-label="Ward '+w.n+', '+w.ward+(on?', done':', '+left+' to log')+'">'+
+      '<span class="ptile'+(on?' done':'')+'" style="--wc:'+WCOL[w.n-1]+'">'+(on?'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#3dff8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>':icon(w.n,42))+
+      (on?'':'<i class="pbadge">'+left+'</i>')+'</span>'+
+      '<span class="pname">'+SHORT[w.n-1]+'</span></button>';
+  });
+  var all=n===9;
+  return h+'</div><div class="pnote"><span class="mi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><div class="pnb"><div class="pnh"><b>Messages</b><em>now</em></div><div class="pnt"><b>Dr Seymour</b><span>'+regCheer(n)+'</span></div></div></div><div class="pdots" aria-hidden="true"><i class="on"></i><i></i></div><div class="pdock" aria-hidden="true"><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.500 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><span class="dk" style="background:linear-gradient(#5fb4ff,#1b6fe0)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></span><span class="dk" style="background:linear-gradient(#ffd75a,#f0a30a)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg></span></div><div class="phome" aria-hidden="true"></div></div>';
+}
+
+function map(){
+  var n=solvedCount();
+  var h='<p class="tiny" style="margin-top:16px">Circuit '+st.circuit+' \u00b7 tap a ward</p>'+treasure();
+  if(n===9&&!st.end){
+    h+='<div class="card"><h2>That\u2019s every ward</h2><p>Nothing left to report. Message the reg to hand over.</p><button class="btn" data-act="word" style="width:100%;margin-top:12px">Message the reg</button></div>';
+  }
+  if(st.end){h+='<button class="btn" data-act="finish">See your result</button>';}
+  h+='<footer><button class="link" data-act="home">Instructions</button> <button class="link" data-act="fac">Facilitator</button> <button class="link" data-act="startover">'+(confirmReset?'Tap again to start over':'Start over')+'</button></footer>';
+  return h;
+}
+
+var WCOL=['#b3261e','#1f5fa8','#9a5b0f','#7a3b8f','#0b6e6a','#556b2f','#a3224f','#c2570c','#33566b'];
+function ward(s){
+  var done=!!st.solved[s.n];
+  var h='<div class="crumb"><button class="btn alt small" data-act="map">Home screen</button></div>'+
+  '<div class="ward"><div class="label" style="margin-top:16px">Ward '+s.n+' of 9 · Circuit '+st.circuit+'</div><div class="whead" style="--wc:'+WCOL[s.n-1]+'"><span class="badge">'+icon(s.n,34)+'</span><h2>'+s.ward+'</h2></div></div>'+
+  spot(s);
+  if(done){h+='<div class="card"><h2>Ward done ✅</h2><div class="thread"><div class="who">Dr Seymour \u00b7 on-call medical reg</div><div class="m in">'+esc(regCheer(solvedCount()))+'</div></div><p class="tiny" style="margin-top:8px">Back to the phone for the next one.</p></div>';}
+  return h+'<button class="btn" data-act="map">Back to home screen</button>';
+}
+
+function tally(){
+  var seen=[],not=[],none=[],k,parts,n,i,g;
+  st.sig=st.sig||{};
+  for(k in st.sig){parts=k.split('-');n=+parts[0];i=+parts[1];g=BANK[n-1]&&BANK[n-1][i];if(!g){continue;}
+    var v=st.sig[k];(v===1?seen:(v===2?not:none)).push(g.n);}
+  return {seen:seen,not:not,none:none};
+}
+function badges(){
+  var t=tally(),b=[];
+  if(t.seen.length>=20){b.push('Sign spotter');}
+  else if(t.seen.length>=10){b.push('Keen eye');}
+  if(t.seen.length>=1&&t.none.length===0){b.push('Every patient found');}
+  if(!b.length){return '';}
+  return '<div class="badges">'+b.map(function(x){return '<span class="chip">'+x+'</span>';}).join('')+'</div>';
+}
+function listCard(title,arr){
+  if(!arr.length){return '';}
+  return '<details class="others"><summary>'+title+' ('+arr.length+')</summary><ul>'+arr.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>';
+}
+function finish(){
+  var el=(st.end-st.start)/1000, t=tally();
+  return '<section class="hero"><h1>Handover done 🎉</h1><div class="thread big"><div class="who">Dr Seymour \u00b7 on-call medical reg</div><div class="m out">All nine wards covered. Over to you.</div><div class="m in">Brilliant, thanks. That\u2019s a really clear handover and I know who to see first. Well done 🎉 I\u2019ll be in shortly to take it from here.</div><div class="dlv">Delivered</div></div></section>'+
+  '<div class="stats"><div class="stat"><b>'+fmt(el)+'</b><span>time</span></div>'+
+  '<div class="stat"><b>'+t.seen.length+'</b><span>signs found</span></div>'+
+  '<div class="stat"><b>'+t.not.length+'</b><span>checked, not there</span></div>'+
+  '<div class="stat"><b>'+t.none.length+'</b><span>no patient</span></div></div>'+
+  badges()+listCard('Signs you found',t.seen)+listCard('Checked, not there',t.not)+listCard('No patient, so revise these',t.none)+
+  postCard()+'<div class="card"><h2>Want feedback?</h2><p>Come and find your facilitator if you would like to talk through a patient you saw: the finding, what it means, and what you would do next. It is optional.</p></div>'+
+  '<div class="notice"><b>Remember:</b> the phone and the reg were part of a fictional teaching scenario. Real handovers and clinical messages go through your organisation\u2019s approved secure channels, and patient confidentiality always comes first. Do not use names, dates of birth, NHS or hospital numbers or bed numbers when you discuss a patient, and do not treat this app as clinical advice.</div>'+
+  '<button class="btn alt" data-act="map">Back to the map</button>'+
+  '<div class="credit"><b>Created by Dr Ayaz Mehmood</b><span>Clinical Teaching Fellow</span><span>Luton &amp; Dunstable University Hospital, Bedfordshire Hospitals NHS Foundation Trust</span><span>A teaching resource for medical students. Not an official Trust system.</span></div>';
+}
+
+function fac(){
+  if(!facOK){
+    return '<div class="crumb"><button class="btn alt small" data-act="back">Back</button></div>'+
+    '<div class="card"><h2>Facilitator</h2><p>Enter the PIN.</p><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off">'+
+    '<div class="msg bad" id="pinmsg"></div><button class="btn" data-act="pin">Unlock</button></div>';
+  }
+  var h='<div class="crumb"><button class="btn alt small" data-act="back">Back</button></div>'+
+  '<div class="card"><h2>This phone</h2><p>Clears the clock, circuit and all progress on this device.</p><button class="btn" data-act="reset">Reset this phone</button></div>'+
+  '<div class="card"><h2>Targets by circuit</h2><p>A ward clears when every target sign is logged as found, checked but not there, or no patient.</p></div>';
+  ['A','B','C'].forEach(function(c){
+    h+='<div class="card"><h2>Circuit '+c+'</h2><div style="overflow-x:auto"><table><tr><th>#</th><th>Ward</th><th>Target signs</th></tr>';
+    WARDS.forEach(function(w,i){
+      var names=TARGETS[c][i].map(function(j){return BANK[i][j].n;}).join(', ');
+      h+='<tr><td>'+w.n+'</td><td>'+w.ward+'</td><td>'+names+'</td></tr>';
+    });
+    h+='</table></div></div>';
+  });
+  h+='<div class="card"><h2>Sign bank ('+sigTotal()+' signs)</h2><p>Every sign available. Tell me which to remove, and which to set as targets for each circuit and ward, once you know what the wards have.</p>';
+  WARDS.forEach(function(w,i){
+    h+='<h3 style="margin-top:12px;font-size:17px">'+w.n+'. '+w.ward+'</h3><ul style="margin:4px 0 0;padding-left:20px">';
+    BANK[i].forEach(function(g){h+='<li>'+g.n+(LINKS[g.n]?'':' <small>(no photo or audio link yet)</small>')+'</li>';});
+    h+='</ul>';
+  });
+  h+='</div>'+
+  '<div class="card"><h2>Rota</h2><p>3 circuits of 7 students, each split into 2 teams (4 and 3). Within a team, students work in pairs with one phone per pair (the team of 3 has one trio). One examines, one reads the card and checks. Within a circuit, team 1 starts at ward 1 and team 2 at ward 5, then both move round in order, wrapping from 9 to 1. Each circuit has its own patients, so a patient is seen by one team at a time. Agree suitable patients with each ward before the session and tell the nurse in charge which circuit each patient belongs to.</p></div>';
+  return h;
+}
+
+function render(){
+  var h;
+  if(view==='home') h=home();
+  else if(view==='map') h=map();
+  else if(view==='ward') h=ward(cur);
+  else if(view==='finish') h=finish();
+  else h=fac();
+  app.innerHTML=h;
+  var hb=document.querySelector('header.bar');if(hb){hb.hidden=(view==='home'&&!st.start);}
+  tick();
+}
+
+function startCool(){
+  cool=10;
+  clearInterval(coolTimer);
+  coolTimer=setInterval(function(){
+    cool--;
+    if(cool<=0){cool=0;clearInterval(coolTimer);msg='';}
+    if(view==='ward'){render();}
+  },1000);
+}
+
+var prev='home';
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var a=b.getAttribute('data-act');
+  if(a==='startover'){
+    if(!confirmReset){confirmReset=true;render();return;}
+    confirmReset=false;st={circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};save();
+    icReset();S=[];pick=null;wrongOpts={};hintShown={};view='home';facOK=false;render();return;
+  }
+  confirmReset=false;
+  if(a==='sig'){
+    st.sig=st.sig||{};var kk=b.getAttribute('data-k'),vv=+b.getAttribute('data-v');
+    if(vv===0){delete st.sig[kk];}else{st.sig[kk]=vv;}
+    recalc();save();render();
+  }
+  else if(a==='rate'){
+    var g=b.getAttribute('data-g'),q=+b.getAttribute('data-q'),v=+b.getAttribute('data-v');
+    if(g==='rate'){st.rate=v;}else{st[g]=st[g]||[0,0,0];st[g][q]=v;}
+    save();var y=window.scrollY;render();window.scrollTo(0,y);
+  }
+  else if(a==='rev'){dropOpen[b.getAttribute('data-k')]=true;var y2=window.scrollY;render();window.scrollTo(0,y2);}
+  else if(a==='isend'){icSend();}
+  else if(a==='iskip'){icSkip();}
+  else if(a==='icont'){homeStep=2;render();window.scrollTo(0,0);}
+  else if(a==='ireplay'){icReplay();}
+  else if(a==='circuit'){pick=b.getAttribute('data-c');render();}
+  else if(a==='start'){
+    if(!st.start){if(!pick||!rated('pre')){return;}st.circuit=pick;setCircuit(pick);st.start=Date.now();save();}
+    view=st.end?'finish':'map'; render();
+  }else if(a==='home'){view='home';render();}
+  else if(a==='map'){view='map';render();window.scrollTo(0,0);}
+  else if(a==='open'){cur=S[+b.getAttribute('data-n')-1];view='ward';msg='';render();window.scrollTo(0,0);}
+  else if(a==='word'){
+    if(solvedCount()===9){st.end=Date.now();save();view='finish';render();window.scrollTo(0,0);}
+  }else if(a==='finish'){view='finish';render();}
+  else if(a==='fac'){prev=view;facOK=false;view='fac';render();}
+  else if(a==='back'){view=prev==='fac'?'home':prev;render();}
+  else if(a==='pin'){
+    var p=document.getElementById('pin').value;
+    if(p===PIN){facOK=true;render();}
+    else{document.getElementById('pinmsg').textContent='Wrong PIN.';}
+  }else if(a==='reset'){
+    st={circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};save();
+    icReset();S=[];pick=null;wrongOpts={};hintShown={};view='home';facOK=false;render();
+  }
+});
+app.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-fb');if(k){st[k]=t.value.slice(0,300);save();}});
+app.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute){if(d.getAttribute('data-ex')){extraOpen[d.getAttribute('data-ex')]=d.open;}if(d.getAttribute('data-dd')){dropOpen[d.getAttribute('data-dd')]=d.open;}}},true);
+app.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('g[data-act]')){
+    e.preventDefault();e.target.closest('g[data-act]').dispatchEvent(new MouseEvent('click',{bubbles:true}));return;
+  }
+  if(e.key==='Enter'){
+    var t=e.target;
+    if(t.id==='ireply'){var sb=app.querySelector('[data-act="isend"]');if(sb){sb.click();}}
+    if(t.id==='pin'){app.querySelector('[data-act="pin"]').click();}
+  }
+});
+
+if(st.circuit&&TARGETS[st.circuit]){setCircuit(st.circuit);}else{st.start=null;st.end=null;}
+view=st.start?(st.end?'finish':'map'):'home';
+render();
+icStart();
+})();
+</script>
+</body>
+</html>
