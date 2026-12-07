@@ -79,13 +79,10 @@ header.bar::after{content:'';display:block;height:6px;background:repeating-linea
 .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-family:var(--mono);font-weight:600}
 .row .name{flex:1;font-weight:700}
 .row .name small{display:block;font-weight:400;color:var(--muted);font-size:14px}
-.tag{flex:none;font-family:var(--mono);font-weight:600;min-width:38px;height:38px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px}
-.tag.done{border:2px solid var(--good);color:var(--good);font-size:22px;background:var(--surface)}
 
 .circ{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .circbtn{min-height:64px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-family:var(--mono);font-weight:600;font-size:28px;color:var(--ink)}
 .circbtn.on{border-color:var(--accent);background:var(--tint);color:var(--accent)}
-.tmap{width:100%;height:auto;display:block;margin-top:16px}
 .wicon{display:inline-block;vertical-align:middle}
 .whead{display:flex;align-items:center;gap:12px;margin-top:8px}
 .whead{background:var(--wc,var(--deep));color:#fff;border-radius:14px;padding:12px 14px}
@@ -104,17 +101,10 @@ details.others ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
 .sig.seen{border-color:var(--good);background:var(--gtint)}
 .sig.looked{border-color:var(--warn);background:var(--wtint)}
 .sig.none{border-color:var(--muted);background:var(--ntint)}
-.sbtn-seen{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
-.sbtn-looked{color:var(--warn)!important;border-color:var(--warn)!important}
-.sbtn-none{color:var(--muted)!important;border-color:var(--muted)!important}
 .sig h3{font-size:19px}
 .sig p{margin-top:6px;font-size:15px}
-.sigbtns{display:flex;gap:10px;margin-top:10px}
 .ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--gtint);border:2px solid var(--good)}
 .ans.q{background:var(--tint);border-color:var(--accent)}
-.alabel{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
-.ans.q .alabel{color:var(--accent)}
-.alabel2{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px!important}
 .say{font-size:18px!important;font-weight:700;line-height:1.35}
 .stepno{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .card.step{border-left-width:10px}
@@ -133,7 +123,6 @@ ol.how li{margin:8px 0}
 .papp{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
 .ptile{position:relative;width:66px;height:66px;border-radius:18px;background:var(--wc);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .ptile.done{background:#14532d;box-shadow:0 0 0 2px #3dff8a}
-.pl{font-family:var(--mono);font-size:36px;color:#3dff8a}
 .pbadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#e5322d;color:#fff;font:700 13px/22px var(--mono);font-style:normal;text-align:center;border:2px solid #0e2229}
 .pbadge.ok{background:#3dff8a;color:#06201a}
 .pname{font-size:13px;font-weight:600;color:#e8f0ee}
@@ -149,38 +138,17 @@ ol.how li{margin:8px 0}
 .pnote b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4fd6c9}
 .chat{margin-top:16px;display:flex;gap:10px;align-items:flex-end}
 .chat .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 13px var(--mono)}
-.chat .bub{background:#e3f1ee;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:16px}
-.chat .bub small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .card.jobs{border-left-color:var(--wc,var(--accent))}
 .sig.job{border-width:1px;border-left:6px solid var(--wc,var(--accent));padding:12px 12px 12px 12px}
 .sig.job.seen{border-left-color:var(--good)}.sig.job.looked{border-left-color:var(--warn)}.sig.job.none{border-left-color:var(--muted)}
 .jhead{display:flex;gap:12px;align-items:center}
-.jdot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font:700 18px var(--mono);color:#fff}
-.sig.seen .jdot{background:var(--good);border-color:var(--good)}
-.sig.looked .jdot{background:var(--warn);border-color:var(--warn)}
-.sig.none .jdot{background:var(--muted);border-color:var(--muted)}
 .jtag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.rq{margin-top:14px}.rq p{font-size:15px;font-weight:600}
-.rrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-.rbtn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 18px var(--mono)}
-.rbtn.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.rends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
-.flab{display:block;margin-top:14px;font-weight:600;font-size:15px}
-.fbox{width:100%;margin-top:6px;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
-.delta{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.delta b{flex:none;font-family:var(--mono)}.delta b.up{color:var(--good)}.delta b.dn{color:var(--warn)}
-.rcode{font:700 20px var(--mono);letter-spacing:.06em;padding:10px;border-radius:10px;background:var(--bg);border:2px dashed var(--muted);text-align:center;word-break:break-all}
-.card.scen{border-left-color:var(--warn);background:var(--wtint)}.card.scen p{margin-top:6px;font-size:16px}
-.sigbtns3{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .prog{margin-top:12px;font-size:15px}
 details.others .sig{margin:10px 0}
-.sigmeta{margin-top:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--accent);font-weight:700;font-size:14px;border:1px solid var(--accent)}
 .mark{font-weight:700}
 .mark.ok{color:var(--good)}
-.tmap g[data-act]{cursor:pointer}
-.tmap g[data-act]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .crumb{margin-top:16px}
 .ward h2{font-size:26px}
 .ward .whead h2{font-size:19px}
@@ -190,18 +158,11 @@ details.others .sig{margin:10px 0}
 .opt{width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-weight:500}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.8}
-.opt.yes{border-color:var(--good);background:var(--tint)}
 .opt:disabled{cursor:not-allowed}
 .msg{margin-top:12px;min-height:24px;font-weight:500}
 .msg.bad{color:var(--bad)}
 .hint{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:16px}
-.hintbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.reveal{text-align:center;padding:8px 0 4px}
-.reveal .big{font-family:var(--mono);font-weight:600;font-size:80px;line-height:1;color:var(--good);display:inline-block;animation:pop .5s ease-out}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion: reduce){.reveal .big{animation:none}}
-.teach{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--tint)}
-.teach b{font-family:var(--display)}
 
 input[type=text],input[type=password]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;font-family:var(--mono);font-size:20px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
 input[type=password]{letter-spacing:.3em}
@@ -220,16 +181,11 @@ header.bar::after{display:none}
 .clock{font-weight:700}
 .clock small{text-transform:none;letter-spacing:0;font-size:12px}
 .hero h1{font-size:34px;font-weight:700;letter-spacing:-.01em;text-transform:none}
-.card{border-left:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.card.step,.card.jobs,.card.scen{border-left:1px solid var(--line)}
-.card.scen{background:#fff7e6;border-color:#ecd9a8}
-.notice{border:1px solid #ecd9a8;border-radius:12px;background:#fff7e6}
-.label,.stepno,.alabel,.alabel2,.jtag,.sigmeta,.pwl,.pnote b{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
-.alabel,.alabel2,.jtag,.sigmeta{font-size:13px}
+.card{border-left:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)} .card.step,.card.jobs{border-left:1px solid var(--line)}
+.notice{border:1px solid #ecd9a8;border-radius:12px;background:#fff7e6} .label,.stepno,.jtag,.pwl,.pnote b{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700} .jtag{font-size:13px}
 .pwl,.pnote b{font-size:13px}
 .whead h2,.ward .whead h2{text-transform:none;letter-spacing:0;font-size:20px}
 .sig.job{border-width:1px;border-left-width:1px}
-.rcode{font-size:18px;letter-spacing:.02em;border-style:solid;border-width:1px}
 .pwn{font-weight:700}
 .ptile{box-shadow:none}
 .phone{box-shadow:0 2px 8px rgba(0,0,0,.18)}
@@ -277,22 +233,14 @@ details.dd[open] summary::after,details.others[open] summary::after{transform:ro
 .thread .dlv{align-self:flex-end;font-size:11px;color:var(--muted);margin-top:-2px}
 details.dd .ans{background:none;border:0;padding:0}
 details.dd .ans.q{margin:10px 0 12px}
-details.dd .ans .thread{margin-top:8px}
-.card.scen,.notice{color:#13232b}
-.card.scen h2,.card.scen .label,.notice b{color:#13232b}
-.card.scen .label{color:#7a4a00}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.scen,:root:not([data-theme="light"]) .notice{background:#3a2e14;border-color:#5b4a22;color:#f5ead0}:root:not([data-theme="light"]) .card.scen .label,:root:not([data-theme="light"]) .card.scen h2,:root:not([data-theme="light"]) .notice b{color:#f5ead0}}
+details.dd .ans .thread{margin-top:8px} .notice{color:#13232b} .notice b{color:#13232b}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .notice{background:#3a2e14;border-color:#5b4a22;color:#f5ead0} :root:not([data-theme="light"]) .notice b{color:#f5ead0}}
 details.rev{margin-top:10px}
 details.rev summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #0a84ff;color:#0a84ff;font-weight:700;font-size:15px}
 details.rev summary::-webkit-details-marker{display:none}
 details.rev[open] summary{display:none}
 details.dd details.rev summary::after{display:none}
 details.dd details.rev summary{border-bottom:0!important}
-.m.struct b{display:block;margin-bottom:2px;font-size:14px}
-.m.struct ol.pts{margin:4px 0 0;padding-left:20px}
-.m.struct ol.pts>li{margin:4px 0}
-.m.struct ul{margin:2px 0 0;padding-left:18px}
-.m.struct li li{margin:1px 0}
 .jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .jmain{min-width:0}
 .jchip{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;color:#fff}
@@ -305,15 +253,9 @@ details.dd details.rev summary{border-bottom:0!important}
 .sg.on{color:#fff}.sg.n1.on{background:var(--good)}.sg.n2.on{background:var(--warn)}.sg.n3.on{background:var(--muted)}
 .sig.job{padding:14px}
 .sig.job h3{font-size:19px;margin-top:2px}
-.revbtn{margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #0a84ff;background:transparent;color:#0a84ff;font-weight:700;font-size:15px}
 .thread{padding-bottom:2px}
 details.dd[open]{padding-bottom:12px}
 .wrap{padding-bottom:120px}
-.m.struct ol.pts>li.lst{list-style:none;margin-left:-20px}
-.m.struct ol.pts>li.lst>ul{padding-left:20px}
-.m.struct ol.pts{list-style:none;padding-left:0}
-.m.struct ol.pts>li.lst{margin-left:0}
-.m.struct ol.pts>li:not(.lst){margin:6px 0}
 .notice.legal ul{margin:8px 0 0;padding-left:18px}.notice.legal li{margin:8px 0;font-size:15px}.notice.legal>b{font-size:17px}
 /* fewer nested borders */
 .card.jobs{background:transparent;border:0;box-shadow:none;padding:0}
@@ -327,12 +269,8 @@ details.dd .ans,details.dd .ans.q{border:0;background:transparent;padding:0 2px;
 .sig.job .seg{margin-top:8px;margin-bottom:6px}
 .sig.job details.dd:first-of-type{border-top:0}
 .credit{margin-top:24px;padding:14px 4px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:2px}.credit b{color:var(--ink);font-size:15px}
-/* opening chat */
-.introchat{margin-top:14px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
-.introchat .who{text-align:center;font-size:12px;color:var(--muted);margin-bottom:6px}
 .m.pop{opacity:0;animation:msgin .45s ease-out forwards}
 @keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.introchat.noanim .m.pop{animation:none;opacity:1}
 @media (prefers-reduced-motion: reduce){.m.pop{animation:none;opacity:1}}
 .m.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
 .m.typing i{width:8px;height:8px;border-radius:50%;background:#8e8e93;animation:blink 1s infinite}
@@ -368,13 +306,8 @@ details.dd .ans,details.dd .ans.q{border:0;background:transparent;padding:0 2px;
 .p2 .card{background:var(--surface);border:0;border-radius:20px;padding:18px 16px;margin-top:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .p2 .card h2{font-size:20px;margin:0 0 4px}
 .p2 .card.step p{color:var(--muted);font-size:15px;margin:0 0 6px}
-.p2 .stepno{display:inline-block;font:600 12px var(--body);letter-spacing:.04em;text-transform:none;color:#0a84ff;background:rgba(10,132,255,.12);padding:3px 10px;border-radius:999px;margin-bottom:8px}
-.p2 .rq{margin-top:16px}.p2 .rq>p{font-weight:600;font-size:16px;margin:0 0 8px;color:var(--ink)}
-.p2 .rrow,.p2 .circ{gap:0;padding:3px;border-radius:13px;background:rgba(120,120,128,.16);margin-top:0}
-.p2 .rbtn,.p2 .circbtn{border:0;background:transparent;border-radius:10px;min-height:44px;color:var(--ink);font:600 18px var(--body)}
-.p2 .circ .circbtn{font-size:22px!important;min-height:48px}
-.p2 .rbtn.on,.p2 .circbtn.on{background:#0a84ff;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.p2 .rends{font-size:12.5px;color:var(--muted);margin-top:5px}
+.p2 .stepno{display:inline-block;font:600 12px var(--body);letter-spacing:.04em;text-transform:none;color:#0a84ff;background:rgba(10,132,255,.12);padding:3px 10px;border-radius:999px;margin-bottom:8px} .p2 .circ{gap:0;padding:3px;border-radius:13px;background:rgba(120,120,128,.16);margin-top:0} .p2 .circbtn{border:0;background:transparent;border-radius:10px;min-height:44px;color:var(--ink);font:600 18px var(--body)}
+.p2 .circ .circbtn{font-size:22px!important;min-height:48px} .p2 .circbtn.on{background:#0a84ff;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .p2 .btn.bigstart{margin-top:18px;min-height:54px;border-radius:16px;border:0;background:#0a84ff;color:#fff;font-size:18px}
 .p2 .btn.bigstart:disabled{background:rgba(120,120,128,.35);color:rgba(255,255,255,.8)}
 .p2 ol.how{list-style:none;counter-reset:h;padding:0;margin:10px 0 0}
@@ -488,17 +421,8 @@ details.dd .ans,details.dd .ans.q{border:0;background:transparent;padding:0 2px;
 .ginput::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
 .wpace{position:sticky;top:64px;z-index:4;margin:10px -16px 0;padding:9px 16px;background:var(--tint);color:var(--deep);font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
 .wpace:empty{display:none}.wpace .due{color:#8a1c12}
-.card.notes.locked{opacity:.75;border-style:dashed}
 .circlock{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:10px 12px;font-size:18px}.circlock b{font-size:26px;color:var(--accent)}.circlock span{font-size:14px;color:var(--muted)}
 .circ:has(.circlock){background:var(--tint)}
-.regmsg{margin-top:12px;padding:12px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line)}
-.rmh{display:flex;align-items:center;gap:10px}.rmh .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(#8e9aa6,#5f6b77);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
-.rmh b{display:block;font-size:15px}.rmh small{color:var(--muted);font-size:12px}
-.rmtip{font-size:14px;margin:10px 0 8px;color:var(--muted)}.rmtip b{color:var(--ink)}
-.rmbox{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
-.rmbox:focus{outline:none;border-color:#0a84ff}
-.rmrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px}.rmrow .btn{background:#0a84ff;border-color:#0a84ff;min-width:84px}
-.regmsg .thread{margin-top:10px}
 .model{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--gtint,#e3f6ea);border-left:4px solid var(--good,#1f8a4c)}.model p{margin:4px 0 0;font-weight:600}.model .tiny{font-weight:400}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gmsg{background:#3a2e14;color:#f6d79a}:root:not([data-theme="light"]) .gres.first{background:#173a2a;color:#9be8b8}:root:not([data-theme="light"]) .gres.help{background:#3a2e14;color:#f6d79a}:root:not([data-theme="light"]) .gres.shown{background:#3a1d1a;color:#ffb3a9}:root:not([data-theme="light"]) .wpace .due{color:#ffb3a9}}
 :root[data-theme="dark"] .gmsg{background:#3a2e14;color:#f6d79a}:root[data-theme="dark"] .gres.first{background:#173a2a;color:#9be8b8}:root[data-theme="dark"] .gres.help{background:#3a2e14;color:#f6d79a}:root[data-theme="dark"] .gres.shown{background:#3a1d1a;color:#ffb3a9}
@@ -528,12 +452,10 @@ h3{font-weight:700;letter-spacing:-.01em}
 header.bar{background:var(--deep)}
 #clocktime,.clock b,.clock .t{font-variant-numeric:tabular-nums}
 /* start page: app colour, not iPhone blue */
-.p2 .stepno{color:var(--accent);background:var(--tint);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-.p2 .rbtn.on,.p2 .circbtn.on,.circbtn.on{background:var(--accent);color:var(--accent-ink)}
+.p2 .stepno{color:var(--accent);background:var(--tint);letter-spacing:.08em;text-transform:uppercase;font-size:11px} .p2 .circbtn.on,.circbtn.on{background:var(--accent);color:var(--accent-ink)}
 .p2 .btn.bigstart,.bigstart{background:var(--accent);color:var(--accent-ink);border-radius:16px;box-shadow:0 2px 8px rgba(11,110,105,.25)}
 .p2 .btn.bigstart:disabled{background:var(--line);color:var(--muted);box-shadow:none}
 .p2 ol.how li::before{background:var(--accent);color:var(--accent-ink)}
-.revbtn{border-color:var(--accent);color:var(--accent)}
 /* timing in a warm colour so it stands out from everything else */
 .card.pace{border:0;background:linear-gradient(135deg,var(--deep),#134652);color:#fff}
 .card.pace .label{color:var(--sun)}.card.pace h2{color:#fff}.card.pace p{color:rgba(255,255,255,.86)}.card.pace b{color:var(--sun)}
@@ -549,15 +471,10 @@ header.bar{background:var(--deep)}
 .whead{border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .notice{border-radius:14px}
 .stat b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-
-.notes.live .nq{margin:4px 0 10px}
-.nchks{display:flex;flex-direction:column;gap:8px}
 .nchk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px/1.3 'DM Sans',system-ui,sans-serif}
-.nchk .nbox{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--accent-ink)}
-.nchk.on{border-color:var(--accent);background:var(--tint)}.nchk.on .nbox{background:var(--accent);border-color:var(--accent)}
+.nchk.on{border-color:var(--accent);background:var(--tint)}
 .nres{display:flex;gap:8px}.nres .btn{flex:1}
 .model ol.pts{margin:6px 0 0;padding-left:20px;font-weight:500}
-.ntiny{margin-top:12px;color:var(--muted)}
 .model ol.pts{list-style:none;padding-left:0}.model ol.pts>li>ul{padding-left:20px;margin:2px 0}
 
 .ptsc .ptr{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.ptsc .ptr:first-of-type{border-top:0}
@@ -578,8 +495,6 @@ header.bar{background:var(--deep)}
 .medal.gold .m1{fill:#f5c542}.medal.gold .m2{fill:#e0a920}.medal.gold .m3{fill:#fff3c4}
 .medal.silver .m1{fill:#d9e1e8}.medal.silver .m2{fill:#b5c1cc}.medal.silver .m3{fill:#ffffff}
 .medal.bronze .m1{fill:#e3a06b}.medal.bronze .m2{fill:#c27c45}.medal.bronze .m3{fill:#ffe1c7}
-.wword{display:flex;justify-content:center;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
-.wword span{width:40px;height:48px;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#0d2b33;background:linear-gradient(#fff,#e6f3f1);box-shadow:0 3px 0 #9fd5cf,0 6px 14px rgba(0,0,0,.25)}
 .wstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .wstats div{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
 .wstats b{display:block;font-size:24px;font-variant-numeric:tabular-nums;color:#fff}.wstats span{font-size:12px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
@@ -588,7 +503,6 @@ header.bar{background:var(--deep)}
 @media (prefers-reduced-motion:no-preference){
   .confetti i{animation:fall 3.2s cubic-bezier(.3,.6,.5,1) var(--d) both}
   .medal{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-  .wword span{animation:flip .5s cubic-bezier(.2,1.4,.4,1) calc(.4s + var(--i)*.09s) both}
 }
 @media (prefers-reduced-motion:reduce){.confetti i{top:calc(var(--d)*40px + 10px);opacity:.5}}
 @keyframes fall{0%{transform:translateY(0) rotate(var(--r));opacity:1}100%{transform:translateY(560px) rotate(calc(var(--r) + 540deg));opacity:0}}
@@ -597,7 +511,189 @@ header.bar{background:var(--deep)}
 .card.wchat{margin-top:14px}
 .wbig{margin:4px auto 0;max-width:28ch;font-size:19px;font-weight:600;color:#fff}.win .wsub{color:#ffe2a8;font-size:15px}.win .wstats{margin-top:22px}
 .win .medal{display:block;width:112px;margin:0 auto 6px}.win .medal svg{display:block}
-.mailbtn{width:100%;margin-top:14px}
+
+.stepper{display:flex;gap:6px;margin:12px 0 4px}
+.stp{flex:1;display:flex;align-items:center;gap:6px;padding:8px 8px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.stp i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:12px}
+.stp.on{border-color:var(--accent);color:var(--ink);background:var(--tint)}.stp.on i{background:var(--accent);color:var(--accent-ink)}
+.stp.dn{color:var(--good)}.stp.dn i{background:var(--good);color:#fff}
+.roles{font-size:14px;color:var(--muted);margin:8px 2px 0}.roles b{color:var(--ink)}
+.gsub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.ghint{display:block;margin-top:10px;font-size:14px;font-weight:600}
+.busy{display:block;margin:12px auto 4px;font-size:14px;text-align:center}
+.present{margin-top:12px;padding:14px;border-radius:16px;background:var(--tint);border:1.5px solid var(--accent)}
+.present p{margin:8px 0;font-size:15px}
+.stepx{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.btn.wide{width:100%;margin-top:8px}
+.card.wdone{border:2px solid var(--good)}.card.wdone h2{margin:4px 0 6px}
+.btn.go{font-size:17px;min-height:56px}
+.optnotes{margin-top:14px}.optnotes>summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:15px;padding:6px 0}
+.optnotes .card{box-shadow:none;border:1px solid var(--line);margin-top:8px}
+.wpace.warn{background:#fde8e6;color:#8a1c12}.wpace .two{font-weight:800}
+.seg3 button{min-width:0;font-size:15px}
+.teams{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+
+/* ===== Stop page hierarchy: the thing to do now is loud, the rest is quiet ===== */
+.homelink{font-size:15px;font-weight:700;text-decoration:none;color:var(--accent);padding:6px 0}
+.card.jobs>.label{display:none}
+.card.jobs>.dd:first-of-type{border:0;background:transparent;margin:2px 0 6px}
+.card.jobs>.dd:first-of-type>summary{min-height:32px;font-size:13px;font-weight:600;color:var(--muted);padding:0}
+.card.jobs .prog{display:none}
+.roles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;color:var(--muted);margin:10px 0 4px}
+/* step strip: current step is solid */
+.stepper{margin:14px 0 6px}
+.stp{padding:10px 8px;font-size:14px}
+.stp.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px rgba(11,110,105,.28)}
+.stp.on i{background:#fff;color:var(--accent)}
+.stp:not(.on):not(.dn){opacity:.6}
+/* STEP 1: the find card is the hero */
+.sig.job.guess{border:0;border-radius:20px;padding:0;overflow:hidden;box-shadow:0 8px 24px rgba(13,43,51,.14);background:var(--surface)}
+.sig.job.guess .jhead{background:var(--accent);color:var(--accent-ink);padding:14px 16px 16px;margin:0}
+.sig.job.guess .jtag{color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.09em}
+.sig.job.guess h3{color:#fff;font-size:26px;line-height:1.15;margin:4px 0 0;letter-spacing:-.02em}
+.sig.job.guess .jchip{background:#fff;color:var(--accent)}
+.sig.job.guess .gsub{margin:0;padding:12px 16px 0;font-size:15px;color:var(--muted)}
+.sig.job.guess .glabel{padding:0 16px;margin-top:12px;font-size:17px}
+.sig.job.guess .grow{padding:0 16px}
+.sig.job.guess .ginput{font-size:19px;padding:14px;border-width:2.5px;border-color:var(--accent)}
+.sig.job.guess .grow .btn{min-height:56px;font-size:17px;padding:0 18px}
+.sig.job.guess .gmsg,.sig.job.guess .hint{margin-left:16px;margin-right:16px}
+.ghint{display:inline-flex;align-items:center;gap:6px;margin:12px 16px 0;padding:8px 14px;border-radius:999px;background:var(--tint);color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;border:0}
+.galt{margin:14px 0 0;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg);font-size:13px;gap:4px 14px}
+.galt .link{color:var(--muted);font-size:13px}.trouble{font-weight:700;color:var(--muted)}
+.busy{color:var(--muted);font-size:13px;margin-top:10px}
+/* once found: the found sign is compact, the result pill stands out */
+.sig.job.seen{opacity:1}
+.sig.job.seen>.dd>summary,.sig.job.seen .ref{opacity:.75}
+.gres{font-size:17px;padding:12px 14px;border-radius:14px}
+/* STEP 2: present card is warm so it is unmistakably the next thing */
+.present{background:#fff4e0;border:2.5px solid #f2a33a;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(242,163,58,.22)}
+.present .stepx{color:#8a4b00}
+.present .ph3{margin:4px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.02em;color:#3b2604}
+.present p{font-size:16px;color:#3b2604}
+.present .btn{background:#0d2b33;border-color:#0d2b33;color:#fff;min-height:56px;font-size:17px}
+/* STEP 3: ward done is a solid green block with a white button */
+.card.wdone{background:linear-gradient(160deg,#177245,#0f5a35);border:0;color:#fff;box-shadow:0 10px 26px rgba(23,114,69,.3)}
+.card.wdone .stepx{color:rgba(255,255,255,.8)}.card.wdone h2{color:#fff;font-size:26px}.card.wdone p{color:rgba(255,255,255,.9)}
+.card.wdone .btn.go{background:#fff;border-color:#fff;color:#0f5a35;font-size:18px;min-height:60px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.card.wdone .optnotes>summary{color:#fff;opacity:.9}
+.card.wdone .optnotes .card{color:var(--ink)}
+/* quieter extras */
+.others{opacity:.8}.others summary{font-size:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .present{background:#2f2410;border-color:#b9792a}:root:not([data-theme="light"]) .present .ph3,:root:not([data-theme="light"]) .present p,:root:not([data-theme="light"]) .present .stepx{color:#ffe2a8}:root:not([data-theme="light"]) .present .btn{background:#f2a33a;border-color:#f2a33a;color:#1d1404}:root:not([data-theme="light"]) .sig.job.guess .jhead{background:#0f5f5a}:root:not([data-theme="light"]) .sig.job.guess .ginput{border-color:#4fd1c5}}
+.sig.job.guess .jhead .gsub{padding:6px 0 0;color:rgba(255,255,255,.88);font-size:15px}
+
+.stepper.s4 .stp{font-size:13px;padding:9px 6px;gap:5px}
+.card.notes.live{border:2.5px solid var(--accent);border-radius:20px;box-shadow:0 8px 22px rgba(11,110,105,.16);margin-top:14px}
+.card.notes.live .stepx{color:var(--accent)}
+.nh3{margin:4px 0 4px;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.nskip{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+.idraftbar{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 14px;border:1.5px solid #d1d1d6;border-radius:22px;background:#fff}
+.idraft{flex:1;min-height:24px;font-size:16px;color:#111;line-height:1.4}
+.caret{display:inline-block;width:2px;height:18px;background:#0a84ff;margin-left:1px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.isendb{flex:none;width:30px;height:30px;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .idraftbar{background:#1c1c1e;border-color:#3a3a3c}:root:not([data-theme="light"]) .idraft{color:#fff}}
+.starts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.starts .fromb{min-height:58px;padding:6px 4px}.starts .fromb small{font-size:11px;line-height:1.2}
+
+.rolesbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 2px}
+.rb{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:2px solid}
+.rb.ex{background:#e6f1ff;border-color:#7fb2ff}.rb.ph{background:#fff4e0;border-color:#f2c27a}
+.rb .ri{font-size:24px;line-height:1}.rb small{display:block;font-size:11.5px;font-weight:700;color:#3b4a52;line-height:1.25}.rb b{display:block;font-size:18px;color:#0f1f26;letter-spacing:-.01em}
+.rswap{margin:6px 2px 0;font-size:13px;color:var(--muted);font-weight:600}
+.opt{font-size:14px;font-weight:600;color:var(--muted)}
+.nms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nms .nmin:last-child{grid-column:1/-1}.nmin{font-size:16px!important;padding:11px!important}
+.rolehow{display:grid;gap:8px;margin-top:12px}.rolehow div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--tint);font-size:14px;line-height:1.4}
+.rolehow span{font-size:20px;line-height:1}.rolehow b{margin-right:4px}
+.call{display:flex;align-items:center;gap:10px;margin:8px 0 10px;padding:10px 12px;border-radius:16px;background:#0d2b33;color:#fff}
+.call .cav{width:36px;height:36px;border-radius:50%;background:linear-gradient(#8e9aa6,#5f6b77);display:grid;place-items:center;font-weight:700;font-size:13px}
+.call b{display:block;font-size:15px}.call small{font-size:12px;opacity:.75}
+.call .cdot{margin-left:auto;width:12px;height:12px;border-radius:50%;background:#34c759;box-shadow:0 0 0 0 rgba(52,199,89,.6)}
+@media (prefers-reduced-motion:no-preference){.call .cdot{animation:ring 1.4s infinite}}
+@keyframes ring{70%{box-shadow:0 0 0 10px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+.script{margin:8px 0 4px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px dashed #f2a33a;font-size:16px;line-height:1.5;font-style:italic;color:#3b2604}
+.script u{text-decoration:none;border-bottom:2px solid #f2a33a;font-style:normal;color:#8a4b00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rb.ex{background:#132a45;border-color:#3d6ea8}:root:not([data-theme="light"]) .rb.ph{background:#2f2410;border-color:#8a5a1a}
+:root:not([data-theme="light"]) .rb small{color:#b9c6cc}:root:not([data-theme="light"]) .rb b{color:#fff}:root:not([data-theme="light"]) .script{background:#1e1708;color:#ffe2a8}}
+h2 .opt{display:inline;border:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.rolehow div{display:block}.rolehow span{margin-right:6px;font-size:18px;vertical-align:-2px}
+
+.viva{margin-top:14px;border-radius:20px;overflow:hidden;border:2.5px solid var(--accent);background:var(--surface);box-shadow:0 8px 22px rgba(11,110,105,.16)}
+.viva>.stepx{padding:12px 16px 0;color:var(--accent)}
+.vpart{padding:10px 16px 14px}
+.vpart+.vpart{border-top:1.5px solid var(--line)}
+.vlab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.vmodel{margin:0;font-size:16px;line-height:1.5;font-style:italic;color:var(--ink)}
+.vadv{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.vq{background:var(--tint)}
+.vq .vlab{color:var(--accent)}
+.sig.job.seen>.dd[data-dd$="l"]>summary{font-size:13px;color:var(--muted)}
+.sig.job.seen .ref{margin-top:0}
+.alab{display:block;margin:2px 0 2px}
+
+.sig.job.hero{border:0!important;border-radius:20px;padding:0 0 12px;overflow:hidden;box-shadow:0 8px 24px rgba(13,43,51,.14);background:var(--surface)!important}
+.sig.job.hero .jhead{background:var(--accent);color:var(--accent-ink);padding:14px 16px 16px;margin:0}
+.sig.job.hero .jtag{color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.09em}
+.sig.job.hero .jhead h3{color:#fff;font-size:24px;line-height:1.15;margin:4px 0 0;letter-spacing:-.02em}
+.sig.job.hero .jchip{background:#fff;color:var(--accent)}
+.sig.job.hero>.dd,.sig.job.hero>.gres{margin-left:16px;margin-right:16px}
+.sig.job.hero>.viva,.sig.job.hero>.present{margin-left:12px;margin-right:12px}
+.sig.job.hero>.gres.first{background:#e3f6ea;color:#0d5b2e}
+.sig.job.hero>.gres.help{background:#e3f6ea;color:#0d5b2e}
+.sig.job.hero>.gres.shown{background:#fde8e6;color:#8a1c12}
+.vdone{margin:12px 0 0;font-weight:800;color:var(--good)}
+.vai{margin:0 0 8px}.vai ul{margin:2px 0 0;padding-left:20px}.vap{margin:0 0 8px;color:var(--ink)!important;font-size:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sig.job.hero>.gres.first,:root:not([data-theme="light"]) .sig.job.hero>.gres.help{background:#173a2a;color:#9be8b8}}
+
+.vchat .vthread{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.vrow{display:flex;align-items:flex-end;gap:6px}.vrow.out{justify-content:flex-end}
+.vav{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(#8e9aa6,#5f6b77);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.vb{max-width:84%;padding:9px 13px;border-radius:20px;font-size:16px;line-height:1.4}
+.vb.in{background:#e9e9eb;color:#111;border-bottom-left-radius:6px;font-weight:600}
+.vb.out{background:#0a84ff;color:#fff;border-bottom-right-radius:6px}
+.vqt{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.vb.out ol.pts,.vb.out ul{margin:2px 0 0;padding-left:18px}.vb.out ol.pts{list-style:none;padding-left:0}.vb.out ol.pts>li.lst>ul{padding-left:18px}
+.vb.out li{margin:2px 0}.vb.out .alab{color:#fff}.vb.out .vap{color:#fff!important;font-size:15px}.vb.out .vai ul{padding-left:18px}
+.vreply{display:flex;align-items:center;gap:8px;width:100%;margin-top:2px;padding:6px 6px 6px 14px;border-radius:22px;border:1.5px solid #c7c7cc;background:#fff;color:#8e8e93;font:500 14px/1.35 'DM Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
+.vreply span{flex:1}.vreply i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#0a84ff;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.vchat .vdone{text-align:center}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vb.in{background:#3a3a3c;color:#fff}:root:not([data-theme="light"]) .vreply{background:#1c1c1e;border-color:#3a3a3c;color:#9a9aa0}}
+
+.inotif{position:relative;display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:12px 14px;border-radius:20px;background:rgba(245,245,247,.97);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.06)}
+.inotif .nav{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(#8e9aa6,#5f6b77);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.inotif .nb{flex:1;min-width:0}.inotif .nt{display:flex;justify-content:space-between;align-items:baseline}.inotif .nt b{font-size:15px}.inotif .nt small{font-size:12px;color:#6e6e73;margin-right:22px}
+.inotif p{margin:2px 0 0;font-size:15px;line-height:1.35}
+.inotif .nx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#8e8e93;cursor:pointer;padding:2px 4px}
+@media (prefers-reduced-motion:no-preference){.inotif{animation:ndrop .45s cubic-bezier(.2,1.2,.4,1) both}}
+@keyframes ndrop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .inotif{background:rgba(44,44,46,.97);color:#fff;border-color:rgba(255,255,255,.08)}:root:not([data-theme="light"]) .inotif .nt small{color:#9a9aa0}}
+.card.pace .spare{font-size:14px;color:rgba(255,255,255,.8);margin-top:6px}
+
+.notice.legal{font-size:14px;line-height:1.45}
+.legalmore{margin-top:6px}.legalmore>summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px;padding:4px 0}
+.legalmore ul{margin:6px 0 0;padding-left:18px}.legalmore li{margin:6px 0}
+.backhome{text-align:center;margin:18px 0 8px}.backhome .link{font-size:15px;font-weight:700;color:var(--accent);text-decoration:none}
+.sig.job.hero>.seg{margin:12px 16px 4px}
+.sig.job.hero>.dd:first-of-type{margin-top:6px}
+
+.lock{margin:8px -16px 0;padding:34px 20px 30px;text-align:center;color:#fff;border-radius:0;background:radial-gradient(120% 80% at 50% 0%,#2b5d8f 0%,transparent 60%),linear-gradient(170deg,#1b2a4a,#3a2a63 60%,#1d1640)}
+.ltime{font-size:68px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.ldate{margin-top:6px;font-size:17px;opacity:.85}
+.lnote{display:flex;align-items:center;gap:12px;width:100%;margin-top:30px;padding:12px 14px;border:0;border-radius:20px;background:rgba(245,245,247,.92);color:#111;text-align:left;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:inherit}
+.lav{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(#8e9aa6,#5f6b77);color:#fff;font-weight:700;display:grid;place-items:center}
+.ltx{flex:1;min-width:0}.lrow{display:flex;justify-content:space-between;align-items:baseline}.lrow b{font-size:16px}.lrow small{font-size:12px;color:#6e6e73}
+.ltx em{display:block;font-style:normal;font-size:15px;margin-top:2px}
+.lhint{margin:16px 0 0;font-size:14px;opacity:.85}
+@media (prefers-reduced-motion:no-preference){.lnote{animation:ndrop .5s cubic-bezier(.2,1.2,.4,1) .3s both,lpulse 2.4s ease-in-out 1.2s infinite}}
+@keyframes lpulse{50%{transform:scale(1.025)}}
+.card.nrem{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;background:#fff8e6;border:1.5px solid #f2d28c;box-shadow:none}.nrem .nri{font-size:24px;line-height:1}.nrem b{display:block;font-size:16px;color:#3b2604}.nrem p{margin:4px 0 0;font-size:15px;color:#5a4316}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.nrem{background:#2f2410;border-color:#6b4a1a}:root:not([data-theme="light"]) .nrem b,:root:not([data-theme="light"]) .nrem p{color:#ffe2a8}}
+
+.pwnext{margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.16);font-size:14px;line-height:1.35;color:#fff}
+.pwnext b{color:#ffd60a;font-variant-numeric:tabular-nums}
+.pnote.fresh{box-shadow:0 0 0 3px rgba(255,214,10,.8),0 10px 24px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:no-preference){.pnote.fresh{animation:ndrop .5s cubic-bezier(.2,1.2,.4,1) both}}
+.phone.hs{display:flex;flex-direction:column}.phone.hs>.pstat{order:-2}.phone.hs>.pnote.fresh{order:-1;margin:6px 10px 10px}
 </style>
 </head>
 <body>
@@ -675,7 +771,7 @@ G("Tone and power","Move the wrist and elbow passively, then ask for a simple mo
 G("Diplopia","Look for a droopy eyelid. Check the pupils to light and accommodation. Then follow your finger in an H and ask: one finger or two?","Double vision in one direction of gaze that goes when either eye is covered. One eye may not move fully.","“On eye movements there is binocular horizontal diplopia, worst looking to the left, and the left eye does not fully abduct, in keeping with a left sixth nerve palsy.”","What causes new binocular diplopia in a stroke patient?","A brainstem stroke affecting the third, fourth or sixth nerve or their connections, such as an internuclear ophthalmoplegia. Also consider a microvascular cranial nerve palsy (diabetes, hypertension), raised intracranial pressure causing a sixth nerve palsy, and an aneurysm if there is a painful third nerve palsy with a dilated pupil.")
 ],
 [
-G("The 4AT","Ask for the months of the year backwards, starting from December, and ask about alertness and any recent change.","Whether they lose their place, drift off or have changed recently.","“The 4AT score is 4, suggesting delirium.”","What is the 4AT?","A screen for delirium covering alertness, orientation, attention and acute change. A score of 4 or more suggests delirium."),
+G("The 4AT","Ask for the months of the year backwards, starting from December, and ask about alertness and any recent change.","Whether they lose their place, drift off or have changed recently.","“The 4AT score is 4, suggesting delirium.”","Their 4AT is 6, and the nurse says they were chatting normally yesterday. What might be driving this, and what would you do first?","Delirium is likely: a sudden change that comes and goes. Causes to look for: infection (urine or chest), constipation or urinary retention, pain, dehydration or low sodium, new medicines (opioids, sedatives, anticholinergics), alcohol withdrawal. First steps: collateral history from family or staff, observations, bladder scan, bloods, drug chart review. Management: reassurance, glasses and hearing aids, a calm room, good sleep, familiar faces. Avoid sedation where you can."),
 G("Gait and walking aids","Ask them to stand, walk three metres, turn and sit. Stay close.","Shuffling, wide-based or slow steps, and the aids they use.","“The gait is slow and shuffling with reduced arm swing.”","What are the causes of an abnormal gait?","Parkinsonism, stroke, frailty, normal-pressure hydrocephalus and a painful hip. Consider a falls assessment."),
 G("Postural blood pressure","Lie them flat for five minutes and take the blood pressure. Stand them and repeat at one and three minutes.","A fall of 20 mmHg or more in the systolic.","“There is a postural drop of 25 mmHg systolic.”","What are the causes of postural hypotension?","Drugs, dehydration and autonomic failure. Review antihypertensives and fluids."),
 G("Rest tremor","Look at the hands resting on the lap.","A pill-rolling tremor that fades on movement.","“There is a resting pill-rolling tremor.”","What does a rest tremor suggest?","Parkinson’s disease: a pill-rolling tremor at about 4 to 6 Hz."),
@@ -708,8 +804,8 @@ G("NEWS2","Take a full set of observations and score each one.","A total score, 
 ];
 
 function sigOn(g){return g.off!==true;}
-function sigTotal(){var t=0;BANK.forEach(function(w){w.forEach(function(g){if(sigOn(g)){t++;}});});return t;}
-function sigSeen(){var c=0,k;st.sig=st.sig||{};for(k in st.sig){if(st.sig[k]===1){c++;}}return c;}
+
+
 var W="https://en.wikipedia.org/wiki/";
 var LINKS={
 "Raised JVP":[{t:"Video",l:"Measuring the JVP, with clips of the neck (UCT clinical skills)",u:"https://vula.uct.ac.za/access/content/group/9c29ba04-b1ee-49b9-8c85-9a468b556ce2/ClinicalSkills/cvs_05.html"}],
@@ -2019,10 +2115,10 @@ return module.exports;})();
 return M['index'];})();
 
 /* Today's hunt: set on the facilitator screen, shared to students by link. Each stop is [ward number, [sign indexes in BANK]]. */
-var DAYKEY='etw-day4';
-var DAY_DEFAULT={m:75,cs:['A','B'],
+var DAYKEY='etw-day5';
+var DAY_DEFAULT={m:90,cs:['A','B'],
  A:[[1,[3]],[5,[6]],[6,[0]],[4,[0]],[2,[3]],[3,[0,3]]],
- B:[[1,[4]],[5,[1]],[6,[0]],[4,[0,5]],[2,[4]],[3,[3]]]};
+ B:[[3,[0,3]],[1,[4]],[5,[6]],[6,[0]],[4,[0]],[2,[4]]]};
 var DAY=(function(){try{var r=JSON.parse(localStorage.getItem(DAYKEY));if(r&&r.A){return r;}}catch(e){}return JSON.parse(JSON.stringify(DAY_DEFAULT));})();
 function saveDay(){try{localStorage.setItem(DAYKEY,JSON.stringify(DAY));}catch(e){}}
 var WORDS={1:'GO',2:'GO',3:'OUT',4:'HOME',5:'LEAVE',6:'ESCAPE',7:'RELEASE',8:'HOMEWARD',9:'DISCHARGE'};
@@ -2035,9 +2131,9 @@ function encDay(c){return c+'.'+(DAY.m||60)+'.'+DAY[c].map(function(s){return s[
 function decDay(h){var m=/^([ABC])\.(\d{2,3})\.([1-9][0-9]{1,2}(?:-[1-9][0-9]{1,2}){0,8})$/.exec(h);if(!m){return null;}
   var stops=m[3].split('-').map(function(x){return [+x.charAt(0),x.slice(1).split('').map(Number)];});
   var ok=stops.every(function(s){return BANK[s[0]-1]&&s[1].every(function(j){return BANK[s[0]-1][j];});});return ok?{c:m[1],m:+m[2],stops:stops}:null;}
-function studentLink(c){return location.href.split('#')[0]+'#h='+encDay(c);}
+function studentLink(c){return location.href.split('#')[0]+'#h='+encDay(c)+(DAY.track?'&t='+encodeURIComponent(DAY.track):'');}
 var linkNote='';
-(function(){var h=(location.hash||'').replace(/^#/,'');if(h.indexOf('h=')!==0){return;}var d=decDay(decodeURIComponent(h.slice(2)));
+(function(){var h=(location.hash||'').replace(/^#/,'');if(h.indexOf('h=')!==0){return;}var hp=h.slice(2).split('&t='),d=decDay(decodeURIComponent(hp[0]));if(d&&hp[1]){var tu=decodeURIComponent(hp[1]);if(/^https:\/\/script\.google(usercontent)?\.com\//.test(tu)){DAY.track=tu;}}
   try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){}
   if(!d){linkNote='That hunt link was not recognised. Ask your facilitator for the link again.';return;}
   DAY[d.c]=d.stops;DAY.m=d.m;if(DAY.cs.indexOf(d.c)<0){DAY.cs.push(d.c);DAY.cs.sort();}DAY.lock=d.c;saveDay();
@@ -2072,7 +2168,7 @@ function structAns(a){
   var sents=a.split(/(?<=\.)\s+(?=[A-Z])/), h='<ol class="pts">';
   sents.forEach(function(x){
     var parts=splitTop(x);
-    if(parts.length>=3&&!/^(Then|Look|Check|Assess|Ask|Take|Start|Arrange|Do|Give|Offer|Document|Examine|Palpate|Measure|Request|Repeat|Treat|Refer|Consider|Perform|Send|Confirm|Note|Always|Also|Check)\b/.test(x)){h+='<li class="lst"><ul>'+parts.map(function(y){return '<li>'+y+'</li>';}).join('')+'</ul></li>';}
+    if(parts.length>=3&&!/^(Then|Look|Check|Assess|Ask|Take|Start|Arrange|Do|Give|Offer|Document|Examine|Palpate|Measure|Request|Repeat|Treat|Refer|Consider|Perform|Send|Confirm|Note|Always|Also|Check)\b/.test(x)){var lab='',ci=parts[0].indexOf(': ');if(ci>0&&ci<40){lab=parts[0].slice(0,ci);parts[0]=parts[0].slice(ci+2);parts[0]=parts[0].charAt(0).toUpperCase()+parts[0].slice(1);}h+='<li class="lst">'+(lab?'<b class="alab">'+lab+'</b>':'')+'<ul>'+parts.map(function(y){return '<li>'+y+'</li>';}).join('')+'</ul></li>';}
     else{h+='<li>'+x+'</li>';}
   });
   return h+'</ol>';}
@@ -2195,9 +2291,25 @@ function bestFit(input,syns){var w=nrm(input).split(' ').map(function(x){return 
 FIND['Diplopia']=['A quick, focused eye exam (a few minutes): look at the eyes, check the pupils and eye movements, and ask about their vision.',['diplopia','double vision','seeing double','binocular diplopia','horizontal diplopia','vertical diplopia','ophthalmoplegia','internuclear ophthalmoplegia','sixth nerve palsy','6th nerve palsy','abducens palsy','third nerve palsy','3rd nerve palsy','fourth nerve palsy','4th nerve palsy','cranial nerve palsy','gaze palsy','failure of abduction','reduced abduction','seeing two']];
 REJ['Diplopia']=['monocular diplopia','nystagmus','hemianopia','visual field defect'];
 REJ['Bibasal crackles']=(REJ['Bibasal crackles']||[]).concat(['coarse crackles','coarse creps','coarse crepitations']);
+
+(function(){var GT={'Raised JVP':'Examine the neck.','Pitting oedema':'Examine the legs.','Chest or leg scar':'Inspect the chest and legs.','Ejection systolic murmur':'Examine the heart.','Displaced apex beat':'Examine the heart.','Xanthelasma':'Look at the face.','Clubbing':'Examine the hands.','Hyperinflation and pursed lips':'Inspect the patient and their chest.','Wheeze':'Examine the chest.','Bibasal crackles':'Examine the chest.','Stony dull percussion':'Examine the chest.','Reduced chest expansion':'Examine the chest.','Jaundice':'Inspect the patient.','Spider naevi':'Inspect the patient.','Palmar erythema':'Examine the hands.','Ascites':'Examine the abdomen.','Asterixis':'Examine the hands.','Hepatomegaly':'Examine the abdomen.','Irregular pulse':'Examine the pulse.','Tachypnoea':'Assess their breathing.','Central cyanosis':'Inspect the patient.','Facial droop':'Examine the face.','Pronator drift':'Examine the arms.','Dysarthria':'Assess their speech.','Dysphasia':'Assess their speech.','Visual field defect':'Examine the eyes.','Rest tremor':'Examine the hands.','Cogwheel rigidity':'Examine the tone in the arms.','Conjunctival pallor':'Inspect the patient.','Petechiae and bruising':'Inspect the skin.','Cervical lymph nodes':'Examine the neck.','Splenomegaly':'Examine the abdomen.','Central line site':'Inspect the patient.','Koilonychia':'Examine the hands.','Injection site lipohypertrophy':'Inspect the abdomen and thighs.','Goitre':'Examine the neck.','Thyroid eye disease':'Examine the eyes.','Cushingoid features':'Inspect the patient.','Acanthosis nigricans':'Inspect the skin.','Swollen calf (DVT)':'Examine the legs.','Cellulitis':'Examine the legs.','Abdominal tenderness':'Examine the abdomen.','Diplopia':'Do a quick, focused eye exam.'};
+Object.keys(GT).forEach(function(n){if(FIND[n]){FIND[n][0]=GT[n];}});})();
+
+(function(){
+  var PH='Look for peripheral signs of disease in the hands.',PF='Look for peripheral signs of disease in the face.',BC='Examine the back of the chest.',AB='Examine the abdomen.';
+  var M={'Raised JVP':'Examine the neck.','Pitting oedema':'Examine the legs.','Chest or leg scar':'Inspect the chest and legs.','Ejection systolic murmur':'Examine the praecordium.','Displaced apex beat':'Examine the praecordium.','Xanthelasma':PF,
+  'Clubbing':PH,'Hyperinflation and pursed lips':'Inspect the chest.','Wheeze':'Examine the front of the chest.','Bibasal crackles':BC,'Stony dull percussion':BC,'Reduced chest expansion':BC,
+  'Jaundice':'Look for peripheral signs of disease in the face and hands.','Spider naevi':'Look for peripheral signs of disease on the face and upper chest.','Palmar erythema':PH,'Ascites':AB,'Asterixis':PH,'Hepatomegaly':AB,
+  'Irregular pulse':'Examine the wrists.','Tachypnoea':'Look at the patient from the end of the bed.','Central cyanosis':PF,
+  'Facial droop':'Examine the face.','Pronator drift':'Examine the arms.','Dysarthria':'Talk with the patient and assess their speech.','Dysphasia':'Talk with the patient and assess their speech.','Visual field defect':'Examine the eyes.','Diplopia':'Examine the eyes.',
+  'Rest tremor':'Examine the hands.','Cogwheel rigidity':'Examine the arms.',
+  'Conjunctival pallor':PF,'Petechiae and bruising':'Look for signs of disease on the skin.','Cervical lymph nodes':'Examine the neck.','Splenomegaly':AB,'Central line site':'Inspect the chest and arms.','Koilonychia':PH,
+  'Injection site lipohypertrophy':'Examine the abdomen and thighs.','Goitre':'Examine the neck.','Thyroid eye disease':'Examine the eyes.','Cushingoid features':'Look for peripheral signs of disease in the face and body.','Acanthosis nigricans':'Look for signs of disease on the skin.',
+  'Swollen calf (DVT)':'Examine the legs.','Cellulitis':'Examine the legs.','Abdominal tenderness':AB};
+  Object.keys(FIND).forEach(function(n){if(M[n]){FIND[n][0]=M[n];}});})();
 function rejected(val,name){var r=REJ[name];if(!r){return false;}var br=bestFit(val,r);if(br>=9){return false;}return br<bestFit(val,FIND[name][1])||br===0;}
 var guessMsg={};
-function findList(){return '<datalist id="signlist">'+Object.keys(FIND).sort().map(function(n){return '<option value="'+n+'">';}).join('')+'</datalist>';}
+
 function sigCard(s,i,g,jn){
   var k0=s.n+'-'+i;
   if(jn&&FIND[g.n]&&!(st.sig||{})[k0]){return guessCard(s,i,g,jn);}
@@ -2205,49 +2317,105 @@ function sigCard(s,i,g,jn){
 }
 function guessCard(s,i,g,jn){
   var k=s.n+'-'+i,a=(st.att||{})[k]||{t:0},m=guessMsg[k]||'',hint='';
-  if(a.t>=1){hint+='<div class="hint"><b>Hint 1, how to check:</b> '+g.d+'</div>';}
+  if(a.t>=1||a.h){hint+='<div class="hint"><b>Hint 1, how to check:</b> '+g.d+'</div>';}
   if(a.t>=2){hint+='<div class="hint"><b>Hint 2, what you are looking for:</b> '+g.s+'</div>';}
-  return '<div class="sig job guess"><div class="jhead"><div class="jmain"><div class="jtag">Job '+jn+' · Assess</div><h3>'+FIND[g.n][0]+'</h3></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
+  return '<div class="sig job guess"><div class="jhead"><div class="jmain"><div class="jtag">Step 1 \u00b7 Find it</div><h3>'+FIND[g.n][0]+'</h3><p class="gsub">Focus on this area only, for a few minutes. Then name the main sign you found.</p></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
     '<label class="glabel" for="gi-'+k+'">What did you find?</label><div class="grow"><input id="gi-'+k+'" class="ginput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the sign" data-k="'+k+'"><button class="btn small" data-act="guess" data-k="'+k+'">Check</button></div>'+
     (m?'<div class="gmsg" role="status">'+m+'</div>':'')+hint+
-    '<div class="galt"><button class="link" data-act="gnone" data-k="'+k+'">We couldn’t find anything</button><button class="link" data-act="sig" data-k="'+k+'" data-v="3">No patient available</button></div>'+'</div>';
+    (a.t||a.h?'':'<button class="link ghint" data-act="ghint" data-k="'+k+'">Not sure how to check? Show a hint</button>')+'<div class="galt"><span class="trouble">Stuck?</span><button class="link" data-act="gnone" data-k="'+k+'">We couldn’t find anything</button><button class="link" data-act="sig" data-k="'+k+'" data-v="3">No patient available</button></div>'+'</div>';
 }
 
 
 var NCHK=['The diagnosis','A result that fits it (obs, bloods or ECG)','The imaging report, if there is one'];
 function notesCard(s){
-  st.nt=st.nt||{};var n=st.nt[s.n]||{c:[],x:'',r:''},g=BANK[s.n-1][s.targets[0]],nm=lc(g.n),all=n.c.filter(Boolean).length;
-  var h='<div class="card notes live"><div class="label">Optional \u00b7 Link it to the notes</div><p class="nq">If you have time, open this patient\u2019s notes together and tap each one as you find it. You can skip this and move on.</p><div class="nchks">';
-  NCHK.forEach(function(x,q){var on=!!n.c[q];h+='<button class="nchk'+(on?' on':'')+'" data-act="nchk" data-n="'+s.n+'" data-i="'+q+'" aria-pressed="'+on+'"><span class="nbox" aria-hidden="true">'+(on?'✓':'')+'</span>'+x+'</button>';});
-  h+='</div>';
-  if(!n.x){
-    h+='<label class="glabel" for="nx-'+s.n+'">In one line: why does this patient have '+nm+'?</label><div class="grow"><input id="nx-'+s.n+'" class="ginput" maxlength="120" autocomplete="off" placeholder="From the notes, e.g. their diagnosis"><button class="btn small" data-act="nsub" data-n="'+s.n+'">Add</button></div>'+
-      (all?'':'<p class="tiny" style="margin-top:6px">Tip: find the diagnosis first.</p>');
-  }else{
-    h+='<div class="thread" style="margin-top:12px"><div class="m out">'+esc(n.x)+'</div></div>';
-    if(!n.r){h+='<p class="nq" style="margin-top:10px"><b>Does it match one of the causes in Dr Seymour’s answer above?</b></p><div class="nres"><button class="btn small" data-act="nres" data-n="'+s.n+'" data-r="y">Yes</button><button class="btn alt small" data-act="nres" data-n="'+s.n+'" data-r="n">Not quite</button></div>';}
-    else{h+='<div class="gres '+(n.r==='y'?'first':'help')+'">'+(n.r==='y'?'That’s the link. Bring it to the debrief.':'Good catch. Bring this one to the debrief: it’s worth talking through.')+'</div>';}
-  }
-  return h+'<p class="tiny ntiny">Nothing that could identify the patient goes in the app.</p></div>';
+  return '<div class="card nrem"><span class="nri" aria-hidden="true">📒</span><div><b>Quick reminder: check the notes</b><p>Before you move on, look through the notes together: the diagnosis, a result that fits and any imaging report. It helps the sign make sense.</p></div></div>';
 }
+
+/* Dr Seymour's viva: question 1 is causes (from the sign), then investigations and management. */
+var VIVA={
+'Ejection systolic murmur':["Bedside: ECG (left ventricular hypertrophy, heart block), observations, blood pressure. Imaging: echocardiogram (valve area, gradient, left ventricular function), chest X-ray. Bloods: FBC, U&E, BNP.",
+ "No symptoms: regular echo surveillance, blood pressure control. Severe with symptoms: valve replacement (surgical or TAVI) chosen by the heart team. Be careful with dehydration and strong vasodilators, which can drop the blood pressure."],
+'Displaced apex beat':["Bedside: ECG, observations, daily weight. Bloods: NT-proBNP, U&E, FBC, thyroid function. Imaging: echocardiogram, chest X-ray.",
+ "Treat the cause, such as valve disease or ischaemia. Heart failure with reduced ejection fraction: ACE inhibitor or sacubitril-valsartan, beta-blocker, mineralocorticoid antagonist, SGLT2 inhibitor. Loop diuretic for fluid overload. Daily weights, salt and fluid advice, cardiac rehabilitation."],
+'Bibasal crackles':["Bedside: observations including oxygen saturation, ECG, sputum culture if productive. Bloods: FBC, CRP, U&E, NT-proBNP. Imaging: chest X-ray, echocardiogram if heart failure is likely, high-resolution CT if fibrosis is likely.",
+ "Heart failure: sit up, oxygen if hypoxic, IV furosemide, then optimise heart failure medicines. Pneumonia: antibiotics guided by CURB-65. Pulmonary fibrosis: respiratory referral, pulmonary rehabilitation, antifibrotics for some patients."],
+'Stony dull percussion':["Imaging: chest X-ray, bedside ultrasound. Pleural tap: protein, LDH, glucose, pH, cytology, microscopy and culture. Bloods: FBC, U&E, LFTs, albumin, LDH, clotting.",
+ "Treat the cause, for example diuretics in heart failure. Large or breathless: therapeutic aspiration or a chest drain. Infected (empyema) or recurrent malignant: chest drain, respiratory referral, pleurodesis or an indwelling pleural catheter."],
+'Diplopia':["Bedside: full cranial nerve examination, pupils, blood glucose, blood pressure. Bloods: FBC, ESR and CRP (giant cell arteritis in older people), HbA1c, lipids. Imaging: urgent CT or MRI brain, CT angiogram for a painful third nerve palsy.",
+ "A painful third nerve palsy with a dilated pupil is an emergency: same-day imaging for an aneurysm. Stroke: stroke team review, antiplatelet once bleeding is excluded, risk factor control. Symptoms: patch one eye or use prisms. Most microvascular palsies recover within three months."],
+'The 4AT':["Bedside: observations, blood glucose, bladder scan, ECG, check for constipation. Bloods: FBC, U&E, calcium, LFTs, CRP, thyroid function. Review: drug chart and a collateral history. Imaging: chest X-ray if chest signs, CT head after a fall or with new focal signs.",
+ "Treat the cause. Calming care: reassurance, glasses and hearing aids, a clock and calendar, good sleep, familiar faces. Avoid sedation, unnecessary ward moves and catheters. If severely distressed and at risk, a low dose of haloperidol under local guidance, but not in Parkinson's or Lewy body dementia."],
+'Irregular pulse':["Bedside: 12-lead ECG, observations, blood pressure. Bloods: FBC, U&E, thyroid function, magnesium, troponin if chest pain. Imaging: echocardiogram, chest X-ray if breathless.",
+ "Unstable (shock, syncope, heart failure, ischaemia): DC cardioversion. Rate control: beta-blocker or a rate-limiting calcium channel blocker. Stroke prevention: anticoagulation, usually a DOAC, guided by CHA2DS2-VASc and bleeding risk. Treat triggers: infection, dehydration, thyroid disease, alcohol."],
+'Jaundice':["Bloods: LFTs (bilirubin, ALT, ALP, GGT), FBC, clotting, albumin, hepatitis screen. Imaging: abdominal ultrasound for a dilated bile duct, then CT or MRCP. Clues: dark urine and pale stools suggest an obstruction.",
+ "Obstruction: ERCP to clear the duct, IV antibiotics if cholangitis. Liver disease: treat the cause, stop alcohol and liver-toxic drugs, vitamin K if the INR is raised. Watch for confusion (encephalopathy), bleeding and infection."],
+'Ascites':["Ascitic tap: cell count (neutrophils over 250 means SBP), albumin for the SAAG, culture, cytology, amylase. Bloods: LFTs, albumin, U&E, clotting, FBC. Imaging: abdominal ultrasound with liver Doppler.",
+ "Salt restriction and diuretics: spironolactone first then furosemide if needed. Tense ascites: large-volume paracentesis with IV albumin. Infection (SBP): IV antibiotics and albumin. Refractory: TIPSS or liver transplant referral."],
+'Facial droop':["Bedside: blood glucose, NIHSS, ECG, observations, swallow screen. Imaging: urgent non-contrast CT head, CT angiogram. Bloods: FBC, U&E, clotting, lipids, HbA1c.",
+ "Ischaemic stroke in time: thrombolysis or thrombectomy. Once bleeding is excluded: aspirin 300 mg for two weeks then clopidogrel. Secondary prevention: statin, blood pressure control, anticoagulation if AF. Bell's palsy instead: prednisolone within 72 hours and eye protection."],
+'Pronator drift':["Bedside: blood glucose, NIHSS, ECG, observations. Imaging: urgent CT head, CT angiogram, MRI if unclear. Bloods: FBC, U&E, clotting, lipids, HbA1c.",
+ "Acute stroke: thrombolysis or thrombectomy if in time then antiplatelets once bleeding is excluded. Secondary prevention: statin, blood pressure control, anticoagulation if AF. Rehabilitation: physio, occupational therapy, swallow assessment."],
+'Raised JVP':["Bedside: ECG, observations, daily weight, fluid balance. Bloods: NT-proBNP, U&E, LFTs, FBC. Imaging: echocardiogram, chest X-ray.",
+ "Fluid overload: loop diuretic, fluid and salt restriction, daily weights. Treat the cause, such as heart failure or valve disease. Tamponade: urgent pericardiocentesis."],
+'Pitting oedema':["Bedside: urine dip for protein, observations, weight. Bloods: U&E, albumin, LFTs, NT-proBNP, TFTs, FBC. Imaging: echocardiogram, Doppler if one leg or a DVT is possible.",
+ "Treat the cause: heart failure, liver or kidney disease, low albumin. Diuretics if fluid overloaded. Review drugs such as amlodipine. Leg elevation and skin care, with compression only after checking the arterial supply."],
+'Clubbing':["Bedside: observations, sputum, oxygen saturation. Imaging: chest X-ray, then CT chest. Bloods: FBC, CRP, LFTs.",
+ "Clubbing itself needs no treatment. Find and treat the cause, such as lung cancer, fibrosis, bronchiectasis or endocarditis. New clubbing in a smoker needs an urgent chest X-ray."],
+'Wheeze':["Bedside: peak flow, observations, oxygen saturation, blood gas if severe. Imaging: chest X-ray. Later: spirometry with reversibility.",
+ "Acute: salbutamol and ipratropium nebulisers, steroids (prednisolone), controlled oxygen in COPD, antibiotics if infected. Long term: inhaler technique, step-up inhaler treatment, stop smoking, pulmonary rehabilitation."]};
+(function(){var FIX={'Irregular pulse':['What causes an irregularly irregular pulse?','Atrial fibrillation (commonest), atrial flutter with variable block and frequent ectopic beats. Common triggers for AF: hypertension, ischaemic or valve disease, infection, alcohol, thyroid disease and a pulmonary embolism.'],
+ 'Stony dull percussion':['What does stony dullness suggest, and what causes it?','A pleural effusion. Transudate: heart failure, liver disease, kidney disease, low albumin. Exudate: pneumonia, cancer, tuberculosis, pulmonary embolism.'],
+ 'The 4AT':['Their 4AT is 6, and the nurse says they were chatting normally yesterday. What could be causing it?','Delirium is likely: a sudden change that comes and goes. Causes to look for: infection (urine or chest), constipation or urinary retention, pain, dehydration or low sodium, new medicines (opioids, sedatives, anticholinergics), alcohol withdrawal.']};
+ BANK.forEach(function(w){w.forEach(function(g){if(FIX[g.n]){g.q=FIX[g.n][0];g.a=FIX[g.n][1];}});});})();
+function vivaAns(txt){var out='';txt.split(/(?<=\.)\s+(?=[A-Z])/).forEach(function(x){var m=/^([^:]{2,50}):\s(.+)$/.exec(x);
+  if(m){var items=splitTop(m[2].replace(/\.$/,''));if(items.length>=2){out+='<div class="vai"><b class="alab">'+m[1]+'</b><ul>'+items.map(function(y){return '<li>'+y.charAt(0).toUpperCase()+y.slice(1)+'</li>';}).join('')+'</ul></div>';}else{out+='<p class="vap"><b>'+m[1]+':</b> '+m[2]+'</p>';}}
+  else{out+='<p class="vap">'+x+'</p>';}});return out;}
+
+var homeNote=null;
+function noteHtml(){if(!homeNote){return '';}
+  return '<div class="inotif" role="status"><span class="nav">DS</span><div class="nb"><div class="nt"><b>Dr Seymour</b><small>now</small></div><p>'+esc(homeNote)+'</p></div><button class="nx" data-act="ndis" aria-label="Dismiss">\u00d7</button></div>';}
+function finishStop(s){var nx=nextWard(s),n=solvedCount(),cheer=cheerFor(n,S.length);
+  homeNote='Thanks for checking '+s.ward+'. '+cheer+(nx?' Next up: '+nx.ward+' \ud83d\udc49':'');
+  view='map';render();window.scrollTo(0,0);setTimeout(function(){sfx('recv');},150);}
+
+function paceTarget(){var p=nowStop();if(!p||p.over){return null;}return (st.solved[p.s.n]&&p.next)?{w:p.next,early:true,p:p}:{w:p.s,early:false,p:p};}
+function paceLine(){var p=nowStop();if(!p){return '';}if(p.over){return '⏰ Time’s up: head back to your facilitator';}
+  if(st.solved[p.s.n]&&p.next){return '✅ '+SHORT[p.s.n-1]+' done · go to <b>'+p.next.ward+'</b> in <b>'+fmt(p.left)+'</b>';}
+  return '📍 Go to <b>'+p.s.ward+'</b> · move on in <b>'+fmt(p.left)+'</b>';}
+function relPos(s){var o=routeOrder(),i=o.indexOf(s);return i<0?s.pos:i+1;}
+function vivaQs(g){var q=[['Causes',g.q,g.a]];if(VIVA[g.n]){q.push(['Investigations','What investigations would you request?',VIVA[g.n][0]],['Management','How would you manage this?',VIVA[g.n][1]]);}return q;}
+
+function vivaHtml(k,g,r){var qs=vivaQs(g),h='<div class="vpart vq vchat"><div class="vlab">2 · 📱 '+r.ph+', you’re Dr Seymour. Read each message out to '+r.ex+'.</div><div class="vthread">';
+  for(var i=0;i<qs.length;i++){
+    if(i>0&&!dropOpen[k+'q'+(i-1)]){break;}
+    var shown=!!dropOpen[k+'q'+i];
+    h+='<div class="vrow in"><span class="vav">DS</span><div class="vb in"><span class="vqt">'+(qs.length>1?'Q'+(i+1)+' · ':'')+qs[i][0]+'</span>'+esc(qs[i][1])+'</div></div>';
+    if(shown){h+='<div class="vrow out"><div class="vb out"><span class="vqt">Model answer</span>'+(i===0?structAns(qs[i][2]):vivaAns(qs[i][2]))+'</div></div>';}
+    else{h+='<button class="vreply" data-act="rev" data-k="'+k+'q'+i+'"><span>'+r.ex+': answer out loud, then tap to see the model reply</span><i aria-hidden="true">↑</i></button>';}
+  }
+  h+='</div>';
+  if(dropOpen[k+'q'+(qs.length-1)]){h+='<p class="vdone">✓ Viva done. Nice work.</p>';}
+  return h+'</div>';}
 function regBlock(k,g,v,jn){
   st.rm=st.rm||{};var m=st.rm[k];
   if(v!==1){return dd(k+'c','Your chat with the reg','<div class="ans"><div class="thread"><div class="m out">'+tellLine(v,g)+'</div><div class="m in">'+regReply(v,g)+'</div></div></div>');}
+  var sn=+k.split('-')[0],sw=S.filter(function(x){return x.n===sn;})[0],r=sw?roleOf(sw):{ex:'Examiner',ph:'Phone holder'};
   if(!m){
-    return '<div class="regmsg"><div class="rmh"><span class="av" aria-hidden="true">DS</span><div><b>Message Dr Seymour</b><small>As you would to a senior on the phone</small></div></div>'+
-      '<p class="rmtip">Say <b>what you examined</b>, <b>what you found</b> and <b>what you think it means</b>. No names or bed numbers.</p>'+
-      '<textarea id="rm-'+k+'" class="rmbox" rows="3" maxlength="300" placeholder="e.g. I examined their … and found … which could suggest …"></textarea>'+
-      '<div class="rmrow"><button class="link" data-act="rskip" data-k="'+k+'">Skip, show me the model answer</button><button class="btn small" data-act="rsend" data-k="'+k+'">Send</button></div></div>';
+    return '<div class="present"><div class="stepx">Step 2 \u00b7 Present it</div>'+
+      '<div class="call"><div class="cav">DS</div><div><b>Calling Dr Seymour\u2026</b><small>on-call medical reg</small></div><span class="cdot"></span></div>'+
+      '<h3 class="ph3">\ud83e\ude7a '+r.ex+', present it out loud</h3>'+
+      '<p>Say it to <b>'+r.ph+'</b> (playing Dr Seymour), like a real call to the reg:</p>'+
+      '<div class="script">\u201cHi Dr Seymour, it\u2019s the FY1. I\u2019ve examined the patient. I found <u>&nbsp;the sign&nbsp;</u>. I think it could be due to <u>&nbsp;the cause&nbsp;</u>.\u201d</div>'+
+      '<button class="btn wide" data-act="rskip" data-k="'+k+'">\ud83d\udcf1 '+r.ph+': tap when they\u2019ve finished</button></div>';
   }
-  var ts=tellSplit(g);
-  return '<div class="regmsg sent"><div class="rmh"><span class="av" aria-hidden="true">DS</span><div><b>Dr Seymour</b><small>on-call medical reg</small></div></div><div class="thread">'+
-    (m.x?'<div class="m out">'+esc(m.x)+'</div>':'')+'<div class="m in">'+(m.x?regReply(1,g):'No problem, here’s how I’d put it.')+'</div></div>'+
-    '<div class="model"><div class="label">Model answer</div><p>'+ts.say+'</p>'+(ts.adv?'<p class="tiny">'+ts.adv+'</p>':'')+'</div>'+
-    ('<div class="thread"><div class="m in">'+g.q+'</div></div>'+(dropOpen[k+'r']?'<div class="thread"><div class="m out struct"><b>Model answer:</b>'+structAns(g.a)+'</div></div>':'<button class="revbtn" data-act="rev" data-k="'+k+'r">Tap for the answer</button>'))+'</div>';
+  var ts=tellSplit(g),open=!!dropOpen[k+'r'];
+  return '<div class="viva"><div class="stepx">Step 2 \u00b7 Dr Seymour\u2019s viva</div>'+
+    '<div class="vpart"><div class="vlab">1 \u00b7 How Dr Seymour would present it</div><p class="vmodel">'+ts.say+'</p>'+(ts.adv?'<p class="vadv">'+ts.adv+'</p>':'')+'</div>'+
+    vivaHtml(k,g,r)+'</div>';
 }
 function sigCard0(s,i,g,jn){
   var k=s.n+'-'+i, v=(st.sig||{})[k], TK=!FIND[g.n], LB=TK?['','Done','Couldn\u2019t','No patient']:['','Found','Not there','No patient'], opts=[[1,'✓',LB[1]],[2,'✕',LB[2]],[3,'–',LB[3]]];
-  var h='<div class="sig job'+(v===1?' seen':(v===2?' looked':(v===3?' none':'')))+'"><div class="jhead"><div class="jmain"><div class="jtag">'+(jn?'Job '+jn:'Extra job')+' · '+(TK?'Do':'Check for')+'</div><h3>'+g.n+'</h3></div>'+(v?'<span class="jchip c'+v+'">'+LB[v]+'</span>':'')+'</div>'+
+  var h='<div class="sig job'+(jn?' hero':'')+(v===1?' seen':(v===2?' looked':(v===3?' none':'')))+'"><div class="jhead"><div class="jmain"><div class="jtag">'+(jn?(TK?'Step 1 \u00b7 Do it':'Step 1 \u00b7 Found'):'Extra \u00b7 Check for')+'</div><h3>'+g.n+'</h3></div>'+(v?'<span class="jchip c'+v+'">'+LB[v]+'</span>':'')+'</div>'+
     dd(k+'h','How to check','<p class="do" style="margin:8px 0 10px">'+g.d+'</p>');
   var hideSeg=!!(jn&&FIND[g.n]&&(st.att||{})[k]&&v===1);
   if(!hideSeg){h+='<div class="seg" role="group" aria-label="What did you find: '+g.n+'">';
@@ -2255,17 +2423,17 @@ function sigCard0(s,i,g,jn){
     h+='<button class="sg n'+o[0]+(v===o[0]?' on':'')+'" data-act="sig" data-k="'+k+'" data-v="'+(v===o[0]?0:o[0])+'" aria-pressed="'+(v===o[0])+'"><span class="sgi">'+o[1]+'</span>'+o[2]+'</button>';
   });
   h+='</div>';}
-  var at=(st.att||{})[k];if(v===1&&at){h+='<div class="gres '+(at.got?(at.t?'help':'first'):'shown')+'">'+(at.got?(at.t?'Got it with a hint.':'Got it first time.'):'Answer shown: this patient has '+g.n.toLowerCase()+'. Look again before you leave.')+'</div>';}
+  var at=(st.att||{})[k];if(v===1&&at){h+='<div class="gres '+(at.got?((at.t||at.h)?'help':'first'):'shown')+'">'+(at.got?((at.t||at.h)?'Got it with a hint.':'Got it first time.'):'Answer shown: this patient has '+g.n.toLowerCase()+'. Look again before you leave.')+'</div>';}
   if(v){
     h+=dd(k+'a','What you’d see if it’s there','<div class="ans"><p>'+g.s+'</p></div>')+
        regBlock(k,g,v,jn)+
-       linksHtml(g.n);
+       (linksHtml(g.n)?dd(k+'l','See it for real (audio and images)',linksHtml(g.n)):'');
   }
   return h+'</div>';
 }
 function spot(s){
   st.sig=st.sig||{};
-  var bank=BANK[s.n-1], tg=s.targets, done=0, h='<div class="card jobs"><div class="label">Jobs list</div>'+dd('nurse'+s.n,'Getting a patient','<p style="font-size:15px;color:var(--muted);margin-top:8px">Ask the nurse in charge which patient has agreed to be seen. Just do the quick bit that shows the sign, then log what you found.</p>');
+  var bank=BANK[s.n-1], tg=s.targets, done=0, h='<div class="card jobs"><div class="label">Jobs list</div>'+dd('nurse'+s.n,'Getting a patient','<p style="font-size:15px;color:var(--muted);margin-top:8px">Staff know you\u2019re coming: use the bed on your team sheet. Introduce yourself, ask permission, and do just the focused examination.</p>');
   tg.forEach(function(i){h+=sigCard(s,i,bank[i],tg.indexOf(i)+1);if(st.sig[s.n+'-'+i]){done++;}});
   h+='<p class="prog"><b>'+done+' of '+tg.length+'</b> jobs done'+(done===tg.length?'. Ward cleared.':'.')+'</p></div>';
   var ex='',n=0;
@@ -2275,25 +2443,26 @@ function spot(s){
 }
 function wardDone(s){st.sig=st.sig||{};return s.targets.every(function(i){return !!st.sig[s.n+'-'+i];});}
 
-function fromPick(){var c=pick||DAY.lock,L=c?(DAY[c]||[]):[];if(L.length<2){return '';}var h2=Math.floor(L.length/2)+1;
-  return '<h2 style="margin-top:16px">Where do you start?</h2><p>Your facilitator will tell you. The other team on your circuit starts at the other one.</p><div class="circ" role="group" aria-label="Starting stop">'+
-  [[1,L[0][0]],[h2,L[h2-1][0]]].map(function(x){var on=pickFrom===x[0];return '<button class="circbtn fromb'+(on?' on':'')+'" data-act="from" data-f="'+x[0]+'" aria-pressed="'+on+'">Stop '+x[0]+'<small>'+WARDS[x[1]-1].ward+'</small></button>';}).join('')+'</div>';}
+function fromPick(){var c=pick||DAY.lock,L=c?(DAY[c]||[]):[];if(L.length<2){return '';}
+  return '<h2 style="margin-top:16px">Where do you start?</h2><p>Your facilitator will tell you. Every team on your circuit starts somewhere different.</p><div class="starts" role="group" aria-label="Starting stop">'+
+  L.map(function(x,i){var on=pickFrom===i+1;return '<button class="circbtn fromb'+(on?' on':'')+'" data-act="from" data-f="'+(i+1)+'" aria-pressed="'+on+'">Stop '+(i+1)+'<small>'+WARDS[x[0]-1].ward+'</small></button>';}).join('')+'</div>';}
 function nowStop(){if(!st.start||st.end||!S.length){return null;}var el=(Date.now()-st.start)/1000,slot=TOTALS()/S.length,k=Math.floor(el/slot);
   if(k>=S.length){return {over:true};}var from=st.from||1;return {s:S[(from-1+k)%S.length],k:k,left:slot-(el%slot),next:k+1<S.length?S[(from+k)%S.length]:null};}
 
 function wpaceTxt(s){var p=nowStop();if(!p){return '';}if(p.over){return '<span>Time’s up: finish up and head back to your facilitator.</span>';}
-  if(p.s.n===s.n){return '<span>Move on in <b>'+fmt(p.left)+'</b>'+(p.next?' to '+p.next.ward:', then you’re done')+'</span>';}
+  if(p.s.n===s.n){return (p.left<=120&&p.next?'<span class="two">2 minutes left here. Start wrapping up.</span> ':'')+'<span>Move on in <b>'+fmt(p.left)+'</b>'+(p.next?' to '+p.next.ward:', then you’re done')+'</span>';}
   return '<span class="due">You’re due at <b>'+p.s.ward+'</b> now.</span>';}
-function wardNext(s){var p=nowStop();if(p&&p.s&&p.s.n===s.n){return 'If you have time, link it to the notes below. '+(p.next?'Then move on to '+p.next.ward+' when the timer says.':'Then head back to your facilitator.');}
-  return 'If you have time, link it to the notes below. Then look at your home screen for where to go next.';}
-var lastK=-1;
+
+var lastK=-1, warnK=-1;
 function paceCard(){var p=nowStop();if(!p){return '';}
   if(p.over){return '<div class="card pace"><div class="label">Time’s up</div><h2>Head back to your facilitator</h2><p>Finish logging anything left, then hand over to the reg.</p></div>';}
+  if(st.solved[p.s.n]&&p.next){return '<div class="card pace"><div class="label">'+p.s.ward+' done \u2713</div><h2>Next: '+p.next.ward+'</h2><p id="pacet">Move on in <b>'+fmt(p.left)+'</b> to '+p.next.ward+'.</p><p class="spare">Spare minutes? Look for more signs on your patient or check the notes, so you don\u2019t arrive while another team is there.</p><button class="btn" data-act="open" data-n="'+p.next.n+'">Open '+p.next.ward+'</button></div>';}
   return '<div class="card pace"><div class="label">Go here now · stop '+(p.k+1)+' of '+S.length+'</div><h2>'+p.s.ward+'</h2><p id="pacet">Move on in <b>'+fmt(p.left)+'</b>'+(p.next?' to '+p.next.ward:', then you’re done')+'.</p><button class="btn" data-act="open" data-n="'+p.s.n+'">Open '+p.s.ward+'</button></div>';}
 setInterval(function(){var p=nowStop();if(!p||p.over){if(p&&p.over&&lastK!==99&&view==='map'){lastK=99;render();}return;}
   var wp=document.getElementById('wpace');if(wp&&cur){wp.innerHTML=wpaceTxt(cur);}
-  var e=document.getElementById('pacet');if(e){e.innerHTML='Move on in <b>'+fmt(p.left)+'</b>'+(p.next?' to '+p.next.ward:', then you’re done')+'.';}
-  if(lastK!==-1&&p.k!==lastK){try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e2){}if(view==='map'){render();}else{var bn=document.getElementById('movebn');if(!bn){var d=document.createElement('div');d.id='movebn';d.className='notice movebn';d.innerHTML='<span>Time to move on: next stop is <b>'+p.s.ward+'</b>.</span><button class=\"btn small\" data-act=\"map\">Go</button>';app.insertBefore(d,app.firstChild);window.scrollTo(0,0);}}}
+  var e=document.getElementById('pacet');if(e){e.innerHTML=paceLine();}
+  if(p.left<=120&&warnK!==p.k&&p.next){warnK=p.k;sfx('ping');try{navigator.vibrate&&navigator.vibrate(150);}catch(e4){}var wb=document.getElementById('wpace');if(wb){wb.classList.add('warn');}}
+  if(lastK!==-1&&p.k!==lastK){sfx('ping');try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e2){}if(view==='map'){render();}else{var bn=document.getElementById('movebn');if(!bn){var d=document.createElement('div');d.id='movebn';d.className='notice movebn';d.innerHTML='<span>Time to move on: next stop is <b>'+p.s.ward+'</b>.</span><button class=\"btn small\" data-act=\"map\">Go</button>';app.insertBefore(d,app.firstChild);window.scrollTo(0,0);}}}
   lastK=p.k;},1000);
 function recalc(){st.solved={};S.forEach(function(w){if(wardDone(w)){st.solved[w.n]=true;}});}
 var S=[];
@@ -2307,8 +2476,8 @@ function load(){
   try{var r=localStorage.getItem(KEY); if(r){return JSON.parse(r);}}catch(e){}
   return {circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};
 }
-var pick=null, pickFrom=0, confirmReset=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var pick=null, pickFrom=0, pickTeam=0, confirmReset=false;
+function save(){try{trackProgress();}catch(e9){}try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function solvedCount(){return Object.keys(st.solved).length;}
 function fmt(sec){var s=Math.abs(Math.round(sec)),m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
 
@@ -2323,38 +2492,46 @@ function tick(){
 }
 setInterval(tick,1000);
 
-function codeGrid(){
-  var h='<div class="code" role="group" aria-label="Exit code">';
-  S.forEach(function(s){
-    var on=st.solved[s.n];
-    h+='<div class="slot'+(on?' on':'')+'"><i>'+s.n+'</i><b>'+(on?s.letter:'')+'</b><i>&nbsp;</i></div>';
-  });
-  return h+'</div>';
-}
 
 var SCRIPT=[
-  {t:'in',x:'Hi, it’s Dr Seymour, the on-call med reg. I’m running late: my train’s been held up outside the station and I’ve got one bar of signal 🚂😅'},
-  {t:'ask',ph:'Hi Dr Seymour, no worries. I’m already on the wards.'},
-  {t:'in',x:'Great, thanks for getting in on time 🙏 The day reg rang me on my way in and flagged some patients for review.'},
-  {t:'in',x:'There’s one on each of the nine wards. I know it’s a bit of an ask, but I’d really appreciate it if you could check their signs for me. Then I’ll know who to see first when I get in.'},
-  {t:'ask',ph:'Of course. I’ll message you as I go 👍'},
-  {t:'in',x:'Brilliant, thank you. Tell me what you found and we can even turn it into a bit of learning for you.'}];
+  {t:'in',x:'Hi, it’s Dr Seymour 👋'},
+  {t:'in',x:'On-call med reg today'},
+  {t:'in',x:'Bit of a problem… my train’s stuck outside the station 🚂'},
+  {t:'out',x:'Hi Dr Seymour! No worries'},
+  {t:'out',x:'I’m already on the wards'},
+  {t:'in',x:'Amazing, thank you 🙏'},
+  {t:'in',x:'The day reg flagged some patients for me'},
+  {t:'in',x:'One on each of the nine wards'},
+  {t:'in',x:'Could you check their signs for me?'},
+  {t:'out',x:'Of course 👍'},
+  {t:'in',x:'Brilliant. Tell me what you find as you go'},
+  {t:'in',x:'And I’ll quiz you a little. Good learning 😉'}];
 var homeStep=1;
-var IC={msgs:[],pos:0,typing:false,wait:false,tok:0,running:false,done:false,opened:false};
-function icReset(){IC.tok++;IC.msgs=[];IC.pos=0;IC.typing=false;IC.wait=false;IC.running=false;IC.done=false;IC.opened=false;homeStep=1;}
+var IC={msgs:[],pos:0,typing:false,wait:false,tok:0,running:false,done:false,opened:false,draft:null};
+function icReset(){IC.tok++;IC.draft=null;IC.msgs=[];IC.pos=0;IC.typing=false;IC.wait=false;IC.running=false;IC.done=false;IC.opened=false;homeStep=1;}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function icRender(){if(view==='home'){render();}}
 function icAdvance(tok){
   if(tok!==IC.tok){return;}
   var it=SCRIPT[IC.pos];
   if(!it){IC.typing=false;IC.wait=false;IC.done=true;icRender();return;}
-  if(it.t==='ask'){IC.typing=false;IC.wait=true;icRender();setTimeout(function(){var e=document.getElementById('ireply');if(e&&tok===IC.tok){try{e.focus({preventScroll:true});}catch(x){}}},50);return;}
-  IC.typing=true;icRender();
+  if(it.t==='out'){IC.typing=false;IC.draft='';icRender();var chars=Array.from(it.x),ci=0;
+    setTimeout(function typeNext(){
+      if(tok!==IC.tok){return;}
+      if(ci<chars.length){IC.draft+=chars[ci++];var dEl=document.getElementById('idraft');if(dEl){dEl.textContent=IC.draft;}if(chars[ci-1]!==' '){sfx('key');}setTimeout(typeNext,60+Math.random()*50);return;}
+      setTimeout(function(){if(tok!==IC.tok){return;}IC.draft=null;IC.msgs.push({t:'out',x:it.x});sfx('send');IC.pos++;icRender();
+        setTimeout(function(){icAdvance(tok);},(SCRIPT[IC.pos]&&SCRIPT[IC.pos].t==='out')?700:1200);},400);
+    },700);return;}
+  var startDelay=IC.pos===0?1400:0;
   setTimeout(function(){
     if(tok!==IC.tok){return;}
-    IC.msgs.push({t:'in',x:it.x});sfx('recv');IC.pos++;IC.typing=false;icRender();
-    setTimeout(function(){icAdvance(tok);},IC.pos>=SCRIPT.length?900:550);
-  },1100);
+    IC.typing=true;icRender();
+    setTimeout(function(){
+      if(tok!==IC.tok){return;}
+      IC.msgs.push({t:'in',x:it.x});sfx('recv');IC.pos++;IC.typing=false;icRender();
+      setTimeout(function(){icAdvance(tok);},IC.pos>=SCRIPT.length?1000:900);
+    },Math.min(2600,1000+it.x.length*32));
+  },startDelay);
 }
 function icStart(){if(IC.running||IC.done||st.start){return;}IC.running=true;icAdvance(IC.tok);}
 function icReplay(){icReset();IC.done=false;IC.running=true;view='home';render();window.scrollTo(0,0);icAdvance(IC.tok);}
@@ -2369,13 +2546,17 @@ function sfx(kind){var a=acx();if(!a||a.state!=='running'){return;}var t0=a.curr
     var f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(700,t0);f.frequency.exponentialRampToValueAtTime(4200,t0+0.2);
     g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.22,t0+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);n.buffer=buf;n.connect(f);f.connect(g);g.connect(a.destination);n.start(t0);
     tone(a,520,1250,t0,0.16,0.05,'sine');}
-  else{tone(a,1175,0,t0,0.32,0.12,'sine');tone(a,1568,0,t0+0.11,0.42,0.1,'sine');tone(a,2350,0,t0+0.11,0.25,0.025,'sine');}}
+  else if(kind==='done'){tone(a,784,0,t0,0.12,0.09,'triangle');tone(a,988,0,t0+0.08,0.12,0.09,'triangle');tone(a,1319,0,t0+0.16,0.3,0.1,'triangle');tone(a,2637,0,t0+0.16,0.25,0.015,'sine');}
+  else if(kind==='ping'){tone(a,1568,0,t0,0.5,0.12,'sine');tone(a,3136,0,t0,0.3,0.02,'sine');tone(a,1568,0,t0+0.22,0.55,0.08,'sine');}
+  else if(kind==='key'){var kb=a.createBufferSource(),kf=a.createBuffer(1,Math.floor(a.sampleRate*0.02),a.sampleRate),kd=kf.getChannelData(0),j;for(j=0;j<kd.length;j++){kd[j]=(Math.random()*2-1)*Math.pow(1-j/kd.length,3);}
+    var kfl=a.createBiquadFilter(),kg=a.createGain();kfl.type='bandpass';kfl.frequency.value=2000+Math.random()*1200;kfl.Q.value=2.2;kg.gain.value=0.22;kb.buffer=kf;kb.connect(kfl);kfl.connect(kg);kg.connect(a.destination);kb.start(t0);}
+  else{tone(a,1319,0,t0,0.16,0.11,'sine');tone(a,1760,0,t0+0.1,0.18,0.1,'sine');tone(a,2093,0,t0+0.2,0.36,0.09,'sine');tone(a,4186,0,t0+0.2,0.2,0.012,'sine');}}
 function icSend(){
   var it=SCRIPT[IC.pos];if(!it||it.t!=='ask'){return;}
   var el=document.getElementById('ireply'),v=(el&&el.value||'').trim().slice(0,100)||it.ph;
   IC.msgs.push({t:'out',x:v});sfx('send');IC.pos++;IC.wait=false;icAdvance(IC.tok);
 }
-function icSkip(){IC.tok++;IC.typing=false;IC.wait=false;IC.done=true;homeStep=2;render();window.scrollTo(0,0);}
+function icSkip(){IC.tok++;IC.draft=null;IC.typing=false;IC.wait=false;IC.done=true;homeStep=2;render();window.scrollTo(0,0);}
 function pstatHtml(){var d=new Date(),tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   return '<div class="pstat"><span>'+tm+'</span><span class="pnotch" aria-hidden="true"></span><span class="pic" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.500" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.500" width="3" height="9.500" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.500" y="2.500" width="15" height="7" rx="1.500" fill="currentColor" stroke="none"/><rect x="23.500" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div>';}
 function recapCard(){return '<div class="notif"><div class="nav">DS</div><div class="ntx"><div class="nh"><b>Dr Seymour</b><span>now</span></div><p>Stuck on a delayed train and running late. The day reg flagged one patient on each of nine wards. Could you check their signs so I know who to see first?</p></div></div>';}
@@ -2389,6 +2570,7 @@ function introChat(){
   IC.msgs.forEach(function(m,i){var nx=IC.msgs[i+1],tail=(!nx||nx.t!==m.t)&&!(i===last&&IC.typing&&m.t==='in');h+='<div class="m '+m.t+(tail?' tail':'')+(i===last&&!IC.done?' pop':'')+'" style="animation-delay:0s">'+esc(m.x)+'</div>';if(i===lo){h+='<div class="deliv">'+(i<last?'Read':'Delivered')+'</div>';}});
   if(IC.typing){h+='<div class="m in typing" aria-label="Dr Seymour is typing"><i></i><i></i><i></i></div>';}
   h+='</div>';
+  if(IC.draft!==null&&!IC.wait){h+='<div class="idraftbar" aria-hidden="true"><div class="idraft"><span id="idraft">'+esc(IC.draft)+'</span><i class="caret"></i></div><span class="isendb">\u2191</span></div>';}
   if(IC.wait){
     var ph=SCRIPT[IC.pos].ph;
     h+='<button class="iquick" data-act="isend">Tap to reply: “'+esc(ph)+'”</button><div class="ireply"><span class="iplus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span><input type="text" id="ireply" maxlength="100" placeholder="'+esc(ph)+'" autocomplete="off" enterkeyhint="send" aria-label="Your reply to Dr Seymour"><button class="btn" data-act="isend" aria-label="Send"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5V2M2.5 7.5L8 2l5.5 5.5"/></svg></button></div><p class="tiny">Or type your own reply and tap the arrow.</p>';
@@ -2397,120 +2579,86 @@ function introChat(){
   IC.opened=true;
   return h;
 }
+
+function lockScreen(){var d=new Date(),tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),
+  dt=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  return '<div class="lock"><div class="ltime">'+tm+'</div><div class="ldate">'+dt+'</div>'+
+    '<button class="lnote" data-act="iopen"><span class="lav">DS</span><span class="ltx"><span class="lrow"><b>Dr Seymour</b><small>now</small></span><em>1 new message</em></span></button>'+
+    '<p class="lhint">Tap the message to open it 🔊 Turn your sound on</p></div>';}
 function page1(){
-  return '<section class="hero"><span class="eyebrow">On call tonight</span><h1>Dr See More’s Signs</h1><p style="font-size:19px;color:var(--ink)">Tonight you’re the on-call ward FY1.</p></section>'+
-    introChat()+
+  return '<section class="hero"><span class="eyebrow">On call today</span><h1>Dr See More’s Signs</h1><p style="font-size:19px;color:var(--ink)">Today you’re the on-call ward FY1.</p></section>'+
+    ((IC.running||IC.done||IC.msgs.length)?introChat():lockScreen())+
     (IC.done?'<button class="btn bigstart" data-act="icont">Continue</button>':'')+
     '<footer>'+(IC.done?'':'<button class="link" data-act="iskip">Skip intro</button> ')+'<button class="link" data-act="fac">Facilitator</button></footer>';
 }
 function home(){
   var resume=!!st.start;
   if(!resume&&homeStep===1){return page1();}
-  return '<div class="p2">'+'<section class="hero"><h1>'+(resume?'Instructions':'Get ready')+'</h1>'+(resume?'':'<p style="font-size:19px;color:var(--ink)">Three quick steps, then you’re on the wards.</p>')+'</section>'+
+  return '<div class="p2">'+'<section class="hero"><h1>'+(resume?'Instructions':'Get ready')+'</h1>'+(resume?'':'<p style="font-size:19px;color:var(--ink)">Two quick steps, then you’re on the wards.</p>')+'</section>'+
   (resume?'':recapCard())+
   (resume?'<div class="card"><h2>You are on Circuit '+st.circuit+'</h2></div>':
-    ratingCard('pre','Step 1 of 3','Before you start, how are you feeling about this? Be honest, it only takes a few seconds.')+
-    (linkNote?'<div class="notice">'+linkNote+'</div>':'')+'<div class="card step"><div class="stepno">Step 2 of 3</div><h2>Which circuit are you on?</h2><p>Your facilitator will tell you. You can\u2019t change it later.</p><div class="circ" role="group" aria-label="Circuit">'+
-    (DAY.lock?[DAY.lock]:DAY.cs).map(function(c){var on=(pick||DAY.lock)===c;if(DAY.lock){return '<div class="circlock">Circuit <b>'+c+'</b><span>Set by your facilitator\u2019s QR code</span></div>';}return '<button class="circbtn'+(on?' on':'')+'" data-act="circuit" data-c="'+c+'" aria-pressed="'+on+'">'+c+'</button>';}).join('')+'</div>'+fromPick()+'</div>')+
-    '<button class="btn bigstart" data-act="start"'+((!resume&&(!(pick||DAY.lock)||!pickFrom||!rated('pre')))?' disabled':'')+'>'+(resume?'Resume':'Step 3: start the clock')+'</button>'+
+    (linkNote?'<div class="notice">'+linkNote+'</div>':'')+'<div class="card step"><div class="stepno">Step 1 of 2</div><h2>Which circuit are you on?</h2><p>Your facilitator will tell you. You can\u2019t change it later.</p><div class="circ" role="group" aria-label="Circuit">'+
+    (DAY.lock?[DAY.lock]:DAY.cs).map(function(c){var on=(pick||DAY.lock)===c;if(DAY.lock){return '<div class="circlock">Circuit <b>'+c+'</b><span>Set by your facilitator\u2019s QR code</span></div>';}return '<button class="circbtn'+(on?' on':'')+'" data-act="circuit" data-c="'+c+'" aria-pressed="'+on+'">'+c+'</button>';}).join('')+'</div>'+fromPick()+namesPick()+'</div>')+
+    '<button class="btn bigstart" data-act="start"'+((!resume&&(!(pick||DAY.lock)||!pickFrom))?' disabled':'')+'>'+(resume?'Resume':'Step 2: start the clock')+'</button>'+
   '<div class="card"><h2>How it works</h2><ol class="how">'+
-  '<li><b>Work in pairs</b>, one phone between you. One of you examines, the other reads the card.</li>'+
-  '<li><b>Ask the nurse in charge</b> for a patient who\u2019s agreed to be seen. Introduce yourself and get consent first.</li>'+
-  '<li><b>On each ward</b>, the job tells you what to assess, not what you’ll find. Do it, then type the sign you found. Wrong? You get a hint and another go, three tries in all. Then tell the reg.</li>'+
-  '<li><b>Follow the home screen.</b> It tells you which ward to be on and when to move on, so you never clash with the other team. Clear all nine wards, then message the reg to hand over.</li></ol></div>'+
-  '<div class="notice legal"><b>Please read: educational use only</b><ul>'+
+  '<li><b>One phone per team.</b> One of you examines, the phone holder plays Dr Seymour. Swap at every stop.</li>'+
+  '<li><b>At each stop:</b> find the sign, present it and answer Dr Seymour’s questions. Then have a quick look at the notes.</li>'+
+  '<li><b>Follow the home screen.</b> It shows where to go and when to move on.</li></ol></div>'+
+  '<div class="notice legal"><b>Educational use only.</b> A teaching game, not clinical advice. Nothing that could identify a patient goes in this app.'+
+  '<details class="legalmore"><summary>Read the full notice</summary><ul>'+
   '<li><b>Fictional scenario.</b> The phone, the messages and the reg are part of a teaching game. Nothing here is clinical advice or a substitute for supervised clinical practice.</li>'+
-  '<li><b>Real communication.</b> Real handovers and clinical messages must go through your organisation\u2019s approved, secure channels, in line with its information governance policy and GMC confidentiality guidance. Never use personal phones or messaging apps.</li>'+
-  '<li><b>Confidentiality comes first.</b> This app holds no patient information. Never enter, photograph, record or share anything that could identify a patient, including names, dates of birth, NHS or hospital numbers and bed numbers.</li>'+
-  '<li><b>Patients and consent.</b> Only examine a patient who has agreed, with the knowledge of the nurse in charge or your supervisor. Introduce yourself, wash your hands, and stop if they are unwell or change their mind. If you are worried about a patient, tell the nurse in charge or their responsible clinician straight away. Do not rely on this app.</li>'+
-  '<li><b>Teaching content.</b> The signs and answers are simplified teaching summaries. They may not match local guidelines or the patient in front of you, so check with your supervising clinician.</li>'+
-  '<li><b>Your data.</b> Your ratings and feedback are stored only on this device. The response code you may share contains no personal details.</li></ul></div>'+
+  '<li><b>Real communication.</b> Real handovers and clinical messages must go through your organisation’s approved, secure channels, in line with its information governance policy and GMC confidentiality guidance.</li>'+
+  '<li><b>Confidentiality comes first.</b> Never enter, photograph, record or share anything that could identify a patient, including names, dates of birth, NHS or hospital numbers and bed numbers.</li>'+
+  '<li><b>Patients and consent.</b> Only examine a patient who has agreed; ward staff have been made aware. Introduce yourself, wash your hands, and stop if they are unwell or change their mind. If you are worried about a patient, tell their nurse straight away.</li>'+
+  '<li><b>Teaching content.</b> The signs and answers are simplified teaching summaries and may not match local guidelines, so check with your supervising clinician.</li>'+
+  '<li><b>Your data.</b> Anything you type, such as first names and notes, stays on this phone. If your facilitator uses live tracking, only your progress is shared, never patient details.</li></ul></details></div>'+
 
   '<div class="credit"><b>Created by Dr Ayaz Mehmood</b><span>Clinical Teaching Fellow</span><span>Luton &amp; Dunstable University Hospital, Bedfordshire Hospitals NHS Foundation Trust</span><span>A teaching resource for medical students. Not an official Trust system.</span></div>'+
   '</div><footer><button class="link" data-act="ireplay">Replay intro</button> <button class="link" data-act="fac">Facilitator</button></footer>';
 }
 
 var FORM_URL='';
-var FEEDBACK_EMAIL='drayazm3@gmail.com';
 var RQ=['I can spot clinical signs on a real patient.','I can describe what I see the way a senior expects.','I can explain what a sign means and what I would do next.'];
-function rateRow(g,q){
-  var cur=(st[g]||[])[q], h='<div class="rq"><p>'+RQ[q]+'</p><div class="rrow" role="group" aria-label="'+RQ[q]+'">';
-  for(var v=1;v<=5;v++){h+='<button class="rbtn'+(cur===v?' on':'')+'" data-act="rate" data-g="'+g+'" data-q="'+q+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+v+'</button>';}
-  return h+'</div><div class="rends"><span>Not at all</span><span>Very confident</span></div></div>';
-}
-function rated(g){var a=st[g]||[];return a[0]>0&&a[1]>0&&a[2]>0;}
-function ratingCard(g,title,sub){
-  var h='<div class="card step"><div class="stepno">'+title+'</div><h2>How confident do you feel?</h2><p>'+sub+'</p>';
-  for(var q=0;q<3;q++){h+=rateRow(g,q);}
-  return h+'</div>';
-}
-function code(){
-  var a=st.pre||[],b=st.post||[];
-  return 'ETW-'+st.circuit+'-'+a.join('')+'-'+b.join('')+'-'+(st.rate||'');
-}
 
-function mailFeedback(){
-  var a=st.pre||[],b=st.post||[],named=0,ftA=0,hints=0,k;for(k in (st.att||{})){named++;if(st.att[k].got&&!st.att[k].t){ftA++;}if(st.att[k].t){hints++;}}
-  var el=st.end&&st.start?(st.end-st.start)/1000:0,d=new Date(),L=[];
-  L.push('Dr See More’s Signs: student feedback');L.push('');
-  L.push('Date: '+d.toLocaleDateString('en-GB'));
-  L.push('Circuit: '+(st.circuit||'?')+', started at stop '+(st.from||1));
-  L.push('Time taken: '+fmt(el)+' · Wards: '+solvedCount()+'/'+S.length);
-  L.push('Named first time: '+(named?ftA+'/'+named:'n/a')+' · Needed a hint or the answer: '+hints);
-  L.push('');L.push('Confidence, before → after (1 to 5):');
-  for(var q=0;q<3;q++){L.push('• '+RQ[q]+' '+(a[q]||'-')+' → '+(b[q]||'-'));}
-  L.push('');L.push('How useful: '+(st.rate||'-')+'/5');
-  L.push('One thing learned: '+(st.learn||'-'));
-  L.push('One thing to improve: '+(st.improve||'-'));
-  L.push('');L.push('Response code: '+code());
-  var href='mailto:'+FEEDBACK_EMAIL+'?subject='+encodeURIComponent('Dr See More’s Signs feedback, circuit '+(st.circuit||''))+'&body='+encodeURIComponent(L.join('\n'));
-  try{var lk=document.createElement('a');lk.href=href;lk.style.display='none';document.body.appendChild(lk);lk.click();document.body.removeChild(lk);}catch(e){try{window.location.href=href;}catch(e2){}}
-  st.mailed=true;save();
-}
 function postCard(){
-  var h=ratingCard('post','After the session','Same three as before. Be honest, it helps us make the session better.');
-  h+='<div class="card"><h2>How useful was this session?</h2><div class="rrow" role="group" aria-label="Usefulness">';
-  for(var v=1;v<=5;v++){h+='<button class="rbtn'+(st.rate===v?' on':'')+'" data-act="rate" data-g="rate" data-q="0" data-v="'+v+'" aria-pressed="'+(st.rate===v)+'">'+v+'</button>';}
-  h+='</div><div class="rends"><span>Not useful</span><span>Very useful</span></div>'+
-    '<label class="flab" for="fb1">One thing you learned (optional)</label><textarea id="fb1" class="fbox" rows="2" data-fb="learn">'+(st.learn||'')+'</textarea>'+
-    '<label class="flab" for="fb2">One thing to improve (optional)</label><textarea id="fb2" class="fbox" rows="2" data-fb="improve">'+(st.improve||'')+'</textarea>'+
-    '<p class="tiny">Never include patient details or names.</p></div>';
-  if(rated('post')&&st.rate){
-    var a=st.pre||[],b=st.post||[];
-    h+='<div class="card"><h2>Your confidence, before and after</h2>';
-    for(var q=0;q<3;q++){var d=b[q]-a[q];h+='<div class="delta"><span>'+RQ[q]+'</span><b class="'+(d>0?'up':(d<0?'dn':''))+'">'+a[q]+' → '+b[q]+(d>0?' (+'+d+')':(d<0?' ('+d+')':' (same)'))+'</b></div>';}
-    h+='<p class="tiny" style="margin-top:12px">Your response code:</p><div class="rcode">'+code()+'</div>'+
-      '<button class="btn mailbtn" data-act="mail">'+(st.mailed?'Email it again':'Email my feedback')+'</button><p class="tiny" style="margin-top:6px">'+(st.mailed?'Your email app should have opened. Check it was sent.':'Opens your email app with it all filled in, addressed to your facilitator. Just tap Send. No patient details are included.')+'</p>'+(FORM_URL?'<a class="btn alt" style="margin-top:10px;text-align:center;text-decoration:none" href="'+FORM_URL+'" target="_blank" rel="noopener">Open the feedback form</a>':'')+'</div>';
-  }
-  return h;
+  return '<div class="card fbcard"><div class="label">Feedback</div><h2>How did it go?</h2><p>Your facilitator will share a short feedback form. It takes about 3 minutes and really helps improve the session.</p>'+
+    (FORM_URL?'<a class="btn wide" style="text-align:center;text-decoration:none" href="'+FORM_URL+'" target="_blank" rel="noopener">Open the feedback form</a>':'')+'</div>';
 }
 var SHORT=['Cardio','Resp','Gastro','Acute','Stroke','Geris','Haem/Onc','Endo','Gen Med'];
-function ecgBeat(x,y){return 'M'+x+','+y+' h6 q3,-6 6,0 h4 l2,4 l3,-24 l3,28 l2,-8 h4 q4,-8 8,0 h4';}
-function regCheer(n){return ['Update me on each ward when you are ready.','First ward done, great start 👏 Keep them coming.','Two down, brilliant. This is really helping 🙌','Three wards in. Lovely work, keep that pace up.','Four done! You’re making my life so much easier 😅','Halfway there and I’m already getting a clearer picture. Great work 👏','Six down. You’d make a great reg 😉','Seven! Nearly there, you’re smashing it 🚀','One ward to go. Honestly, I couldn’t have asked for a better FY1 🙏','That is everything? Message me and I will pick it up from here.'][Math.max(0,Math.min(9,n))];}
+
+
+function cheerFor(n,total){
+  if(n>=total){return 'All done. Brilliant work 🙌';}
+  if(n===total-1){return 'One ward to go. Honestly, I couldn’t have asked for a better FY1 🙏';}
+  if(n===1){return 'First ward done, great start 👏 Keep them coming.';}
+  if(n*2===total){return 'Halfway there and I’m already getting a clearer picture. Great work 👏';}
+  if(n*2>total){return n+' down, only '+(total-n)+' to go. You’re making my life so much easier 😅';}
+  return n+' down. Lovely work, keep that pace up.';}
+function regCheer(n){if(S&&S.length&&n>0){return cheerFor(n,S.length);}return ['Update me on each ward when you are ready.','First ward done, great start 👏 Keep them coming.','Two down, brilliant. This is really helping 🙌','Three wards in. Lovely work, keep that pace up.','Four done! You’re making my life so much easier 😅','Halfway there and I’m already getting a clearer picture. Great work 👏','Six down. You’d make a great reg 😉','Seven! Nearly there, you’re smashing it 🚀','One ward to go. Honestly, I couldn’t have asked for a better FY1 🙏','That is everything? Message me and I will pick it up from here.'][Math.max(0,Math.min(9,n))];}
 function treasure(){
   var n=solvedCount(), i, d=new Date(), tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   var seg='';
   for(i=0;i<S.length;i++){seg+='<i class="pseg'+(i<n?' on':'')+'"></i>';}
   var h='<div class="phone hs" role="group" aria-label="Ward phone home screen">'+
     '<div class="pstat"><span>'+tm+'</span><span class="pnotch" aria-hidden="true"></span><span class="pic" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.500" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.500" width="3" height="9.500" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.500" y="2.500" width="15" height="7" rx="1.500" fill="currentColor" stroke="none"/><rect x="23.500" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div>'+
-    '<div class="pwidget"><div class="pwl">Jobs list</div><div class="pwn">'+n+'<small>/'+S.length+' wards done</small></div><div class="pbar" aria-hidden="true">'+seg+'</div></div>'+
+    '<div class="pwidget"><div class="pwl">Jobs list</div><div class="pwn">'+n+'<small>/'+S.length+' wards done</small></div><div class="pbar" aria-hidden="true">'+seg+'</div>'+(st.start?'<div class="pwnext" id="pacet">'+paceLine()+'</div>':'')+'</div>'+
     '<div class="pgrid'+(S.length<=6?' few':'')+'">';
-  var nowS=nowStop();
-  S.forEach(function(w){
-    var on=st.solved[w.n], left=0, isNow=!on&&nowS&&nowS.s&&nowS.s.n===w.n;
+  var pt=paceTarget();
+  (st.start?routeOrder():S).forEach(function(w){
+    var on=st.solved[w.n], left=0, isNow=!on&&pt&&pt.w.n===w.n;
     w.targets.forEach(function(j){if(!(st.sig||{})[w.n+'-'+j]){left++;}});
     h+='<button class="papp'+(on?' isdone':'')+(isNow?' now':'')+'" data-act="open" data-n="'+w.n+'" aria-label="Ward '+w.n+', '+w.ward+(on?', done':', '+left+' to log')+'">'+
       '<span class="ptile'+(on?' done':'')+'" style="--wc:'+WCOL[w.n-1]+'">'+(on?'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#3dff8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>':icon(w.n,42))+
       (on?'':'<i class="pbadge">'+left+'</i>')+'</span>'+
-      '<span class="pname">'+SHORT[w.n-1]+'</span><span class="pstop">'+(isNow?'Go here now':'Stop '+w.pos)+'</span></button>';
+      '<span class="pname">'+SHORT[w.n-1]+'</span><span class="pstop">'+(isNow?(pt.early?'Up next':'Go here now'):'Stop '+relPos(w))+'</span></button>';
   });
   var all=n===S.length;
-  return h+'</div><div class="pnote"><span class="mi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><div class="pnb"><div class="pnh"><b>Messages</b><em>now</em></div><div class="pnt"><b>Dr Seymour</b><span>'+regCheer(n)+'</span></div></div></div><div class="pdots" aria-hidden="true"><i class="on"></i><i></i></div><div class="pdock" aria-hidden="true"><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.500 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><span class="dk" style="background:linear-gradient(#5fb4ff,#1b6fe0)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></span><span class="dk" style="background:linear-gradient(#ffd75a,#f0a30a)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg></span></div><div class="phome" aria-hidden="true"></div></div>';
+  return h+'</div><div class="pnote'+(homeNote?' fresh':'')+'"><span class="mi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><div class="pnb"><div class="pnh"><b>Messages</b><em>now</em></div><div class="pnt"><b>Dr Seymour</b><span>'+(homeNote?esc(homeNote):regCheer(n))+'</span></div></div></div><div class="pdots" aria-hidden="true"><i class="on"></i><i></i></div><div class="pdock" aria-hidden="true"><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span class="dk" style="background:linear-gradient(#5fe07b,#1fae45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.500 3 2 6.800 2 11.500c0 2.600 1.400 4.900 3.600 6.500-.2 1.200-.8 2.400-1.600 3.300 1.900-.1 3.600-.8 4.800-1.700 1.100.3 2.100.4 3.200.4 5.500 0 10-3.800 10-8.500S17.500 3 12 3z"/></svg></span><span class="dk" style="background:linear-gradient(#5fb4ff,#1b6fe0)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></span><span class="dk" style="background:linear-gradient(#ffd75a,#f0a30a)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg></span></div><div class="phome" aria-hidden="true"></div></div>';
 }
 
 function map(){
   var n=solvedCount();
-  var h=paceCard()+'<p class="tiny" style="margin-top:16px">Circuit '+st.circuit+' \u00b7 tap a ward</p>'+treasure();
+  var h='<p class="tiny" style="margin-top:16px">Circuit '+st.circuit+' \u00b7 tap a ward</p>'+treasure();
   if(n===S.length&&S.length&&!st.end){
     h+='<div class="card"><h2>That\u2019s every ward</h2><p>Nothing left to report. Message the reg to hand over.</p><button class="btn" data-act="word" style="width:100%;margin-top:12px">Message the reg</button></div>';
   }
@@ -2520,13 +2668,57 @@ function map(){
 }
 
 var WCOL=['#b3261e','#1f5fa8','#9a5b0f','#7a3b8f','#0b6e6a','#556b2f','#a3224f','#c2570c','#33566b'];
+
+
+var TRACK_OK=/^https:\/\/script\.google(usercontent)?\.com\//;
+function trackSend(ev,ward,detail){
+  if(!DAY.track||!TRACK_OK.test(DAY.track)){return;}
+  var p=null;try{p=nowStop();}catch(e0){}
+  var body={team:st.team||'',circuit:st.circuit||'',from:st.from||1,event:ev,ward:ward||'',detail:detail||'',
+    done:solvedCount(),total:S.length,route:routeOrder().map(function(w){return w.ward;}).join(' > '),start:st.start||0,m:DAY.m||90};
+  try{fetch(DAY.track,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});}catch(e){}
+}
+function trackProgress(){
+  if(!DAY.track||!st.start||!S.length){return;}
+  st.tk=st.tk||{};
+  if(!st.tk.s){st.tk.s=1;trackSend('Started','','');}
+  S.forEach(function(w){if(st.solved[w.n]&&!st.tk['w'+w.n]){st.tk['w'+w.n]=1;
+    trackSend('Finished stop',w.ward,w.targets.map(function(j){var g=BANK[w.n-1][j];return statusOf(w.n+'-'+j,g)[1];}).join(', '));}});
+  if(st.end&&!st.tk.e){st.tk.e=1;trackSend('Handed over','','Time '+fmt((st.end-st.start)/1000));}
+}
+
+var pickNames=['','',''];
+document.addEventListener('input',function(e){var x=e.target;if(x&&x.classList&&(x.classList.contains('ginput')||x.classList.contains('nmin'))){sfx('key');}if(x&&x.classList&&x.classList.contains('nmin')){pickNames[+x.getAttribute('data-i')]=x.value.slice(0,20);}});
+function roleOf(s){var n=(st.names||[]).filter(function(x){return x&&x.trim();});var o=routeOrder(),k=Math.max(0,o.indexOf(s));
+  if(n.length<2){return {ex:'Examiner',ph:'Phone holder',named:false};}return {ex:esc(n[k%n.length]),ph:esc(n[(k+1)%n.length]),named:true};}
+function roleBar(s){var r=roleOf(s);
+  return '<div class="rolesbar"><div class="rb ex"><span class="ri">🩺</span><div><small>Examines the patient</small><b>'+r.ex+'</b></div></div>'+
+    '<div class="rb ph"><span class="ri">📱</span><div><small>Holds the phone, plays Dr Seymour</small><b>'+r.ph+'</b></div></div></div>'+
+    '<p class="rswap">🔄 Swap roles at the next stop'+(r.named?'. The app will tell you who’s who.':'.')+'</p>';}
+function namesPick(){
+  return '<h2 style="margin-top:16px">Your first names <span class="opt">(optional)</span></h2><p>The app then tells you who examines and who holds the phone at each stop, swapping every time. Names stay on this phone.</p>'+
+    '<div class="nms">'+[0,1,2].map(function(i){return '<input class="ginput nmin" data-i="'+i+'" maxlength="20" autocomplete="off" placeholder="'+['First name','First name','Third (if a trio)'][i]+'" value="'+esc(pickNames[i])+'">';}).join('')+'</div>'+
+    '<div class="rolehow"><div><span>🩺</span><b>Examiner</b> examines the patient, then calls Dr Seymour to present what they found.</div><div><span>📱</span><b>Phone holder</b> holds this phone, types in the sign, and plays Dr Seymour on the call.</div></div>';}
+var optOpen={};
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('optnotes')){optOpen[d.getAttribute('data-n')]=d.open;}},true);
+function routeOrder(){var f=(st.from||1)-1;return S.slice(f).concat(S.slice(0,f));}
+function nextWard(s){var o=routeOrder(),i=o.indexOf(s),k;for(k=1;k<o.length;k++){var w=o[(i+k)%o.length];if(!st.solved[w.n]){return w;}}return null;}
+function presented(s){var ok=true;s.targets.forEach(function(j){var k=s.n+'-'+j;if((st.sig||{})[k]===1&&!((st.rm||{})[k])){ok=false;}});return ok;}
+function notesDone(s){var n=(st.nt||{})[s.n];return !!(n&&(n.x||n.c.some(Boolean)||n.skip));}
+function stepper(s){var f=!!st.solved[s.n],p=f&&presented(s),q=p&&notesDone(s);
+  function c(n,l,on,dn){return '<span class="stp'+(dn?' dn':'')+(on?' on':'')+'"><i>'+(dn?'\u2713':n)+'</i>'+l+'</span>';}
+  return '<div class="stepper">'+c(1,'Find it',!f,f)+c(2,'Present it',f&&!p,p)+c(3,'Next stop',p,false)+'</div>';}
 function ward(s){
   var done=!!st.solved[s.n];
-  var h='<div class="crumb"><button class="btn alt small" data-act="map">Home screen</button></div>'+
-  '<div class="wpace" id="wpace" data-n="'+s.n+'">'+wpaceTxt(s)+'</div><div class="ward"><div class="label" style="margin-top:16px">Stop '+s.pos+' of '+S.length+' · Circuit '+st.circuit+'</div><div class="whead" style="--wc:'+WCOL[s.n-1]+'"><span class="badge">'+icon(s.n,34)+'</span><h2>'+s.ward+'</h2></div></div>'+
-  spot(s);
-  if(done){h+='<div class="card"><h2>Ward done ✅</h2><div class="thread"><div class="who">Dr Seymour \u00b7 on-call medical reg</div><div class="m in">'+esc(regCheer(solvedCount()))+'</div></div><p class="tiny" style="margin-top:8px">'+wardNext(s)+'</p></div>';}
-  return h+(done?notesCard(s):'<div class="card notes locked"><div class="label">Optional \u00b7 Link it to the notes</div><p>This unlocks once you\u2019ve done the job above. Examine first, so the notes don\u2019t give the answer away.</p></div>')+'<button class="btn" data-act="map">Back to home screen</button>';
+  var h='<div class="crumb"><button class="link homelink" data-act="map">\u2190 Home screen</button></div>'+
+  '<div class="wpace" id="wpace" data-n="'+s.n+'">'+wpaceTxt(s)+'</div><div class="ward"><div class="label" style="margin-top:16px">Stop '+relPos(s)+' of '+S.length+' · Circuit '+st.circuit+'</div><div class="whead" style="--wc:'+WCOL[s.n-1]+'"><span class="badge">'+icon(s.n,34)+'</span><h2>'+s.ward+'</h2></div></div>'+stepper(s)+
+  (done?'':roleBar(s))+
+  spot(s)+(done?'':(function(){var nx=nextWard(s);return nx?'<button class="link busy" data-act="open" data-n="'+nx.n+'">Patient busy or with another team? Go to '+nx.ward+' and come back</button>':'';})());
+  if(done){var nx=nextWard(s),pr=presented(s);
+    h+=(pr?notesCard(s):'')+'<div class="card wdone"><div class="stepx">'+(pr?'Step 3 \u00b7 Next stop':'Nearly there')+'</div><h2>'+s.ward+' done \u2713</h2>'+(pr?'':'<p>Finish Step 2 above first: present it to Dr Seymour.</p>')+
+      (nx?'<button class="btn wide go" data-act="wfin" data-n="'+s.n+'">Finish this stop \u2192</button>':'<button class="btn wide go" data-act="word">All wards done: hand over to Dr Seymour \u2192</button>')+
+      '</div>';}
+  return h+'<p class="backhome"><button class="link" data-act="map">\u2190 Back to the home screen</button></p>';
 }
 
 function tally(){
@@ -2536,8 +2728,8 @@ function tally(){
     var v=st.sig[k];(v===1?seen:(v===2?not:none)).push(g.n);}
   return {seen:seen,not:not,none:none};
 }
-function firstTime(){var n=0,k;for(k in (st.att||{})){if(st.att[k].got&&!st.att[k].t){n++;}}for(k in (st.sig||{})){if(st.sig[k]===1&&!(st.att||{})[k]){n++;}}return n;}
-function needHelp(){var r=[],k,p;for(k in (st.att||{})){if(st.att[k].t){p=k.split('-');r.push(BANK[+p[0]-1][+p[1]].n);}}return r;}
+function firstTime(){var n=0,k;for(k in (st.att||{})){if(st.att[k].got&&!st.att[k].t&&!st.att[k].h){n++;}}for(k in (st.sig||{})){if(st.sig[k]===1&&!(st.att||{})[k]){n++;}}return n;}
+function needHelp(){var r=[],k,p;for(k in (st.att||{})){if(st.att[k].t||st.att[k].h){p=k.split('-');r.push(BANK[+p[0]-1][+p[1]].n);}}return r;}
 function badges(){
   var t=tally(),b=[];
   if(t.seen.length>=20){b.push('Sign spotter');}
@@ -2552,7 +2744,7 @@ function listCard(title,arr){
 }
 
 function statusOf(k,g){var v=(st.sig||{})[k],a=(st.att||{})[k],tk=!FIND[g.n];
-  if(v===1){if(tk||!a){return ['ok',tk?'Done':'Found'];}return a.got?(a.t?['mid','With a hint']:['ok','First time']):['bad','Answer shown'];}
+  if(v===1){if(tk||!a){return ['ok',tk?'Done':'Found'];}return a.got?((a.t||a.h)?['mid','With a hint']:['ok','First time']):['bad','Answer shown'];}
   if(v===2){return ['mid',tk?'Couldn’t do':'Not there'];}if(v===3){return ['none','No patient'];}return ['none','Not done'];}
 function patientsCard(){
   var from=(st.from||1)-1,ord=S.slice(from).concat(S.slice(0,from)),h='<div class="card ptsc"><div class="label">Your patients today</div><p class="tiny" style="margin:2px 0 10px">In the order you saw them. Show this to your facilitator at the debrief.</p>';
@@ -2564,7 +2756,7 @@ function patientsCard(){
 
 function winHero(el){
   var n=S.length,ft=firstTime(),tot=0,k;for(k in (st.sig||{})){if(st.sig[k]===1){tot++;}}
-  var named=0,ftA=0;for(k in (st.att||{})){named++;if(st.att[k].got&&!st.att[k].t){ftA++;}}var fr=named?ftA/named:1;
+  var named=0,ftA=0;for(k in (st.att||{})){named++;if(st.att[k].got&&!st.att[k].t&&!st.att[k].h){ftA++;}}var fr=named?ftA/named:1;
   var tier=fr>=.85?['gold','Gold','Nearly every sign named first time']:(fr>=.5?['silver','Silver','Most signs named first time']:['bronze','Bronze','Every ward covered: keep practising those signs']);
   var conf='';for(var i=0;i<22;i++){conf+='<i style="--x:'+((i*37)%100)+'%;--d:'+(((i*53)%20)/10)+'s;--r:'+((i*71)%360)+'deg;--c:'+['#f2a33a','#4fd1c5','#ff6b6b','#ffd60a','#7dd3fc','#c4b5fd'][i%6]+'"></i>';}
   var wd=wordFor(n),tiles=wd.split('').map(function(c,i){return '<span style="--i:'+i+'">'+c+'</span>';}).join('');
@@ -2596,7 +2788,8 @@ function fac(){
   var c=facC,L=DAY[c]||[],on={};L.forEach(function(s,k){on[s[0]]=k;});
   var h='<div class="crumb"><button class="btn alt small" data-act="back">Back</button></div>'+
   '<section class="hero" style="padding-top:8px"><h1 style="font-size:30px">Set today’s hunt</h1><p class="tiny">Do this after you have found and consented your patients. Changes save on this phone straight away.</p></section>'+
-  '<div class="card"><h2>Session length</h2><div class="seg3">'+[45,60,75].map(function(m){return '<button class="'+(DAY.m===m?'on':'')+'" data-act="fmin" data-m="'+m+'" aria-pressed="'+(DAY.m===m)+'">'+m+' min</button>';}).join('')+'</div></div>'+
+  '<div class="card"><h2>Session length</h2><div class="seg3">'+[60,75,90,120].map(function(m){return '<button class="'+(DAY.m===m?'on':'')+'" data-act="fmin" data-m="'+m+'" aria-pressed="'+(DAY.m===m)+'">'+m+' min</button>';}).join('')+'</div></div>'+
+  '<div class="card"><h2>Live tracking</h2><p class="tiny">Optional. Paste your Google tracking link to follow every team on your phone. No patient details are sent.</p><div class="grow" style="margin-top:10px"><input id="ftrack" class="ginput" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/\u2026/exec" value="'+esc(DAY.track||'')+'"><button class="btn small" data-act="ftrack">Save</button></div>'+(DAY.track?'<p class="tiny" style="margin-top:8px">Tracking is on. Make new QR codes below, then <a href="'+esc(DAY.track)+'" target="_blank" rel="noopener">open your live board</a>.</p>':'')+'<div class="msg bad" id="ftmsg"></div></div>'+
   '<div class="card"><h2>Circuit</h2><p class="tiny">Each circuit has its own patients and its own route.</p><div class="seg3">'+['A','B','C'].map(function(x){var act=DAY.cs.indexOf(x)>=0;return '<button class="'+(c===x?'on':'')+(act?'':' off')+'" data-act="fcirc" data-c="'+x+'" aria-pressed="'+(c===x)+'">'+x+(act?'':' (off)')+'</button>';}).join('')+'</div>'+
   (c!=='A'?'<label class="fsw"><input type="checkbox" data-act="fcon" '+(DAY.cs.indexOf(c)>=0?'checked':'')+'> Run circuit '+c+' today</label>':'')+'</div>';
   h+='<div class="card"><h2>Circuit '+c+': '+L.length+' stops</h2><p class="tiny">Turn on a ward for each patient you consented, then tap the sign or signs they have (up to two).</p></div>';
@@ -2622,7 +2815,7 @@ function fac(){
     '<p class="tiny">Students scan this before the session. It sets their circuit, stops and timer. Bed locations stay on your paper sheet, never in the app.</p>'+qrSvg(studentLink(c))+
     '<div class="flink mono">'+studentLink(c).replace(/^https?:\/\//,'')+'</div><div class="fmove"><button class="btn small" data-act="fcopy">Copy link</button>'+(navigator.share?'<button class="btn alt small" data-act="fshr">Share</button>':'')+'</div><div class="msg good" id="fmsg"></div>':
     '<p>'+(DAY.cs.indexOf(c)<0?'Turn this circuit on first.':'Add at least two stops.')+'</p>')+'</div>';
-  h+='<div class="card"><h2>How the hour runs</h2><p>Teams of two or three. Two teams per circuit: one starts at stop 1 ('+(L[0]?WARDS[L[0][0]-1].ward:'')+'), the other at stop '+(Math.floor(L.length/2)+1)+' ('+(L[Math.floor(L.length/2)]?WARDS[L[Math.floor(L.length/2)][0]-1].ward:'')+'). The app tells each team where to be and when to move on, about every '+Math.round((DAY.m||60)/Math.max(L.length,1))+' minutes, so the two teams never meet at a bed. At each stop one examines, one checks, then they read the notes together and answer on the phone. The app runs a group debrief at the end.</p></div>'+
+  h+='<div class="card"><h2>How the hour runs</h2><p><b>Give each team on a circuit a different starting stop.</b> If circuits A and B share a patient, use odd stops only (1, 3, 5) on both, so two teams never arrive together. Teams of two or three. Example with two teams: one starts at stop 1 ('+(L[0]?WARDS[L[0][0]-1].ward:'')+'), the other at stop '+(Math.floor(L.length/2)+1)+' ('+(L[Math.floor(L.length/2)]?WARDS[L[Math.floor(L.length/2)][0]-1].ward:'')+'). The app tells each team where to be and when to move on, about every '+Math.round((DAY.m||60)/Math.max(L.length,1))+' minutes, so the two teams never meet at a bed. At each stop one examines, one checks, then they read the notes together and answer on the phone. The app runs a group debrief at the end.</p></div>'+
   '<div class="card"><h2>This phone</h2><p>Clears the clock, circuit and all progress on this device. Today’s hunt set-up is kept.</p><button class="btn alt" data-act="reset">Reset this phone</button>'+
   '<button class="btn alt" style="margin-top:8px" data-act="fdefault">Restore the example set-up</button></div>';
   return h;
@@ -2639,15 +2832,6 @@ function render(){
   tick();
 }
 
-function startCool(){
-  cool=10;
-  clearInterval(coolTimer);
-  coolTimer=setInterval(function(){
-    cool--;
-    if(cool<=0){cool=0;clearInterval(coolTimer);msg='';}
-    if(view==='ward'){render();}
-  },1000);
-}
 
 var prev='home';
 app.addEventListener('click',function(e){
@@ -2656,10 +2840,15 @@ app.addEventListener('click',function(e){
   if(a==='startover'){
     if(!confirmReset){confirmReset=true;render();return;}
     confirmReset=false;st={circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};save();
-    icReset();S=[];pick=null;pickFrom=0;guessMsg={};lastK=-1;wrongOpts={};hintShown={};view='home';facOK=false;render();window.scrollTo(0,0);icStart();return;
+    icReset();S=[];pick=null;pickFrom=0;pickTeam=0;pickNames=['','',''];guessMsg={};lastK=-1;wrongOpts={};hintShown={};view='home';facOK=false;render();window.scrollTo(0,0);return;
   }
   confirmReset=false;
-  if(a==='mail'){mailFeedback();var y8=window.scrollY;render();window.scrollTo(0,y8);return;}
+  if(a==='ftrack'){var fi=document.getElementById('ftrack'),fv=fi?fi.value.trim():'';if(fv&&!TRACK_OK.test(fv)){document.getElementById('ftmsg').textContent='That doesn\u2019t look like a Google Apps Script web app link (it should start https://script.google.com/).';return;}DAY.track=fv;saveDay();render();return;}
+  if(a==='ghint'){var hk=b.getAttribute('data-k');st.att=st.att||{};var ha=st.att[hk]||(st.att[hk]={t:0,got:false});ha.h=1;save();var y9=window.scrollY;render();window.scrollTo(0,y9);return;}
+  if(a==='iopen'){acx();sfx('recv');icStart();return;}
+  if(a==='wfin'){var wn=+b.getAttribute('data-n');var ws=S.filter(function(x){return x.n===wn;})[0];if(ws){finishStop(ws);}return;}
+  if(a==='ndis'){homeNote=null;render();return;}
+  if(a==='nskip'){var sn=+b.getAttribute('data-n');st.nt=st.nt||{};var sv=st.nt[sn]||(st.nt[sn]={c:[],x:'',r:''});sv.skip=1;save();var y10=window.scrollY;render();window.scrollTo(0,y10);return;}
   if(a==='nchk'||a==='nsub'||a==='nres'){var nn=+b.getAttribute('data-n');st.nt=st.nt||{};var nt=st.nt[nn]||(st.nt[nn]={c:[],x:'',r:''});
     if(a==='nchk'){var qi=+b.getAttribute('data-i');nt.c[qi]=!nt.c[qi];}
     else if(a==='nsub'){var ni=document.getElementById('nx-'+nn),nv=ni?ni.value.trim().slice(0,120):'';if(!nv){if(ni){ni.focus();ni.placeholder='Type a line first';}return;}nt.x=nv;}
@@ -2673,8 +2862,8 @@ app.addEventListener('click',function(e){
     if(a==='guess'&&val.split(/,|;|\/|\+|\band\b|\bor\b|\n/i).filter(function(x){return nrm(x);}).length>=3){guessMsg[gk]='One sign at a time: type the main thing you found.';render();var e9=document.getElementById('gi-'+gk);if(e9){e9.value=val;e9.focus();}return;}
     if(a==='guess'&&!nrm(val)){guessMsg[gk]='Type what you found first.';render();var e0=document.getElementById('gi-'+gk);if(e0){e0.focus();}return;}
     st.att=st.att||{};var at=st.att[gk]||(st.att[gk]={t:0,got:false});
-    if(a==='guess'&&!negated(val)&&!rejected(val,gg.n)&&matches(val,FIND[gg.n][1])){at.got=true;st.sig=st.sig||{};st.sig[gk]=1;delete guessMsg[gk];recalc();save();render();
-      var sc=document.querySelector('.gres');if(sc){sc.scrollIntoView({block:'center'});}return;}
+    if(a==='guess'&&!negated(val)&&!rejected(val,gg.n)&&matches(val,FIND[gg.n][1])){at.got=true;st.sig=st.sig||{};st.sig[gk]=1;delete guessMsg[gk];recalc();save();sfx('done');render();
+      var sc=document.querySelector('.present')||document.querySelector('.gres');if(sc){sc.scrollIntoView({block:'center'});}return;}
     at.t++;
     if(at.t>=3){at.got=false;st.sig=st.sig||{};st.sig[gk]=1;delete guessMsg[gk];recalc();save();render();var sc2=document.querySelector('.gres');if(sc2){sc2.scrollIntoView({block:'center'});}return;}
     var os=a==='guess'&&!negated(val)?otherSign(val,gg.n):null;
@@ -2684,26 +2873,29 @@ app.addEventListener('click',function(e){
   else if(a==='sig'){
     st.sig=st.sig||{};var kk=b.getAttribute('data-k'),vv=+b.getAttribute('data-v');
     if(vv===0){delete st.sig[kk];}else{st.sig[kk]=vv;}
-    recalc();save();render();
+    recalc();save();if(vv===1){sfx('done');}var y11=window.scrollY;render();window.scrollTo(0,y11);
   }
   else if(a==='rate'){
     var g=b.getAttribute('data-g'),q=+b.getAttribute('data-q'),v=+b.getAttribute('data-v');
     if(g==='rate'){st.rate=v;}else{st[g]=st[g]||[0,0,0];st[g][q]=v;}
     save();var y=window.scrollY;render();window.scrollTo(0,y);
   }
-  else if(a==='rev'){dropOpen[b.getAttribute('data-k')]=true;var y2=window.scrollY;render();window.scrollTo(0,y2);}
+  else if(a==='rev'){var rkey=b.getAttribute('data-k');dropOpen[rkey]=true;var y2=window.scrollY;render();window.scrollTo(0,y2);
+    var qm=/^(\d+)-(\d+)q(\d+)$/.exec(rkey);if(qm){var qg=BANK[+qm[1]-1][+qm[2]],ql=vivaQs(qg).length,qi=+qm[3];sfx('send');
+      if(qi>=ql-1){setTimeout(function(){sfx('done');},450);}else{setTimeout(function(){sfx('recv');},750);}}}
   else if(a==='isend'){icSend();}
   else if(a==='iskip'){icSkip();}
   else if(a==='icont'){homeStep=2;render();window.scrollTo(0,0);}
   else if(a==='ireplay'){icReplay();}
   else if(a==='circuit'){pick=b.getAttribute('data-c');render();}
   else if(a==='from'){pickFrom=+b.getAttribute('data-f');render();}
+  else if(a==='team'){pickTeam=+b.getAttribute('data-t');render();}
   else if(a==='start'){
-    if(!st.start){pick=pick||DAY.lock;if(!pick||!pickFrom||!rated('pre')){return;}st.circuit=pick;setCircuit(pick);st.from=pickFrom;st.start=Date.now();save();}
+    if(!st.start){pick=pick||DAY.lock;if(!pick||!pickFrom){return;}st.circuit=pick;setCircuit(pick);st.from=pickFrom;st.names=pickNames.map(function(x){return (x||'').trim();}).filter(Boolean);st.team=st.names.length?st.names.join(' & '):'Starting at stop '+pickFrom;st.start=Date.now();save();}
     view=st.end?'finish':'map'; render();window.scrollTo(0,0);
   }else if(a==='home'){view='home';render();}
   else if(a==='map'){view='map';render();window.scrollTo(0,0);}
-  else if(a==='open'){var on=+b.getAttribute('data-n');cur=S.filter(function(x){return x.n===on;})[0];view='ward';msg='';render();window.scrollTo(0,0);}
+  else if(a==='open'){homeNote=null;var on=+b.getAttribute('data-n');cur=S.filter(function(x){return x.n===on;})[0];view='ward';msg='';render();window.scrollTo(0,0);}
   else if(a==='word'){
     if(solvedCount()===S.length){sfx('send');setTimeout(function(){sfx('recv');},1200);st.end=Date.now();save();view='finish';render();window.scrollTo(0,0);}
   }else if(a==='finish'){view='finish';render();}
@@ -2729,7 +2921,7 @@ app.addEventListener('click',function(e){
     else{document.getElementById('pinmsg').textContent='Wrong PIN.';}
   }else if(a==='reset'){
     st={circuit:null,start:null,solved:{},hints:0,wrong:0,end:null,sig:{}};save();
-    icReset();S=[];pick=null;pickFrom=0;guessMsg={};lastK=-1;wrongOpts={};hintShown={};view='home';facOK=false;render();window.scrollTo(0,0);icStart();
+    icReset();S=[];pick=null;pickFrom=0;pickTeam=0;pickNames=['','',''];guessMsg={};lastK=-1;wrongOpts={};hintShown={};view='home';facOK=false;render();window.scrollTo(0,0);
   }
 });
 app.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-fb');if(k){st[k]=t.value.slice(0,300);save();}});
@@ -2749,7 +2941,6 @@ app.addEventListener('keydown',function(e){
 if(st.circuit&&DAY[st.circuit]&&DAY[st.circuit].length){setCircuit(st.circuit);}else{st.start=null;st.end=null;}
 view=st.start?(st.end?'finish':'map'):'home';
 render();
-icStart();
 })();
 </script>
 </body>
