@@ -694,6 +694,8 @@ h2 .opt{display:inline;border:0;padding:0;background:none;box-shadow:none;border
 .pnote.fresh{box-shadow:0 0 0 3px rgba(255,214,10,.8),0 10px 24px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:no-preference){.pnote.fresh{animation:ndrop .5s cubic-bezier(.2,1.2,.4,1) both}}
 .phone.hs{display:flex;flex-direction:column}.phone.hs>.pstat{order:-2}.phone.hs>.pnote.fresh{order:-1;margin:6px 10px 10px}
+.vtip{margin:2px 0 2px 32px;padding:9px 12px;border-radius:14px;background:#fff8e6;border:1.5px dashed #f2c27a;font-size:14px;line-height:1.4;color:#3b2604}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vtip{background:#2f2410;border-color:#6b4a1a;color:#ffe2a8}}
 </style>
 </head>
 <body>
@@ -2319,8 +2321,8 @@ function guessCard(s,i,g,jn){
   var k=s.n+'-'+i,a=(st.att||{})[k]||{t:0},m=guessMsg[k]||'',hint='';
   if(a.t>=1||a.h){hint+='<div class="hint"><b>Hint 1, how to check:</b> '+g.d+'</div>';}
   if(a.t>=2){hint+='<div class="hint"><b>Hint 2, what you are looking for:</b> '+g.s+'</div>';}
-  return '<div class="sig job guess"><div class="jhead"><div class="jmain"><div class="jtag">Step 1 \u00b7 Find it</div><h3>'+FIND[g.n][0]+'</h3><p class="gsub">Focus on this area only, for a few minutes. Then name the main sign you found.</p></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
-    '<label class="glabel" for="gi-'+k+'">What did you find?</label><div class="grow"><input id="gi-'+k+'" class="ginput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the sign" data-k="'+k+'"><button class="btn small" data-act="guess" data-k="'+k+'">Check</button></div>'+
+  return '<div class="sig job guess"><div class="jhead"><div class="jmain"><div class="jtag">Step 1 \u00b7 Find it</div><h3>'+FIND[g.n][0]+'</h3><p class="gsub">Focus on this area only, for a few minutes. Then name the single most important sign.</p></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
+    '<label class="glabel" for="gi-'+k+'">What\u2019s the single most important sign you found?</label><div class="grow"><input id="gi-'+k+'" class="ginput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="One sign, e.g. clubbing" data-k="'+k+'"><button class="btn small" data-act="guess" data-k="'+k+'">Check</button></div>'+
     (m?'<div class="gmsg" role="status">'+m+'</div>':'')+hint+
     (a.t||a.h?'':'<button class="link ghint" data-act="ghint" data-k="'+k+'">Not sure how to check? Show a hint</button>')+'<div class="galt"><span class="trouble">Stuck?</span><button class="link" data-act="gnone" data-k="'+k+'">We couldn’t find anything</button><button class="link" data-act="sig" data-k="'+k+'" data-v="3">No patient available</button></div>'+'</div>';
 }
@@ -2390,8 +2392,9 @@ function vivaHtml(k,g,r){var qs=vivaQs(g),h='<div class="vpart vq vchat"><div cl
     if(i>0&&!dropOpen[k+'q'+(i-1)]){break;}
     var shown=!!dropOpen[k+'q'+i];
     h+='<div class="vrow in"><span class="vav">DS</span><div class="vb in"><span class="vqt">'+(qs.length>1?'Q'+(i+1)+' · ':'')+qs[i][0]+'</span>'+esc(qs[i][1])+'</div></div>';
+    if(i===0&&!shown){h+='<div class="vtip"><b>\ud83d\udca1 Aim for at least three:</b> the most likely, a second, and one you mustn\u2019t miss. <b>Stuck after two?</b> Run a sieve: vascular, infection, inflammation, metabolic, drugs, cancer, degenerative.</div>';}
     if(shown){h+='<div class="vrow out"><div class="vb out"><span class="vqt">Model answer</span>'+(i===0?structAns(qs[i][2]):vivaAns(qs[i][2]))+'</div></div>';}
-    else{h+='<button class="vreply" data-act="rev" data-k="'+k+'q'+i+'"><span>'+r.ex+': answer out loud, then tap to see the model reply</span><i aria-hidden="true">↑</i></button>';}
+    else{h+='<button class="vreply" data-act="rev" data-k="'+k+'q'+i+'"><span>'+r.ex+': answer out loud'+(i===0?' (aim for three)':'')+', then tap to see the model reply</span><i aria-hidden="true">↑</i></button>';}
   }
   h+='</div>';
   if(dropOpen[k+'q'+(qs.length-1)]){h+='<p class="vdone">✓ Viva done. Nice work.</p>';}
@@ -2859,7 +2862,7 @@ app.addEventListener('click',function(e){
     st.rm=st.rm||{};st.rm[rk]={x:rx};save();if(rx){sfx('send');setTimeout(function(){sfx('recv');},900);}var y6=window.scrollY;render();window.scrollTo(0,y6);return;}
   if(a==='guess'||a==='gnone'){
     var gk=b.getAttribute('data-k'),gp=gk.split('-'),gg=BANK[+gp[0]-1][+gp[1]],inp=document.getElementById('gi-'+gk),val=a==='gnone'?'':(inp?inp.value:'');
-    if(a==='guess'&&val.split(/,|;|\/|\+|\band\b|\bor\b|\n/i).filter(function(x){return nrm(x);}).length>=3){guessMsg[gk]='One sign at a time: type the main thing you found.';render();var e9=document.getElementById('gi-'+gk);if(e9){e9.value=val;e9.focus();}return;}
+    if(a==='guess'&&val.split(/,|;|\/|\+|\band\b|\bor\b|\n/i).filter(function(x){return nrm(x);}).length>=3&&Object.keys(FIND).filter(function(n){return !negated(val)&&matches(val,FIND[n][1]);}).length>=3){guessMsg[gk]='That looks like a list of signs. Type the single most important one you found.';render();var e9=document.getElementById('gi-'+gk);if(e9){e9.value=val;e9.focus();}return;}
     if(a==='guess'&&!nrm(val)){guessMsg[gk]='Type what you found first.';render();var e0=document.getElementById('gi-'+gk);if(e0){e0.focus();}return;}
     st.att=st.att||{};var at=st.att[gk]||(st.att[gk]={t:0,got:false});
     if(a==='guess'&&!negated(val)&&!rejected(val,gg.n)&&matches(val,FIND[gg.n][1])){at.got=true;st.sig=st.sig||{};st.sig[gk]=1;delete guessMsg[gk];recalc();save();sfx('done');render();
