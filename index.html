@@ -696,6 +696,11 @@ h2 .opt{display:inline;border:0;padding:0;background:none;box-shadow:none;border
 .phone.hs{display:flex;flex-direction:column}.phone.hs>.pstat{order:-2}.phone.hs>.pnote.fresh{order:-1;margin:6px 10px 10px}
 .vtip{margin:2px 0 2px 32px;padding:9px 12px;border-radius:14px;background:#fff8e6;border:1.5px dashed #f2c27a;font-size:14px;line-height:1.4;color:#3b2604}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vtip{background:#2f2410;border-color:#6b4a1a;color:#ffe2a8}}
+.sig.guess{scroll-margin-top:150px}
+.grestbtn{display:block;width:calc(100% - 32px);margin:14px 16px;padding:11px 12px;border-radius:12px;border:1.5px solid #b9c7e6;background:#eef3fc;color:#1f3b73;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.sig.guess.rest .jhead,:root .sig.guess.rest .jhead{background:linear-gradient(135deg,#4f6fae,#2f4c86)!important}
+.rcase{margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:#eef3fc;border:1px solid #cdd9f1;font-size:15px;line-height:1.45;color:#1c2a44}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .grestbtn,:root:not([data-theme="light"]) .rcase{background:#18233a;border-color:#34476e;color:#dbe6ff}}
 </style>
 </head>
 <body>
@@ -2118,11 +2123,12 @@ module.exports = QRCode;
 return module.exports;})();
 return M['index'];})();
 
+BANK[2].push(BANK[1][0],G("Abdominal scar","Lie them flat with the abdomen exposed from the lower chest to the groins. Look from the end of the bed, then up close, including the flanks and around the umbilicus.","A healed surgical scar: note where it is and how long it is, and any stoma or old stoma site.","\u201cThere is a healed midline laparotomy scar. With finger clubbing and mild ascites, this could fit Crohn\u2019s disease with previous bowel surgery.\u201d","Clubbing, a laparotomy scar and mild ascites: what single diagnosis could link them, and what else would you look for?","Crohn\u2019s disease with previous bowel resection links them well: clubbing occurs in inflammatory bowel disease, and a low albumin from poor nutrition or protein loss can cause mild ascites. Don\u2019t miss chronic liver disease, which also causes clubbing and ascites. Look for mouth ulcers, perianal disease, a stoma or fistula, erythema nodosum, red eyes, joint pain and weight loss, and check the notes for previous operations and the albumin."));
 /* Today's hunt: set on the facilitator screen, shared to students by link. Each stop is [ward number, [sign indexes in BANK]]. */
-var DAYKEY='etw-day7';
+var DAYKEY='etw-day8';
 var DAY_DEFAULT={m:90,cs:['A','B'],
  A:[[1,[3]],[5,[6]],[6,[0]],[4,[0]],[2,[3]],[3,[0,3]]],
- B:[[4,[0]],[6,[0]],[1,[4]],[5,[7]],[2,[4]],[3,[0,3]]]};
+ B:[[4,[0]],[6,[0]],[1,[4]],[5,[7]],[2,[4]],[3,[6,3,7]]]};
 var DAY=(function(){try{var r=JSON.parse(localStorage.getItem(DAYKEY));if(r&&r.A){return r;}}catch(e){}return JSON.parse(JSON.stringify(DAY_DEFAULT));})();
 function saveDay(){try{localStorage.setItem(DAYKEY,JSON.stringify(DAY));}catch(e){}}
 var WORDS={1:'GO',2:'GO',3:'OUT',4:'HOME',5:'LEAVE',6:'ESCAPE',7:'RELEASE',8:'HOMEWARD',9:'DISCHARGE'};
@@ -2132,7 +2138,7 @@ function curStops(){var c=st.circuit||pick||DAY.cs[0];return DAY[c]||[];}
 function NW(){return NUMW[curStops().length]||String(curStops().length);}
 function TOTALS(){return (DAY.m||60)*60;}
 function encDay(c){return c+'.'+(DAY.m||60)+'.'+DAY[c].map(function(s){return s[0]+s[1].join('');}).join('-');}
-function decDay(h){var m=/^([ABC])\.(\d{2,3})\.([1-9][0-9]{1,2}(?:-[1-9][0-9]{1,2}){0,8})$/.exec(h);if(!m){return null;}
+function decDay(h){var m=/^([ABC])\.(\d{2,3})\.([1-9][0-9]{1,4}(?:-[1-9][0-9]{1,4}){0,8})$/.exec(h);if(!m){return null;}
   var stops=m[3].split('-').map(function(x){return [+x.charAt(0),x.slice(1).split('').map(Number)];});
   var ok=stops.every(function(s){return BANK[s[0]-1]&&s[1].every(function(j){return BANK[s[0]-1][j];});});return ok?{c:m[1],m:+m[2],stops:stops}:null;}
 function studentLink(c){return location.href.split('#')[0]+'#h='+encDay(c)+(DAY.track?'&t='+encodeURIComponent(DAY.track):'');}
@@ -2295,6 +2301,8 @@ function bestFit(input,syns){var w=nrm(input).split(' ').map(function(x){return 
 FIND['Diplopia']=['A quick, focused eye exam (a few minutes): look at the eyes, check the pupils and eye movements, and ask about their vision.',['diplopia','double vision','seeing double','binocular diplopia','horizontal diplopia','vertical diplopia','ophthalmoplegia','internuclear ophthalmoplegia','sixth nerve palsy','6th nerve palsy','abducens palsy','third nerve palsy','3rd nerve palsy','fourth nerve palsy','4th nerve palsy','cranial nerve palsy','gaze palsy','failure of abduction','reduced abduction','seeing two']];
 FIND['Upper limb weakness']=['A quick, focused upper limb neuro exam (a few minutes): tone, power, reflexes and coordination. Compare both sides.',['weakness','arm weakness','left arm weakness','weak arm','weak left arm','upper limb weakness','left upper limb weakness','left sided weakness','left side weakness','reduced power','decreased power','reduced power left arm','power 4 out of 5','power 4/5','4/5 power','loss of power','motor loss','motor weakness','left upper limb motor loss','hemiparesis','left hemiparesis','monoparesis','left monoparesis','paresis','pronator drift','left pronator drift','upper motor neuron weakness','umn weakness','pyramidal weakness']];
 REJ['Upper limb weakness']=['right arm weakness','right sided weakness','right side weakness','right hemiparesis','right upper limb weakness','sensory loss','numbness','reduced sensation','ataxia','dysdiadochokinesia','intention tremor','fasciculations','wasting','rigidity','cogwheel rigidity','tremor'];
+FIND['Abdominal scar']=['Inspect the abdomen.',['scar','scars','surgical scar','surgical scars','abdominal scar','laparotomy scar','midline laparotomy scar','midline scar','laparotomy','right iliac fossa scar','rif scar','hemicolectomy scar','right hemicolectomy scar','resection scar','incision','incisional scar','stoma scar','old stoma site','previous stoma site','lanz scar','paramedian scar','transverse scar','laparoscopic scars','port site scars','keyhole scars','previous surgery','operation scar']];
+REJ['Abdominal scar']=['striae','stretch marks','caput medusae','spider naevi','bruising','hernia'];
 REJ['Diplopia']=['monocular diplopia','nystagmus','hemianopia','visual field defect'];
 REJ['Bibasal crackles']=(REJ['Bibasal crackles']||[]).concat(['coarse crackles','coarse creps','coarse crepitations']);
 
@@ -2306,7 +2314,7 @@ Object.keys(GT).forEach(function(n){if(FIND[n]){FIND[n][0]=GT[n];}});})();
   var M={'Raised JVP':'Examine the neck.','Pitting oedema':'Examine the legs.','Chest or leg scar':'Inspect the chest and legs.','Ejection systolic murmur':'Examine the praecordium.','Displaced apex beat':'Examine the praecordium.','Xanthelasma':PF,
   'Clubbing':PH,'Hyperinflation and pursed lips':'Inspect the chest.','Wheeze':'Examine the front of the chest.','Bibasal crackles':BC,'Stony dull percussion':BC,'Reduced chest expansion':BC,
   'Jaundice':'Look for peripheral signs of disease in the face and hands.','Spider naevi':'Look for peripheral signs of disease on the face and upper chest.','Palmar erythema':PH,'Ascites':AB,'Asterixis':PH,'Hepatomegaly':AB,
-  'Irregular pulse':'Examine the wrists.','Tachypnoea':'Look at the patient from the end of the bed.','Central cyanosis':PF,
+  'Irregular pulse':'Do a neurovascular exam of the wrist.','Tachypnoea':'Look at the patient from the end of the bed.','Central cyanosis':PF,
   'Facial droop':'Examine the face.','Pronator drift':'Examine the arms.','Dysarthria':'Talk with the patient and assess their speech.','Dysphasia':'Talk with the patient and assess their speech.','Visual field defect':'Examine the eyes.','Diplopia':'Examine the eyes.',
   'Rest tremor':'Examine the hands.','Cogwheel rigidity':'Examine the arms.',
   'Conjunctival pallor':PF,'Petechiae and bruising':'Look for signs of disease on the skin.','Cervical lymph nodes':'Examine the neck.','Splenomegaly':AB,'Central line site':'Inspect the chest and arms.','Koilonychia':PH,
@@ -2323,12 +2331,20 @@ function sigCard(s,i,g,jn){
 }
 function guessCard(s,i,g,jn){
   var k=s.n+'-'+i,a=(st.att||{})[k]||{t:0},m=guessMsg[k]||'',hint='';
+  if((st.rest||{})[k]){return restCard(s,i,g,k,a,m);}
   if(a.t>=1||a.h){hint+='<div class="hint"><b>Hint 1, how to check:</b> '+g.d+'</div>';}
   if(a.t>=2){hint+='<div class="hint"><b>Hint 2, what you are looking for:</b> '+g.s+'</div>';}
   return '<div class="sig job guess"><div class="jhead"><div class="jmain"><div class="jtag">Step 1 \u00b7 Find it</div><h3>'+FIND[g.n][0]+'</h3><p class="gsub">Focus on this area only, for a few minutes. Then name the single most important sign.</p></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
     '<label class="glabel" for="gi-'+k+'">What\u2019s the single most important sign you found?</label><div class="grow"><input id="gi-'+k+'" class="ginput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="One sign, e.g. clubbing" data-k="'+k+'"><button class="btn small" data-act="guess" data-k="'+k+'">Check</button></div>'+
     (m?'<div class="gmsg" role="status">'+m+'</div>':'')+hint+
-    (a.t||a.h?'':'<button class="link ghint" data-act="ghint" data-k="'+k+'">Not sure how to check? Show a hint</button>')+'<div class="galt"><span class="trouble">Stuck?</span><button class="link" data-act="gnone" data-k="'+k+'">We couldn’t find anything</button><button class="link" data-act="sig" data-k="'+k+'" data-v="3">No patient available</button></div>'+'</div>';
+    (a.t||a.h?'':'<button class="link ghint" data-act="ghint" data-k="'+k+'">Not sure how to check? Show a hint</button>')+'<button class="grestbtn" data-act="grest" data-k="'+k+'">\ud83d\ude34 Patient tired or resting? Don\u2019t examine, tap here</button><div class="galt"><span class="trouble">Stuck?</span><button class="link" data-act="gnone" data-k="'+k+'">We couldn’t find anything</button><button class="link" data-act="sig" data-k="'+k+'" data-v="3">No patient available</button></div>'+'</div>';
+}
+function restCard(s,i,g,k,a,m){
+  return '<div class="sig job guess rest"><div class="jhead"><div class="jmain"><div class="jtag">Step 1 \u00b7 Patient resting</div><h3>Thanks for letting them rest</h3><p class="gsub">Don\u2019t examine. Read the notes if you can, then use the case below to name the sign.</p></div>'+(a.t?'<span class="jchip c2">Try '+(a.t+1)+' of 3</span>':'')+'</div>'+
+    '<div class="rcase"><b>How you would check:</b> '+g.d+'</div><div class="rcase"><b>What the team before you found:</b> '+g.s+'</div>'+
+    '<label class="glabel" for="gi-'+k+'">What\u2019s the single most important sign here?</label><div class="grow"><input id="gi-'+k+'" class="ginput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="One sign, e.g. clubbing" data-k="'+k+'"><button class="btn small" data-act="guess" data-k="'+k+'">Check</button></div>'+
+    (m?'<div class="gmsg" role="status">'+m+'</div>':'')+
+    '<button class="link ghint" data-act="grest" data-k="'+k+'">Patient\u2019s ready after all? Examine them instead</button></div>';
 }
 
 
@@ -2391,6 +2407,7 @@ function paceLine(){var p=nowStop();if(!p){return '';}if(p.over){return '⏰ Tim
   if(st.solved[p.s.n]&&p.next){return '✅ '+SHORT[p.s.n-1]+' done · go to <b>'+p.next.ward+'</b> in <b>'+fmt(p.left)+'</b>';}
   return '📍 Go to <b>'+p.s.ward+'</b> · move on in <b>'+fmt(p.left)+'</b>';}
 function relPos(s){var o=routeOrder(),i=o.indexOf(s);return i<0?s.pos:i+1;}
+VIVA['Abdominal scar']=["Bedside: observations, weight and BMI, stool chart. Bloods: FBC, CRP, albumin, LFTs, U&E, ferritin, B12, folate. Stool: faecal calprotectin, culture and C. difficile. Imaging: ultrasound to confirm the ascites, MR enterography or CT for small bowel disease. Colonoscopy with biopsies.", "Involve the IBD team, dietitian and surgeons. A flare: exclude infection, then steroids or exclusive enteral nutrition. Maintenance: thiopurines, methotrexate or biologics such as anti-TNF. Stop smoking. Treat malnutrition and low albumin. Surgery for strictures, fistulas or disease not controlled with medicines."];
 function vivaQs(g){var q=[['Causes',g.q,g.a]];if(VIVA[g.n]){q.push(['Investigations','What investigations would you request?',VIVA[g.n][0]],['Management','How would you manage this?',VIVA[g.n][1]]);}return q;}
 
 function vivaHtml(k,g,r){var qs=vivaQs(g),h='<div class="vpart vq vchat"><div class="vlab">2 · 📱 '+r.ph+', you’re Dr Seymour. Read each message out to '+r.ex+'.</div><div class="vthread">';
@@ -2692,7 +2709,7 @@ function trackProgress(){
   st.tk=st.tk||{};
   if(!st.tk.s){st.tk.s=1;trackSend('Started','','');}
   S.forEach(function(w){if(st.solved[w.n]&&!st.tk['w'+w.n]){st.tk['w'+w.n]=1;
-    trackSend('Finished stop',w.ward,w.targets.map(function(j){var g=BANK[w.n-1][j];return statusOf(w.n+'-'+j,g)[1];}).join(', '));}});
+    trackSend('Finished stop',w.ward,w.targets.map(function(j){var g=BANK[w.n-1][j];return statusOf(w.n+'-'+j,g)[1]+((st.rest||{})[w.n+'-'+j]?' (patient resting)':'');}).join(', '));}});
   if(st.end&&!st.tk.e){st.tk.e=1;trackSend('Handed over','','Time '+fmt((st.end-st.start)/1000));}
 }
 
@@ -2866,6 +2883,9 @@ app.addEventListener('click',function(e){
   if(a==='rsend'||a==='rskip'){var rk=b.getAttribute('data-k'),rb=document.getElementById('rm-'+rk),rx=a==='rsend'?(rb?rb.value.trim().slice(0,300):''):'';
     if(a==='rsend'&&!rx){if(rb){rb.focus();rb.placeholder='Write a line first, or tap Skip';}return;}
     st.rm=st.rm||{};st.rm[rk]={x:rx};save();if(rx){sfx('send');setTimeout(function(){sfx('recv');},900);}var y6=window.scrollY;render();window.scrollTo(0,y6);return;}
+  if(a==='grest'){var rk2=b.getAttribute('data-k'),rp=rk2.split('-');st.rest=st.rest||{};
+    if(st.rest[rk2]){delete st.rest[rk2];}else{st.rest[rk2]=1;delete guessMsg[rk2];trackSend('Patient resting',WARDS[+rp[0]-1].ward,BANK[+rp[0]-1][+rp[1]].n);}
+    save();render();var rc=document.querySelector('.sig.guess');if(rc){rc.scrollIntoView({block:'start'});}return;}
   if(a==='guess'||a==='gnone'){
     var gk=b.getAttribute('data-k'),gp=gk.split('-'),gg=BANK[+gp[0]-1][+gp[1]],inp=document.getElementById('gi-'+gk),val=a==='gnone'?'':(inp?inp.value:'');
     if(a==='guess'&&val.split(/,|;|\/|\+|\band\b|\bor\b|\n/i).filter(function(x){return nrm(x);}).length>=3&&Object.keys(FIND).filter(function(n){return !negated(val)&&matches(val,FIND[n][1]);}).length>=3){guessMsg[gk]='That looks like a list of signs. Type the single most important one you found.';render();var e9=document.getElementById('gi-'+gk);if(e9){e9.value=val;e9.focus();}return;}
